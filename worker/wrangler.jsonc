@@ -1,0 +1,23 @@
+// Scarlet Thread on Cloudflare: one Worker serves the built site (../site, made by tools/build.py) and /api/*.
+// First deploy: see worker/README.md.
+{
+  "name": "scarlet-thread",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../site",
+    "binding": "ASSETS",
+    // The Worker answers "/" (the single-file app) and /api/*; every other path is a file.
+    "run_worker_first": ["/", "/index.html", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scarlet-thread",
+      // Created with `npx wrangler d1 create scarlet-thread` on 2026-10-28.
+      "database_id": "<your-d1-database-id>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>About · Scarlet Thread</title>
+<meta name="description" content="What Scarlet Thread is, what is inside it, why it is named for the scarlet thread that runs through Scripture, how it handles sources, its credits and licenses, and how to get in touch.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2230'/%3E%3Crect x='29' y='6' width='6' height='52' rx='1.5' fill='%23E8E8E3'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%231D2230' stroke-width='8.5' stroke-linecap='round'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%23D4707E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+/* The scarlet thread: one line runs down the page and every stop hangs from it. */
+.strand { list-style: none; margin: 19px 0 6px; padding: 0 0 0 27px; position: relative; }
+.strand::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--thread); }
+.strand > li { position: relative; margin: 0 0 21px; }
+.strand > li::before { content: ""; position: absolute; left: -31px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 3px solid var(--thread); }
+.strand > li.knot::before { background: var(--thread); }
+.strand .era { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+.strand h3 { margin: 2px 0 5px; font-size: 20px; }
+.strand p { font-size: 14px; }
+.strand .refs { margin: 0 0 8px; }
+.strand .btl { margin: 8px 0 0; }
+blockquote.verse { margin: 10px 0; padding: 2px 0 2px 13px; border-left: 2px solid var(--gold); font: italic 18px/1.45 var(--title); color: var(--ink); }
+blockquote.verse cite { display: block; margin-top: 3px; font: normal 11px var(--body); color: var(--muted); }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 11px 0 14px; }
+.words div { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); padding: 10px 11px; }
+.words b { display: block; font: 600 20px/1.2 var(--title); }
+.words span { font-size: 12px; color: var(--muted); }
+.kinds { display: grid; gap: 8px; margin: 11px 0; }
+.kinds .btl { margin: 0; max-width: none; }
+.plan { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 11px 0; }
+.plan > div { border: 1px solid var(--rule); border-radius: 8px; background: var(--raised); padding: 13px 14px; }
+.plan h3 { margin-top: 0; }
+.plan ul { margin: 0; }
+a.card { color: var(--ink); text-decoration: none; }
+a.card:hover { border-color: var(--thread); }
+.card small { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.jumps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin: 11px 0 14px; }
+.jumps a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); color: var(--ink); text-decoration: none; font-size: 12px; }
+.jumps a:hover { border-color: var(--thread); }
+.jumps small { color: var(--muted); font-size: 9px; flex-shrink: 0; }
+@media (max-width: 620px) { .plan { grid-template-columns: 1fr; } .strand { padding-left: 22px; } .strand > li::before { left: -25px; } .strand::before { left: 6px; } }
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main>
+  <div class="page-head">
+    <div class="eyebrow">About</div>
+    <h1>One story, one thread</h1>
+    <p class="lede">Scarlet Thread is a free Bible study tool for tracing the story of Scripture from Genesis to Revelation, through its people, places, words, and events, with every summary tied back to the text.</p>
+  </div>
+
+  <div class="doc-wrap">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol>
+      <li><a href="#about">What Scarlet Thread is</a></li>
+      <li><a href="#inside">What’s inside</a></li>
+      <li><a href="#scarlet">The scarlet thread in Scripture</a></li>
+      <li><a href="#approach">How we handle sources</a></li>
+      <li><a href="#free">Free and paid</a></li>
+      <li><a href="#credits">Credits and licenses</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#contact">Contact and corrections</a></li>
+      <li><a href="#legal">Privacy and terms</a></li>
+    </ol></nav>
+
+    <article class="doc">
+      <section id="about">
+        <h2>What Scarlet Thread is</h2>
+        <p>Scarlet Thread grew out of a simple conviction: the Bible is one unfolding story, and it reads best when you can see how the pieces connect. A name in Genesis turns up in a genealogy in Matthew. A sacrifice in Leviticus explains a sentence in Hebrews. A town on a map is where a promise was kept. The site tries to make those connections visible.</p>
+        <p>Inside you will find chapter-by-chapter notes on all 66 books, a map of biblical places and journeys, a timeline, profiles of the people of Scripture and of theologians across church history, Hebrew and Greek word studies, the Old Testament quotations in the New, deep dives on key events, a guide to Bible translations, and side-by-side comparisons of how Christian traditions understand major doctrines.</p>
+        <p>It is made for anyone who wants to study the Bible more carefully: people reading on their own, families, small-group leaders, Sunday school teachers, pastors, and students. Leaders can present any event as a teaching slide and print a one-page study sheet for any chapter.</p>
+        <p>Scarlet Thread is a study aid. It is not a replacement for reading passages in context, for prayer, or for the teaching and fellowship of a local church.</p>
+      </section>
+
+      <section id="inside">
+        <h2>What’s inside</h2>
+        <p>The quickest way in is the search on the <a href="Scarlet-Thread.html" target="_top">front page</a>: type a verse such as John 3:16, a person, a place, an event, or a theme, and it opens where that lives. Everything else is laid out below.</p>
+        <h3>Ways to study</h3>
+        <div class="cards">
+          <a class="card" href="Scarlet-Thread.html#view=study" target="_top"><small>Chapter-by-chapter notes</small><h3>Read the Bible</h3><p>Work through the whole Bible, Genesis to Revelation, a chapter at a time in the Berean Standard Bible, with summaries, context, study notes, and panels for words, people, places, and connections.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=atlas" target="_top"><small>Places, journeys, and borders</small><h3>Map</h3><p>Follow events across the land, from the patriarchs to Paul’s voyage to Rome, with period maps and historical boundaries.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=timeline" target="_top"><small>The story in order</small><h3>Timeline</h3><p>Walk through Scripture’s events in narrative order, each one linked to its passages, people, and places.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=people" target="_top"><small>Lives and relationships</small><h3>People</h3><p>Read profiles of the men and women of Scripture, with family lines, places lived, and the events they took part in.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=topics" target="_top"><small>Themes across Scripture</small><h3>Topics</h3><p>Trace grace, covenant, prayer, and twenty-six more themes through the whole Bible: key passages, the Hebrew and Greek words, the chapters to study, and how the traditions read them.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=dives" target="_top"><small>Key events up close</small><h3>Deep Dives</h3><p>Slow readings of moments from the Red Sea to Paul’s shipwreck, the four Gospels side by side, and church history timelines from Pentecost to the Reformation.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=theology" target="_top"><small>Doctrines compared</small><h3>Theology</h3><p>Compare how the major Christian traditions understand the core doctrines, the great debates, and the frameworks for reading the whole Bible, each view in its own terms.</p></a>
+          <a class="card" href="Scarlet-Thread.html#view=sources" target="_top"><small>Evidence and commentary</small><h3>Sources</h3><p>Weigh early Christian writings, historical records, and trusted commentary, each labeled for what it is.</p></a>
+        </div>
+        <h3>Resources</h3>
+        <div class="cards">
+          <a class="card" href="about-the-bible.html"><small>Story, books, manuscripts</small><h3>About the Bible</h3><p>The whole story at a glance, when each book was written, the Dead Sea Scrolls, canonical and apocryphal gospels, and the 7 Arrows for reading any passage.</p></a>
+          <a class="card" href="ologies.html"><small>Systematic theology</small><h3>The -ologies</h3><p>From theology proper to missiology and eschatology: key questions, texts, and views, with interactive studies of the Trinity and Romans 8’s golden chain.</p></a>
+          <a class="card" href="bible-translations.html"><small>Which Bible?</small><h3>Bible Translations</h3><p>An interactive spectrum from word-for-word to paraphrase, with who made each translation and what it’s good for.</p></a>
+          <a class="card" href="word-study.html"><small>Hebrew and Greek</small><h3>Word Study</h3><p>Any word in the original text: lexicon entries, how the BSB translates it, where it occurs, its forms, and its root family.</p></a>
+          <a class="card" href="theologians.html"><small>Early church to today</small><h3>Theologians</h3><p>Theological profiles of 69 teachers of the church, from Ignatius to N. T. Wright: their lives, big ideas, positions on the main doctrines, key works, and who shaped whom.</p></a>
+          <a class="card" href="connections.html"><small>Old Testament in the New</small><h3>Connecting Scripture</h3><p>Every link from an Old Testament book to a New Testament one, drawn as strands: trace a book’s threads and read the quotations and echoes verse by verse.</p></a>
+          <a class="card" href="apologetics.html"><small>A reason for the hope</small><h3>Apologetics</h3><p>A Christian apologetic response to sixteen of the world’s religions and worldviews: common ground, a side-by-side comparison, the case for the gospel, and questions to ask.</p></a>
+        </div>
+        <h3>Guided walks</h3>
+        <p>Step through a story on the map, one event at a time.</p>
+        <div class="jumps">
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=gospels&amp;step=0" target="_top"><span>Jesus’ public ministry</span><small>14 stops</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=finalweek&amp;step=0" target="_top"><span>Final week & resurrection</span><small>10 stops</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=acts&amp;step=0" target="_top"><span>The spread of the gospel in Acts</span><small>24 stops</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=paul1&amp;step=0" target="_top"><span>Paul’s first journey</span><small>Journey</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=paul2&amp;step=0" target="_top"><span>Paul’s second journey</span><small>Journey</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=paul3&amp;step=0" target="_top"><span>Paul’s third journey</span><small>Journey</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=paulrome&amp;step=0" target="_top"><span>Paul’s voyage to Rome</span><small>Journey</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=seven&amp;step=0" target="_top"><span>The seven churches of Revelation</span><small>7 stops</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=early&amp;step=0" target="_top"><span>Early Christian witnesses</span><small>6 stops</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=peteracts&amp;step=0" target="_top"><span>Peter · selected Acts journeys</span><small>Journey</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=johnacts&amp;step=0" target="_top"><span>John · Samaria mission</span><small>Journey</small></a>
+          <a href="Scarlet-Thread.html#view=atlas&amp;walk=philipacts&amp;step=0" target="_top"><span>Philip the evangelist · selected stops</span><small>Journey</small></a>
+        </div>
+        <h3>Deep dives and timelines</h3>
+        <div class="jumps">
+          <a href="deep-dives.html#red-sea"><span>The Exodus and the Red Sea</span><small>The Exodus</small></a>
+          <a href="deep-dives.html#goliath"><span>David and Goliath</span><small>c. 1025 BC</small></a>
+          <a href="deep-dives.html#carmel"><span>Elijah on Mount Carmel</span><small>c. 860 BC</small></a>
+          <a href="deep-dives.html#jonah"><span>Jonah and Nineveh</span><small>c. 760 BC</small></a>
+          <a href="deep-dives.html#nehemiah"><span>Nehemiah rebuilds the wall</span><small>445 BC</small></a>
+          <a href="deep-dives.html#birth"><span>The birth of Jesus</span><small>4 BC</small></a>
+          <a href="deep-dives.html#parallel"><span>The Gospels in parallel</span><small>4 BC – AD 33</small></a>
+          <a href="deep-dives.html#feeding-5000"><span>The 5,000 and the long night after</span><small>Featured</small></a>
+          <a href="deep-dives.html#baptism"><span>The baptism of Jesus</span><small>Late AD 29</small></a>
+          <a href="deep-dives.html#miracles"><span>The miracles of Jesus</span><small>35 miracles</small></a>
+          <a href="deep-dives.html#passovers"><span>Jesus at Passover</span><small>AD 30–33</small></a>
+          <a href="deep-dives.html#gethsemane"><span>Jesus in the garden</span><small>Thursday night</small></a>
+          <a href="deep-dives.html#cross"><span>Jesus on the cross</span><small>Friday, AD 33</small></a>
+          <a href="deep-dives.html#emmaus"><span>The first Easter and Emmaus</span><small>Sunday, AD 33</small></a>
+          <a href="deep-dives.html#pentecost"><span>The day of Pentecost</span><small>AD 33</small></a>
+          <a href="deep-dives.html#damascus"><span>Paul on the Damascus road</span><small>c. AD 35</small></a>
+          <a href="deep-dives.html#prison"><span>Paul in prison</span><small>AD 50–67</small></a>
+          <a href="deep-dives.html#shipwreck"><span>Paul’s shipwreck</span><small>AD 59–60</small></a>
+          <a href="church-history.html#paul"><span>Timeline of Paul’s ministry</span><small>AD 5–67</small></a>
+          <a href="church-history.html#church"><span>Timeline of the early church</span><small>AD 33–325</small></a>
+          <a href="church-history.html#caesars"><span>The church under the Caesars</span><small>AD 1–180</small></a>
+          <a href="church-history.html#apostles"><span>How the apostles died</span><small>AD 33–100</small></a>
+          <a href="church-history.html#councils"><span>The church councils</span><small>AD 49–1965</small></a>
+          <a href="church-history.html#reformation"><span>The Reformation</span><small>1170s–1648</small></a>
+        </div>
+        <p>Leaders can present any event as a teaching slide with <b>Teach a lesson</b> on the front page, and print a one-page study sheet from any chapter’s notes.</p>
+      </section>
+
+      <section id="scarlet">
+        <h2>The scarlet thread in Scripture</h2>
+        <p>Preachers have long spoken of a “scarlet thread” running through the Bible: the thread of redemption by blood, from the first Passover to the Lamb in Revelation. The image is older than any of us. Around AD 96, Clement of Rome was already reading Rahab’s scarlet cord as a sign that redemption would come “through the blood of the Lord.”</p>
+        <p>But the phrase is not only a metaphor. Scarlet thread, yarn, and wool show up again and again in the text itself, often at the very moments where God rescues, cleanses, or keeps a promise. Here is that thread, followed through the story.</p>
+
+        <div class="words">
+          <div><b data-word="H8144">shani</b><span>Hebrew for scarlet, the bright red dye and the yarn colored with it</span></div>
+          <div><b data-word="H8438">tola‘at</b><span>“worm,” the kermes insect the dye was made from; often paired with shani</span></div>
+          <div><b data-word="G2847">kokkinos</b><span>Greek for scarlet, from the same dye (Matthew 27, Hebrews 9, Revelation)</span></div>
+        </div>
+
+        <ol class="strand">
+          <li>
+            <div class="era">Genesis · The line of promise</div>
+            <h3>A thread on a newborn’s wrist</h3>
+            <div class="refs"><a class="ref" data-ref>Genesis 38:27–30</a><a class="ref" data-ref>Ruth 4:18–22</a><a class="ref" data-ref>Matthew 1:3</a></div>
+            <p>When Tamar gives birth to twins, a hand comes out first and the midwife ties a scarlet thread around it to mark the firstborn. Then the hand draws back and his brother breaks out ahead of him. The marked child is Zerah; the one who breaks through is Perez. It is Perez’s line that leads to Boaz, to David, and, Matthew tells us, to Jesus.</p>
+            <aside class="btl word"><span class="lab">In the text</span><p>The first scarlet thread in the Bible sits on the family line that carries God’s promise to Abraham forward, and it sits there in a story of scandal. Tamar is the first of the women Matthew includes in Jesus’ genealogy.</p></aside>
+          </li>
+          <li>
+            <div class="era">Exodus · The night of Passover</div>
+            <h3>Blood on the doorframe</h3>
+            <div class="refs"><a class="ref" data-ref>Exodus 12:7</a><a class="ref" data-ref>Exodus 12:13</a><a class="ref" data-ref>Exodus 12:22–23</a><a class="ref" data-ref>1 Corinthians 5:7</a></div>
+            <p>Israel’s families paint the blood of a lamb on their doorframes with a bunch of hyssop. “When I see the blood, I will pass over you.” The house marked in red is the house that is spared. Paul later calls Christ “our Passover lamb.”</p>
+            <aside class="btl trad"><span class="lab">A connection, not a word</span><p>Exodus 12 never uses the word scarlet. It belongs on the thread because of what the thread stands for: a household spared under a red sign. Hold that picture for Rahab’s window.</p></aside>
+          </li>
+          <li>
+            <div class="era">Exodus · The tabernacle</div>
+            <h3>Woven into the house of God</h3>
+            <div class="refs"><a class="ref" data-ref>Exodus 26:1</a><a class="ref" data-ref>Exodus 26:31–33</a><a class="ref" data-ref>Exodus 28:5–6</a><a class="ref" data-ref>Matthew 27:51</a><a class="ref" data-ref>Hebrews 10:19–20</a></div>
+            <p>Scarlet yarn is worked into the tabernacle’s curtains, into the high priest’s garments, and into the veil that hangs before the Most Holy Place. At the moment Jesus dies, Matthew says, the veil in the temple is torn from top to bottom. Hebrews calls his flesh the new way “through the curtain.”</p>
+          </li>
+          <li>
+            <div class="era">Leviticus and Numbers · Made clean</div>
+            <h3>Cedar, hyssop, and scarlet yarn</h3>
+            <div class="refs"><a class="ref" data-ref>Leviticus 14:4–7</a><a class="ref" data-ref>Leviticus 14:49–53</a><a class="ref" data-ref>Numbers 19:6</a></div>
+            <p>To declare a person healed of a skin disease clean, the priest takes cedar wood, scarlet yarn, and hyssop, dips them in blood, and sprinkles the one being cleansed. The same three are burned with the red heifer, whose ashes make water for cleansing anyone who has touched death. Scarlet is part of how the unclean are brought back in.</p>
+          </li>
+          <li class="knot">
+            <div class="era">Joshua · The fall of Jericho</div>
+            <h3>Rahab’s scarlet cord</h3>
+            <div class="refs"><a class="ref" data-ref>Joshua 2:17–21</a><a class="ref" data-ref>Joshua 6:22–25</a><a class="ref" data-ref>Matthew 1:5</a><a class="ref" data-ref>Hebrews 11:31</a><a class="ref" data-ref>James 2:25</a></div>
+            <p>Rahab hides Israel’s spies, and they tell her to tie a scarlet cord in the window her household will shelter behind. When Jericho falls, everyone inside that marked house is saved. A Canaanite woman becomes part of Israel, the great-great-grandmother of King David, and one of the names in Jesus’ family line. Hebrews counts her among the heroes of faith.</p>
+            <aside class="btl hist"><span class="lab">The earliest reading</span><p>In his letter to the Corinthians (1 Clement 12, about AD 96), Clement of Rome says the spies’ sign of the scarlet cord made plain beforehand that redemption would come through the blood of the Lord to all who believe and hope in God. This is the classic picture behind the name Scarlet Thread.</p></aside>
+          </li>
+          <li>
+            <div class="era">Psalms · The cry of the righteous sufferer</div>
+            <h3>“I am a worm”</h3>
+            <div class="refs"><a class="ref" data-ref>Psalm 22:1</a><a class="ref" data-ref>Psalm 22:6</a><a class="ref" data-ref>Matthew 27:46</a></div>
+            <p>Psalm 22 begins, “My God, my God, why have you abandoned me?”, the words Jesus cries from the cross. A few verses later the psalmist says, “I am a worm and not a man.” The word for worm, <span data-word="H8438">tola‘at</span>, is the same word used for the insect crushed to make scarlet dye.</p>
+            <aside class="btl guess"><span class="lab">A devotional connection</span><p>Many teachers draw a line from the crimson worm to Christ, crushed so that others might be made clean. The word is real and the overlap is real, but <i>tola‘at</i> is also the ordinary Hebrew word for worm, so we cannot be sure David had the dye in mind. Treat this as a meditation, not a proof.</p></aside>
+          </li>
+          <li class="knot">
+            <div class="era">Isaiah · The great invitation</div>
+            <h3>Scarlet made white</h3>
+            <div class="refs"><a class="ref" data-ref>Isaiah 1:18</a><a class="ref" data-ref>Psalm 51:7</a></div>
+            <blockquote class="verse">“Though your sins are scarlet, they will be as white as snow; though they are crimson red, they will be like wool.”<cite>Isaiah 1:18 (CSB)</cite></blockquote>
+            <p>Here the color turns. Scarlet is the stain of sin, deep-dyed and permanent, the kind of red that does not wash out. Isaiah uses both dye words, <i>shani</i> and <i>tola‘</i>, and God promises to do what no washing can. David had prayed the same: “Wash me, and I will be whiter than snow.”</p>
+          </li>
+          <li>
+            <div class="era">The Gospels · The cross</div>
+            <h3>A scarlet robe for the king</h3>
+            <div class="refs"><a class="ref" data-ref>Matthew 27:27–31</a><a class="ref" data-ref>Mark 15:17</a><a class="ref" data-ref>John 19:2</a></div>
+            <p>Before the crucifixion, the soldiers strip Jesus, put a scarlet robe on him, press a crown of thorns onto his head, and kneel in mockery: “Hail, King of the Jews!” The robe meant to shame him tells the truth about him.</p>
+            <aside class="btl hist"><span class="lab">Historical note</span><p>Matthew says scarlet; Mark and John say purple. A Roman soldier’s cloak was dyed red, and ancient color words overlapped, so the soldiers likely grabbed a faded military cloak to stand in for royal purple.</p></aside>
+          </li>
+          <li class="knot">
+            <div class="era">Hebrews · The meaning made plain</div>
+            <h3>Blood, water, and scarlet wool</h3>
+            <div class="refs"><a class="ref" data-ref>Hebrews 9:11–14</a><a class="ref" data-ref>Hebrews 9:18–22</a><a class="ref" data-ref>Exodus 24:6–8</a></div>
+            <p>Hebrews looks back at the day Moses sealed the covenant, sprinkling the people “with blood, water, scarlet wool, and hyssop,” and draws the whole thread together. Every one of those rituals pointed forward. Christ entered the true holy place once for all, “by his own blood, having obtained eternal redemption.”</p>
+            <blockquote class="verse">“Without the shedding of blood there is no forgiveness.”<cite>Hebrews 9:22 (CSB)</cite></blockquote>
+          </li>
+          <li>
+            <div class="era">Revelation · The end of the story</div>
+            <h3>Robes washed white</h3>
+            <div class="refs"><a class="ref" data-ref>1 Peter 1:18–19</a><a class="ref" data-ref>Revelation 5:9</a><a class="ref" data-ref>Revelation 7:14</a><a class="ref" data-ref>Revelation 17:3–4</a></div>
+            <p>Peter says we were redeemed “with the precious blood of Christ, like that of an unblemished and spotless lamb.” In Revelation, people from every tribe and language stand before the throne in robes they have washed and made white in the blood of the Lamb. Isaiah’s promise is kept: what was scarlet is white.</p>
+            <aside class="btl safe"><span class="lab">A caution worth keeping</span><p>Scarlet is not always a good sign. In Revelation 17 it is the color of the beast and the luxury of Babylon, and elsewhere it is simply fine clothing (Proverbs 31:21). The thread is not the color itself. It is God’s rescue by blood, and scarlet is one of the ways Scripture lets us see it.</p></aside>
+          </li>
+        </ol>
+
+        <h3>Why the name</h3>
+        <p>Jesus told his disciples that Moses, the prophets, and the psalms were all written about him (<a class="ref" data-ref>Luke 24:27</a>, <a class="ref" data-ref>Luke 24:44</a>). That is the story this site is built to follow: one thread, running from a cord in a window to a cross outside a city wall, and on to a multitude made clean.</p>
+        <p>Our mark is that idea drawn as simply as we could: a single scarlet thread woven through the cross. On the map it becomes the color of journeys and routes, and across the site it marks the one thing you came to follow.</p>
+      </section>
+
+      <section id="approach">
+        <h2>How we handle Scripture and sources</h2>
+        <p>Scripture is our starting point. Everything else on the site is there to help you read it better, and we try to be honest about what kind of claim each thing is. Throughout the site you will see labels like these:</p>
+        <div class="kinds">
+          <aside class="btl word"><span class="lab">Biblical account</span><p>What the text says, summarized and linked to the passage so you can read it yourself.</p></aside>
+          <aside class="btl hist"><span class="lab">Historical evidence</span><p>Records, inscriptions, archaeology, and ancient writers outside the Bible, read in their own setting.</p></aside>
+          <aside class="btl trad"><span class="lab">Tradition</span><p>What the church has handed down, such as where an apostle died, labeled as tradition rather than record.</p></aside>
+          <aside class="btl guess"><span class="lab">Commentary and educated guesses</span><p>Interpretation and reasonable inference, rooted in Scripture but open to question.</p></aside>
+        </div>
+        <ul>
+          <li><b>Summaries are our own paraphrases.</b> Quotations are marked, and every summary links back to the passage.</li>
+          <li><b>Dates and places are approximate</b> unless the text or evidence anchors them. Map routes connect attested stops and are not exact travel paths.</li>
+          <li><b>We present traditions fairly.</b> Where Catholic, Orthodox, Lutheran, Reformed, Baptist, Wesleyan, Pentecostal, and other Christians differ, we try to describe each view in terms its own teachers would recognize. Describing a view is not endorsing it.</li>
+          <li><b>Linking is not endorsement.</b> We point to teachers, ministries, and scholars from many backgrounds. That does not mean they endorse us, or that we agree with them on every issue.</li>
+          <li><b>We correct mistakes.</b> If you find one, <a href="#contact">tell us</a>.</li>
+        </ul>
+        <p>Chapter text in Study is the Berean Standard Bible. Brief quotations elsewhere and verse links use the Christian Standard Bible. Our <a href="bible-translations.html">translation guide</a> explains how these and other versions compare.</p>
+      </section>
+
+      <section id="free">
+        <h2>Free and paid</h2>
+        <p>Reading and studying the Bible on Scarlet Thread is free and always will be. No account is needed. Optional accounts and a paid plan for teachers are planned:</p>
+        <div class="plan">
+          <div><h3>Free, for everyone</h3><ul><li>Every study page, map, and resource</li><li>Bookmarks and resume reading</li><li>Highlights and notes</li><li>Reading plans: chronological, Bible in a year, the Gospels in 40 days</li><li>Memory verses</li><li>Export or delete your data anytime</li></ul></div>
+          <div><h3>Paid, for teachers and leaders</h3><ul><li>Lesson builder</li><li>Export lessons to PDF or slides</li><li>Unlimited, searchable notes</li><li>Groups and classes</li><li>Shareable read-only lesson links</li></ul></div>
+        </div>
+        <p>The plan helps cover the cost of running the site. Some links also earn a small commission; see the <a href="terms.html#affiliates">affiliate disclosure</a>.</p>
+      </section>
+
+      <section id="credits">
+        <h2>Credits and licenses</h2>
+        <p>Scarlet Thread stands on the generous work of many others.</p>
+        <h3>Scripture</h3>
+        <ul>
+          <li><b>Christian Standard Bible (CSB).</b> Scripture quotations marked CSB have been taken from the Christian Standard Bible®, Copyright © 2017 by Holman Bible Publishers. Used by permission. Christian Standard Bible® and CSB® are federally registered trademarks of Holman Bible Publishers. <a href="https://www.biblegateway.com/versions/Christian-Standard-Bible-CSB/" target="_blank" rel="noopener">Translation information</a>.</li>
+          <li><b>Berean Standard Bible (BSB)</b>, public domain. Chapter text in Study and the Word Study interlinear data. <a href="https://bereanbible.com" target="_blank" rel="noopener">bereanbible.com</a>.</li>
+          <li>Verse previews on hover by <a href="https://faithlife.com/products/reftagger" target="_blank" rel="noopener">Faithlife Reftagger</a>. Verse links open the Berean Standard Bible in Study.</li>
+        </ul>
+        <h3>Study notes</h3>
+        <ul>
+          <li><b>Tyndale Open Study Notes</b>, © 2022 Tyndale House Publishers, under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The verse-by-verse notes and book summaries in Study’s Study notes panel are adapted from Tyndale Open Study Notes. The original work by Tyndale House Publishers is available for free at <a href="https://tyndaleopenresources.com" target="_blank" rel="noopener">tyndaleopenresources.com</a>. Changes: the notes are reformatted for the panel and their Scripture references link to the Study reader; the wording is unchanged. Words quoted in the notes follow the New Living Translation, which the notes were written for. The adapted notes are shared under the same license.</li>
+        </ul>
+        <h3>Words and connections</h3>
+        <ul>
+          <li><a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info cross references</a>, CC BY, for the Old Testament in the New.</li>
+          <li><a href="https://www.stepbible.org" target="_blank" rel="noopener">STEPBible.org</a> lexicons and Abbott-Smith entries, Tyndale House, Cambridge, CC BY 4.0.</li>
+          <li><a href="https://openscriptures.org" target="_blank" rel="noopener">Open Scriptures</a> Hebrew Lexicon (Brown-Driver-Briggs) and Strong’s dictionaries, public domain and CC BY.</li>
+        </ul>
+        <h3>Maps</h3>
+        <ul>
+          <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> land outlines, public domain.</li>
+          <li>Herod’s kingdom and the AD 200 Roman provinces from the <a href="https://github.com/AWMC/geodata" target="_blank" rel="noopener">Ancient World Mapping Center</a>, derived from the Barrington Atlas and OpenStreetMap, under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Download the <a href="herod.json" download>Herodian boundary data</a> and <a href="provinces200.json" download>AD 200 boundary data</a>.</li>
+          <li>The c. AD 33 regions, roads, and journey routes are original teaching sketches.</li>
+        </ul>
+        <h3>Teachers and writers</h3>
+        <ul>
+          <li>Several graphics are adapted, with credit, from the work of <a href="https://www.wesleyhuff.com" target="_blank" rel="noopener">Wesley Huff</a>.</li>
+          <li>Creeds, confessions, and early Christian writings are quoted from public-domain translations or in brief excerpts, each linked to its source.</li>
+        </ul>
+        <h3>Type</h3>
+        <ul>
+          <li>Newsreader, Atkinson Hyperlegible (by the Braille Institute), and IBM Plex Mono, all under the SIL Open Font License, served by Google Fonts.</li>
+        </ul>
+      </section>
+
+      <section id="accessibility">
+        <h2>Accessibility</h2>
+        <p>Scripture is for everyone, so the site should be too. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Body text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for low-vision readers. Every interactive graphic can be reached and opened with the keyboard, the site has light and dark themes, and it respects your system’s reduced-motion setting.</p>
+        <p>Some parts, especially the interactive map, are harder to use with a screen reader than we would like. The same people, places, and events are also available as lists on the People and Timeline pages. If something gets in your way, please <a href="#contact">tell us</a> and we will work on it.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact and corrections</h2>
+        <p>We would love to hear from you, whether it is a question, an idea, a mistake you spotted, or a story about how you are using Scarlet Thread in your church or home.</p>
+        <p>Email: <span class="fill">[contact email]</span></p>
+        <p>When reporting a mistake, it helps to include the page address and the passage or detail involved. We read every message, and we fix confirmed errors as quickly as we can.</p>
+      </section>
+
+      <section id="legal">
+        <h2>Privacy and terms</h2>
+        <p>We do not run ads or analytics trackers, and we do not sell personal information. Read the full <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html">Terms of Use</a>, including the <a href="terms.html#affiliates">affiliate disclosure</a>.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<script src="nav.js"></script><script src="kit.js"></script>
+<script src="reftagger.js"></script>
+<script src="wordlink.js"></script>
+<script>
+kitHeader('about.html');
+kitToc();
+// Scripture references are written as plain text; point each at the CSB.
+document.querySelectorAll('a[data-ref]').forEach(a => { a.href = bible(a.textContent); });
+</script>
+</body>
+</html>

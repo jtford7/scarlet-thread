@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Bible Translations · Scarlet Thread</title>
+<meta name="description" content="An interactive spectrum of English Bible translations, from word-for-word to paraphrase, with who made each one, what text it follows, and what it is good for.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2230'/%3E%3Crect x='29' y='6' width='6' height='52' rx='1.5' fill='%23E8E8E3'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%231D2230' stroke-width='8.5' stroke-linecap='round'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%23D4707E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+:root { --z-formal: #3F7F5A; --z-dynamic: #2E6E9E; --z-para: #7A4E8E; --z-sect: #B3203A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --z-formal: #7CC49A; --z-dynamic: #79B2DE; --z-para: #C39BD6; --z-sect: #F07A8C; } }
+:root[data-theme="dark"] { --z-formal: #7CC49A; --z-dynamic: #79B2DE; --z-para: #C39BD6; --z-sect: #F07A8C; }
+
+.spectrum-wrap { margin-top: 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--raised); }
+.spectrum { position: relative; min-width: 940px; height: 350px; margin: 0 14px; }
+.band { position: absolute; left: 0; right: 0; top: 136px; height: 64px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; }
+.band > div { border-radius: 8px; padding: 6px 11px; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+.band b { font: 600 17px/1.1 var(--title); letter-spacing: .5px; }
+.band small { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; opacity: .9; }
+.band .bf { background: linear-gradient(90deg, #2F6B47, #3F7F5A 45%, #3A7F78); }
+.band .bd { background: linear-gradient(90deg, #337A8C, #2E6E9E 45%, #4B5E9E); }
+.band .bp { background: linear-gradient(90deg, #5F5797, #7A4E8E 35%, #7A4E8E 74%, #B3203A 84%); position: relative; }
+.band .bp em { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; text-align: right; line-height: 1.25; opacity: .95; }
+.tr { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.tr .stem { width: 1.5px; background: var(--rule-strong); }
+.tr.up { flex-direction: column-reverse; }
+.tr button { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--raised)); color: var(--ink); font: 700 10.5px/1 var(--body); letter-spacing: .2px; display: grid; place-items: center; transition: transform .12s, background .12s, opacity .15s; }
+.tr button:hover, .tr button.is-active { transform: scale(1.08); background: var(--c); color: var(--on-thread); outline: none; }
+.tr.wide button { font-size: 9px; line-height: 1.15; }
+.tr .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--raised); border: 2px solid var(--c); }
+.tr.dim { opacity: .18; }
+.z-formal { --c: var(--z-formal); } .z-dynamic { --c: var(--z-dynamic); } .z-para { --c: var(--z-para); } .z-sect { --c: var(--z-sect); }
+.axis { display: flex; justify-content: space-between; min-width: 940px; margin: 0 14px; padding: 6px 0 11px; font-size: 10px; color: var(--muted); border-top: 1px dashed var(--rule); }
+
+.verdict { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 13px; margin-top: 14px; }
+.verdict .btl { margin: 0; max-width: none; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 11px; }
+.compare select { width: 100%; font: inherit; padding: 7px 8px; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); }
+.cmp-card { border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 6px; background: var(--raised); padding: 11px 13px; margin-top: 8px; }
+.cmp-card h3 { margin: 0 0 2px; }
+.cmp-card dl { display: grid; grid-template-columns: 110px 1fr; gap: 5px 10px; margin: 8px 0 0; font-size: 12px; }
+.cmp-card dt { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.cmp-card dd { margin: 0; }
+.meter { display: flex; gap: 3px; margin-top: 3px; }
+.meter i { flex: 1; height: 7px; border-radius: 2px; background: var(--sunken); }
+.meter i.on { background: var(--c); }
+
+.store { margin-top: 14px; padding: 18px; border: 1px solid var(--gold-line); border-radius: 8px; background: var(--gold-soft); display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.store h3 { margin: 0 0 3px; }
+.store p { margin: 0; color: var(--muted); max-width: 60ch; font-size: 13px; }
+.store a, .store span.btn { display: inline-block; padding: 8px 13px; border-radius: 3px; background: var(--thread); color: var(--on-thread); text-decoration: none; font: 600 14px var(--title); letter-spacing: .2px; white-space: nowrap; }
+.store a:hover { background: var(--thread-deep); }
+.store span.btn { background: var(--sunken); color: var(--muted); }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 13px; }
+@media (max-width: 760px) { .verdict, .compare { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Resources · Bible translations</div>
+    <h1>Which Bible should I read?</h1>
+    <p class="lede">Every English Bible sits somewhere between two goals: keeping the original wording, and making the meaning plain. Hover or tap any translation to see who made it, what text it follows, and what it’s good for.</p>
+  </div>
+
+  <section>
+    <h2>The translation spectrum</h2>
+    <p class="sub">Left is closest to the Hebrew and Greek word order. Right is freest in wording. Positions show the general approach, not a ranking of quality.</p>
+    <div class="chips" id="filters" aria-label="Filter by tradition"></div>
+    <div class="spectrum-wrap scroll-x"><div class="spectrum" id="spectrum"></div><div class="axis"><span>← More literal: you do more of the interpreting</span><span>More interpretive: the translator does more of it →</span></div></div>
+    <p class="hint">Hover a circle for details. Click to keep it open and follow the links.</p>
+    <div id="credit"></div>
+  </section>
+
+  <section class="block">
+    <h2>Three ways to translate</h2>
+    <div class="glossary">
+      <button class="card z-formal" style="border-top:4px solid var(--c);text-align:left" data-pop="formal"><span class="pill">Word for word</span><h3>Formal equivalence</h3><p>Keeps the original words, grammar, and idioms as far as English allows. Best for close study, but it can read stiffly.</p></button>
+      <button class="card z-dynamic" style="border-top:4px solid var(--c);text-align:left" data-pop="dynamic"><span class="pill">Thought for thought</span><h3>Dynamic equivalence</h3><p>Translates the meaning of each phrase into natural English. Easier to read aloud, with more interpretive choices made for you.</p></button>
+      <button class="card z-para" style="border-top:4px solid var(--c);text-align:left" data-pop="para"><span class="pill">Restated</span><h3>Paraphrase</h3><p>Retells the text in fresh, contemporary language, often from an English base rather than the original languages. Good for a first read, not for study.</p></button>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Two warnings on the far right</h2>
+    <div class="verdict">
+      <aside class="btl trad" data-pop="sect" tabindex="0"><span class="lab">Sectarian “translations”</span><p>The <b>New World Translation</b> (Jehovah’s Witnesses) and the <b>Joseph Smith Translation</b> (Latter-day Saints) change the text to fit a group’s distinctive doctrine. The NWT renders John 1:1 as “the Word was a god,” and the JST adds whole passages that no manuscript contains.</p></aside>
+      <aside class="btl guess"><span class="lab">Wes Huff’s assessment</span><p>Huff argues that in many ways “translations” like The Passion Translation and The Mirror Bible are <em>more</em> problematic than the NWT, because they add large amounts of material to the text while being marketed to ordinary Christians as Bibles. In 2022 Bible Gateway removed TPT from its site.</p></aside>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Compare two translations</h2>
+    <p class="sub">Pick any two to see them side by side.</p>
+    <div class="compare"><div><select id="cmpA" aria-label="First translation"></select><div id="cardA"></div></div><div><select id="cmpB" aria-label="Second translation"></select><div id="cardB"></div></div></div>
+  </section>
+
+  <section class="block">
+    <div class="store" id="store"></div>
+  </section>
+
+  <p class="foot">Dates are first full publication, with major revisions noted. Reading levels are approximate US grade levels as commonly reported by publishers. Scripture links on this site open the CSB.</p>
+</main>
+<script src="nav.js"></script><script src="kit.js"></script>
+<script src="reftagger.js"></script>
+<script src="wordlink.js"></script>
+<script>
+kitHeader('bible-translations.html');
+
+// Amazon list of recommended Bibles. Leave empty to show a "coming soon" note instead.
+const STOREFRONT_URL = 'https://www.amazon.com/shop/jtford/list/20X1DFGDLX86V?ref_=aipsflist&tag=jacobford-20&originMarketplaceId=ATVPDKIKX0DER';
+
+// [abbr, name, zone, x (0–100 along the bar; sets order within its band), side (<0 above · >0 below), year, made by, base text, tradition, reading level (1–5 scale: 1 easiest), good for, notes]
+const T = [
+  ['INT', 'Interlinear', 'formal', 1.5, 1, 'Various', 'Many publishers', 'Hebrew and Greek with English under each word', 'Study tool', 5, 'Seeing exactly which word is which', 'Not a translation you read straight through. The English glosses follow the original word order, so it often isn’t grammatical English.'],
+  ['NASB', 'New American Standard Bible', 'formal', 6.5, 2, '1971 (rev. 1995, 2020)', 'The Lockman Foundation', 'Nestle-Aland Greek; Biblia Hebraica', 'Evangelical', 5, 'Word studies and close reading', 'Long regarded as the most literal mainstream English Bible. The 1995 edition is still widely used next to the 2020 update.'],
+  ['LSB', 'Legacy Standard Bible', 'formal', 9.5, 1, '2021', 'The Master’s Seminary / Three Sixteen Publishing', 'Revision of the NASB 1995', 'Evangelical', 5, 'Consistency of key terms', 'Renders God’s name as “Yahweh” and “slave” for doulos, and aims to translate each Greek or Hebrew word the same way wherever practical.'],
+  ['NRSV', 'New Revised Standard Version', 'formal', 13.5, 2, '1989 (NRSVue 2021)', 'National Council of Churches', 'Critical Hebrew and Greek texts', 'Ecumenical; with Apocrypha', 4, 'Academic and ecumenical settings', 'The standard in many universities and mainline churches. Uses gender-inclusive language for people where its translators judged the original intends both men and women.'],
+  ['ESV', 'English Standard Version', 'formal', 17, 1, '2001 (rev. 2016)', 'Crossway', 'Revision of the RSV (1971)', 'Evangelical', 4, 'Study, preaching, memorizing', 'Keeps the RSV’s literary tone while correcting what evangelicals saw as its theological weak points.'],
+  ['NABRE', 'New American Bible, Revised Edition', 'formal', 21.5, 2, '2011 (NAB 1970)', 'US Conference of Catholic Bishops', 'Critical texts; includes deuterocanon', 'Catholic', 4, 'Catholic study; the US Mass readings are based on the NAB', 'Its footnotes and introductions reflect Catholic scholarship.'],
+  ['KJV', 'King James Version', 'formal', 25, 1, '1611 (standard text 1769)', 'Church of England scholars', 'Textus Receptus; Masoretic Text', 'Protestant', 5, 'Literary heritage and memorization', 'The most influential English book ever printed. Older English (“thee,” “thou”) and a Greek text built from fewer, later manuscripts than modern versions use.'],
+  ['BSB', 'Berean Standard Bible', 'formal', 27, 1, '2016 (rev. 2022)', 'Bible Hub (public domain since 2023)', 'Critical Greek text; Masoretic Text', 'Evangelical', 3, 'Free reading and study online', 'Free for anyone to copy. Originally called the Berean Study Bible; it reads plainly while staying close to the original wording.'],
+  ['AMP', 'Amplified Bible', 'formal', 28.5, 2, '1965 (rev. 2015)', 'The Lockman Foundation', 'Critical texts, with expansions', 'Evangelical', 4, 'Seeing a word’s range of meaning', 'Adds bracketed alternatives inside the text. Helpful as a word study, but the reader can’t always tell which shade the original intends.'],
+  ['NKJV', 'New King James Version', 'formal', 31.5, 1, '1982', 'Thomas Nelson', 'Textus Receptus; Masoretic Text', 'Protestant', 4, 'KJV readers who want modern English', 'Updates the KJV’s language while keeping its underlying Greek text.'],
+  ['NJPS', 'Tanakh (New JPS)', 'dynamic', 33.5, -1, '1985', 'Jewish Publication Society', 'Masoretic Text', 'Jewish', 4, 'Reading the Hebrew Bible as Jewish readers do', 'Old Testament only, in the Jewish order of Law, Prophets, and Writings.'],
+  ['CSB', 'Christian Standard Bible', 'dynamic', 37, -2, '2017 (HCSB 2004)', 'Holman Bible Publishers', 'Critical Hebrew and Greek texts', 'Evangelical', 3, 'Readable study and teaching', 'Calls its method “optimal equivalence”: literal where that is clear, freer where literal would mislead. This site links to the CSB.'],
+  ['NAB', 'New American Bible', 'dynamic', 40.5, -1, '1970', 'Catholic Biblical Association', 'Critical texts; includes deuterocanon', 'Catholic', 3, 'Older Catholic editions', 'The predecessor of the NABRE.'],
+  ['NJB', 'New Jerusalem Bible', 'dynamic', 44, -2, '1985 (RNJB 2019)', 'Catholic scholars (from the French Bible de Jérusalem)', 'Original languages, guided by the French', 'Catholic', 3, 'Literary reading with scholarly notes', 'Renders God’s name as “Yahweh” in the Old Testament.'],
+  ['NIV', 'New International Version', 'dynamic', 47.5, -1, '1978 (rev. 1984, 2011)', 'Biblica / Zondervan', 'Critical Hebrew and Greek texts', 'Evangelical', 3, 'Everyday reading', 'The best-selling modern English Bible. It balances accuracy and readability, leaning toward readability.'],
+  ['NET', 'New English Translation', 'dynamic', 51, -2, '2005', 'Biblical Studies Press', 'Critical texts', 'Evangelical', 3, 'Its 60,000+ translators’ notes', 'Free online. The notes explain each hard choice, which makes it a very good second Bible for study.'],
+  ['NCV', 'New Century Version', 'dynamic', 54.5, -1, '1987', 'Word Publishing / Thomas Nelson', 'Critical texts', 'Evangelical', 2, 'Young readers', 'Written at about a third-grade vocabulary.'],
+  ['NLT', 'New Living Translation', 'dynamic', 58, -2, '1996 (rev. 2015)', 'Tyndale House', 'Critical texts; began as a revision of The Living Bible', 'Evangelical', 2, 'Devotional reading and reading aloud', 'Ninety scholars turned the Living Bible paraphrase into a true translation from the original languages.'],
+  ['WEB', 'World English Bible', 'dynamic', 61.5, -1, '2000', 'Volunteers (public domain)', 'Revision of the ASV (1901), Majority Text', 'Protestant', 3, 'Free use in apps and print', 'Public domain, so anyone can copy it. Wes Huff places it here; many readers would put it nearer the formal end.'],
+  ['NIRV', 'New International Reader’s Version', 'dynamic', 65, -2, '1996', 'Biblica / Zondervan', 'Simplified from the NIV', 'Evangelical', 1, 'Children and new English readers', 'Short sentences and simple words, at about a third-grade level.'],
+  ['GNT', 'Good News Translation', 'para', 67.5, 2, '1976 (NT 1966)', 'American Bible Society', 'Critical texts', 'Ecumenical', 2, 'Clear first reading', 'Translated from the original languages, but freely. Wes Huff places it at the start of the paraphrase range.'],
+  ['CEV', 'Contemporary English Version', 'para', 71, 1, '1995', 'American Bible Society', 'Critical texts', 'Ecumenical', 1, 'Listening and reading aloud', 'Written to be understood when heard, not just read.'],
+  ['GW', 'God’s Word', 'para', 75, 2, '1995', 'God’s Word to the Nations', 'Critical texts', 'Lutheran roots', 2, 'Natural, plain English', 'Calls its method “closest natural equivalence.”'],
+  ['MSG', 'The Message', 'para', 78.5, 1, '2002 (NT 1993)', 'Eugene Peterson / NavPress', 'One man’s rendering, checked by scholars', 'Evangelical', 1, 'Hearing a familiar passage freshly', 'A pastor’s paraphrase into modern American idiom. Peterson himself meant it as a reading Bible, not a study Bible.'],
+  ['TLB', 'The Living Bible', 'para', 82.5, 2, '1971', 'Kenneth Taylor', 'Paraphrase of the ASV (1901)', 'Evangelical', 1, 'Historical interest; replaced by the NLT', 'Taylor wrote it for his children. It’s a paraphrase of an English Bible, not a translation.'],
+  ['ERV', 'Easy-to-Read Version', 'para', 86, 1, '1987', 'World Bible Translation Center', 'Critical texts', 'Evangelical', 1, 'Readers with limited English', 'Uses a restricted vocabulary.'],
+  ['TPT', 'The Passion Translation', 'para', 92, 1, '2017 onward (incomplete)', 'Brian Simmons / BroadStreet', 'Claims Aramaic and Greek sources', 'Charismatic', 1, 'Not recommended for study', 'One man’s work, with many words and phrases that have no basis in any manuscript. Bible Gateway removed it in 2022.'],
+  ['TMB', 'The Mirror Bible', 'para', 98, 2, '2012 onward (NT only)', 'François du Toit', 'Free paraphrase with commentary', 'Universalist leaning', 1, 'Not recommended for study', 'Blends text and the author’s commentary into one, so readers can’t tell which is which.'],
+  ['NWT', 'New World Translation', 'sect', 92.5, -1, '1961 (NT 1950; rev. 2013)', 'Watch Tower Bible and Tract Society', 'Westcott-Hort Greek; Hebrew texts', 'Jehovah’s Witnesses', 3, 'Understanding Jehovah’s Witness beliefs', 'Translators were anonymous. It inserts “Jehovah” 237 times in the New Testament and renders John 1:1 “the Word was a god.”'],
+  ['JST', 'Joseph Smith Translation', 'sect', 98, -1, '1867 (written 1830–33)', 'Joseph Smith / Community of Christ', 'KJV with revelatory additions', 'Latter-day Saints', 5, 'Understanding Latter-day Saint beliefs', 'Smith revised the KJV by what he called revelation, adding passages such as an expanded Genesis that have no manuscript support.'],
+];
+const ZONE = { formal: 'Formal equivalence', dynamic: 'Dynamic equivalence', para: 'Paraphrase', sect: 'Sectarian' };
+const LEVEL = ['', 'Easy', 'Easy to moderate', 'Moderate', 'Demanding', 'Very demanding'];
+const byAbbr = Object.fromEntries(T.map(t => [t[0], t]));
+const meter = n => `<div class="meter" aria-label="${LEVEL[n]}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
+
+T.forEach(([a, n, z, , , y, by, base, trad, lvl, good, note]) => POP[a] = {
+  k: ZONE[z], t: `${n} <span style="color:var(--muted);font-size:.7em">${a === 'INT' ? '' : a}</span>`,
+  dl: [['Published', y], ['Made by', by], ['Based on', base], ['Tradition', trad], ['Reading', LEVEL[lvl]], ['Good for', good]], d: note,
+  go: STOREFRONT_URL && !['NWT', 'JST', 'TPT', 'TMB'].includes(a) ? [[STOREFRONT_URL, 'See recommended editions']] : [],
+});
+Object.assign(POP, {
+  formal: { k: 'Translation method', t: 'Formal equivalence', d: 'Also called “word for word.” The translator keeps the original’s words, grammar, and images, even when the English comes out a little stiff. You do more of the interpreting yourself, which is why these are favored for detailed study.', dl: [['Examples', 'NASB, LSB, ESV, KJV, NKJV']], refs: ['Matthew 5:18'] },
+  dynamic: { k: 'Translation method', t: 'Dynamic equivalence', d: 'Also called “thought for thought.” The translator asks what each sentence means and says that in natural English. Every translation does some of this; these do more of it.', dl: [['Examples', 'NIV, NLT, CSB, NET']], refs: ['Nehemiah 8:8'] },
+  para: { k: 'Translation method', t: 'Paraphrase', d: 'A free retelling, often by one person and sometimes from an English Bible rather than the Hebrew and Greek. Paraphrases can make a familiar passage feel new, but they put a lot of interpretation into the text itself.', dl: [['Examples', 'The Message, The Living Bible']] },
+  sect: { k: 'Warning', t: 'Sectarian translations', d: 'A sectarian translation alters the wording to support one group’s distinctive doctrine. Compare John 1:1 in the NWT (“the Word was a god”) with every major translation (“the Word was God”).', refs: ['John 1:1', 'Colossians 1:16–17'], go: [['ologies.html#christology', 'Christology: who is Jesus?']] },
+});
+
+let filter = 'All';
+const FILTERS = ['All', 'Evangelical', 'Catholic', 'Ecumenical', 'Jewish', 'Public domain'];
+const matches = t => filter === 'All' || (filter === 'Public domain' ? /public domain/i.test(t[6]) || t[0] === 'KJV' : t[8].includes(filter));
+function drawSpectrum() {
+  // Each band holds its translations evenly spaced in x order; rows alternate so neighbours never collide.
+  const BAR = 136, BAR_B = BAR + 64, ROW = { '-1': 72, '-2': 10, 1: 212, 2: 274 }, R = 26, PAD = 6;
+  const GROUP = { formal: 0, dynamic: 1, para: 2, sect: 2 }, col = '((100% - 8px) / 3)', pos = {};
+  [0, 1, 2].forEach(g => {
+    const items = T.filter(t => GROUP[t[2]] === g).sort((a, b) => (a[2] === 'sect') - (b[2] === 'sect') || a[3] - b[3]), n = { up: 0, down: 0 };
+    items.forEach((t, i) => {
+      const side = t[4] < 0 ? 'up' : 'down', tier = (n[side]++ % 2 + 1) * (side === 'up' ? -1 : 1);
+      pos[t[0]] = { tier, left: `calc(${g} * ${col} + ${4 * g + R + PAD}px + ${i / (items.length - 1)} * (${col} - ${2 * (R + PAD)}px))` };
+    });
+  });
+  document.getElementById('spectrum').innerHTML = `<div class="band"><div class="bf"><b>FORMAL EQUIVALENCE</b><small>Word for word</small></div><div class="bd"><b>DYNAMIC EQUIVALENCE</b><small>Thought for thought</small></div><div class="bp"><b>PARAPHRASES</b><small>Restated</small><em>Sectarian<br>“translations”</em></div></div>` +
+    T.map(t => {
+      const [a, , z] = t, { tier, left } = pos[a], up = tier < 0, y = ROW[tier];
+      const stem = up ? BAR - (y + 2 * R) : y - BAR_B + 4.5;
+      return `<div class="tr z-${z}${up ? ' up' : ''}${a === 'INT' ? ' wide' : ''}${matches(t) ? '' : ' dim'}" style="left:${left};top:${up ? y : BAR_B - 4.5}px"><span class="dot"></span><span class="stem" style="height:${stem}px"></span><button data-pop="${a}">${a === 'INT' ? 'INTER<br>LINEAR' : a}</button></div>`;
+    }).join('');
+  kitPopsReady();
+}
+document.getElementById('filters').innerHTML = FILTERS.map(f => `<button class="chip" aria-pressed="${f === filter}">${f}</button>`).join('');
+document.getElementById('filters').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filter = b.textContent;
+  document.querySelectorAll('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  drawSpectrum();
+};
+document.getElementById('credit').innerHTML = huffCredit('“Bible Translation Philosophies”', 'Placements follow his chart; the descriptions are ours.');
+
+function card(a) {
+  const [, n, z, , , y, by, base, trad, lvl, good, note] = byAbbr[a];
+  return `<div class="cmp-card z-${z}"><span class="pill">${ZONE[z]}</span><h3>${n}</h3><p style="margin:3px 0 0;font-size:12.5px">${note}</p>
+    <dl><dt>Published</dt><dd>${y}</dd><dt>Made by</dt><dd>${by}</dd><dt>Based on</dt><dd>${base}</dd><dt>Tradition</dt><dd>${trad}</dd><dt>Reading</dt><dd>${LEVEL[lvl]}${meter(lvl)}</dd><dt>Good for</dt><dd>${good}</dd></dl></div>`;
+}
+['A', 'B'].forEach((s, i) => {
+  const sel = document.getElementById('cmp' + s);
+  sel.innerHTML = T.map(t => `<option value="${t[0]}"${t[0] === (i ? 'NLT' : 'ESV') ? ' selected' : ''}>${t[1]}${t[0] === 'INT' ? '' : ' (' + t[0] + ')'}</option>`).join('');
+  const draw = () => document.getElementById('card' + s).innerHTML = card(sel.value);
+  sel.onchange = draw; draw();
+});
+document.getElementById('store').innerHTML = `<div><div class="eyebrow">Recommended editions</div><h3>Bibles we recommend</h3><p>Study Bibles, reader’s editions, and gift Bibles in the translations above, picked for faithful text and good print.</p>${STOREFRONT_URL ? '<p><small>As an Amazon Associate I earn from qualifying purchases.</small></p>' : ''}</div>` +
+  (STOREFRONT_URL ? `<a href="${STOREFRONT_URL}" target="_blank" rel="noopener sponsored">See the list on Amazon ↗</a>` : `<span class="btn">Storefront coming soon</span>`);
+drawSpectrum();
+</script>
+</body>
+</html>

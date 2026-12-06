@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>About the Bible · Scarlet Thread</title>
+<meta name="description" content="Interactive graphics on the whole story of the Bible, when each book was written, the Dead Sea Scrolls, the canonical and apocryphal gospels, and a seven-question method for reading any passage.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2230'/%3E%3Crect x='29' y='6' width='6' height='52' rx='1.5' fill='%23E8E8E3'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%231D2230' stroke-width='8.5' stroke-linecap='round'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%23D4707E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+Phoenician&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+:root { --e-start: #B3203A; --e-israel: #3F8A55; --e-judah: #2E6E9E; --e-north: #5B8FB9; --e-jesus: #7A1E3A; --e-church: #8A5A20;
+  --c-canon: #2E6E9E; --c-apoc: #A07A2C; --c-forge: #B3203A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --e-start: #F07A8C; --e-israel: #7CC49A; --e-judah: #79B2DE; --e-north: #A5C8E6; --e-jesus: #F07A8C; --e-church: #C89B3C; --c-canon: #79B2DE; --c-apoc: #C89B3C; --c-forge: #F07A8C; } }
+:root[data-theme="dark"] { --e-start: #F07A8C; --e-israel: #7CC49A; --e-judah: #79B2DE; --e-north: #A5C8E6; --e-jesus: #F07A8C; --e-church: #C89B3C; --c-canon: #79B2DE; --c-apoc: #C89B3C; --c-forge: #F07A8C; }
+
+svg text { font-family: var(--body); fill: var(--ink); }
+svg .lbl { font-weight: 700; font-size: 13px; letter-spacing: .6px; }
+svg .sm { font-size: 9.5px; fill: var(--muted); }
+svg .mono { font-family: var(--mono); font-size: 9px; fill: var(--muted); }
+svg .node { fill: var(--raised); stroke-width: 3; }
+.hit { fill: transparent; }
+
+/* The story */
+.story svg { min-width: 760px; }
+.e-start { --e: var(--e-start); } .e-israel { --e: var(--e-israel); } .e-judah { --e: var(--e-judah); } .e-north { --e: var(--e-north); } .e-jesus { --e: var(--e-jesus); } .e-church { --e: var(--e-church); }
+.story .node { stroke: var(--e); }
+.story .lbl { fill: var(--e); }
+
+/* Book charts */
+.books svg { min-width: 720px; }
+.row-bg { fill: transparent; }
+g.row:hover .row-bg, g.row.is-active .row-bg, g.row.hl .row-bg { fill: var(--sunken); }
+.bar { fill: var(--c); }
+.sec-law { --c: #A0522D; } .sec-hist { --c: #3F8A55; } .sec-poet { --c: #7A4E8E; } .sec-maj { --c: #2E6E9E; } .sec-min { --c: #5B8FB9; }
+.sec-gos { --c: #B3203A; } .sec-paul { --c: #2E6E9E; } .sec-gen { --c: #A07A2C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-law { --c: #E09A6E; } :root:not([data-theme="light"]) .sec-hist { --c: #7CC49A; } :root:not([data-theme="light"]) .sec-poet { --c: #C39BD6; } :root:not([data-theme="light"]) .sec-maj, :root:not([data-theme="light"]) .sec-paul { --c: #79B2DE; } :root:not([data-theme="light"]) .sec-min { --c: #A5C8E6; } :root:not([data-theme="light"]) .sec-gos { --c: #F07A8C; } :root:not([data-theme="light"]) .sec-gen { --c: #C89B3C; } }
+.grid-line { stroke: var(--rule); stroke-width: 1; }
+.guide { stroke: var(--thread); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .7; }
+g.guide-g text { fill: var(--thread); font-size: 9px; font-weight: 700; }
+.dim-row { opacity: .22; }
+
+/* NT map */
+.map-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.map svg { min-width: 640px; }
+.map .sea { fill: var(--sea); }
+.map .land { fill: var(--land); stroke: var(--land-line); stroke-width: 1; }
+.city circle { fill: var(--ink); stroke: var(--land); stroke-width: 2; }
+.city text { font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--land); stroke-width: 3.5px; stroke-linejoin: round; }
+.city .cnt { font-size: 9px; font-weight: 400; fill: var(--muted); }
+.city.hl circle, .city.is-active circle { fill: var(--thread); r: 9; }
+.city.hl text:first-of-type { fill: var(--thread); }
+
+/* Dead Sea */
+.dss-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 16px; align-items: start; margin-top: 13px; }
+.dsmap { border: 1px solid var(--rule); border-radius: 8px; background: var(--land); overflow: hidden; }
+.dsmap svg { display: block; width: 100%; height: auto; max-height: 560px; }
+.dsmap .lake { fill: var(--sea); stroke: var(--sea-ink); stroke-width: 1.2; }
+.dsmap .river { fill: none; stroke: var(--sea-ink); stroke-width: 2; }
+.site circle { fill: var(--sc); stroke: var(--land); stroke-width: 2.5; }
+.site text { font-size: 13px; font-weight: 700; fill: var(--sc); paint-order: stroke; stroke: var(--land); stroke-width: 4px; stroke-linejoin: round; }
+.site .sm { font-size: 9px; font-weight: 400; fill: var(--muted); }
+.copies { display: grid; gap: 6px; margin-top: 10px; }
+.copy { display: grid; grid-template-columns: 112px minmax(0, 1fr) 34px; align-items: center; gap: 8px; border: 0; background: none; padding: 2px 0; text-align: left; }
+.copy span:first-child { font-size: 12px; }
+.copy .track { height: 16px; background: var(--sunken); border-radius: 3px; overflow: hidden; }
+.copy .track i { display: block; height: 100%; background: var(--gold-line); border-radius: 3px; }
+.copy b { font: 600 13px var(--mono); text-align: right; }
+.copy:hover .track i, .copy.is-active .track i { background: var(--thread); }
+.lang { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lang button { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); background: var(--raised); border-radius: 999px; padding: 5px 11px 5px 5px; }
+.lang button i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); font: 600 16px var(--title); font-style: normal; }
+.lang button small { color: var(--muted); font-size: 10px; }
+.isaiah { margin-top: 11px; border: 1px solid var(--rule); border-radius: 8px; background: var(--raised); padding: 11px; }
+.isaiah svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.sheet { fill: #E9DDBF; stroke: #B79C63; stroke-width: 1; }
+.colline { stroke: #A88E57; stroke-width: .8; opacity: .55; }
+.ismark circle { fill: var(--thread); stroke: var(--raised); stroke-width: 2; }
+.ismark text { font-size: 10px; font-weight: 700; fill: var(--thread); }
+.paleo { font-family: "Noto Sans Phoenician", var(--title); font-size: 44px; letter-spacing: 6px; color: var(--thread); line-height: 1; direction: rtl; unicode-bidi: bidi-override; }
+.find2021 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 13px; }
+.find2021 > * { text-align: left; }
+
+/* Gospels */
+.gos svg { min-width: 820px; }
+.cent { opacity: .9; }
+.gbar { fill: var(--c); }
+.gl-canon { --c: var(--c-canon); } .gl-apoc { --c: var(--c-apoc); } .gl-forge { --c: var(--c-forge); }
+g.gitem text { font-size: 10.5px; font-weight: 700; fill: var(--c); paint-order: stroke; stroke: var(--raised); stroke-width: 3px; stroke-linejoin: round; }
+g.gitem text.d { font-weight: 400; font-size: 9px; fill: var(--muted); }
+g.gitem.dim-row { opacity: .15; }
+
+/* 7 Arrows */
+.arrows { display: grid; gap: 6px; margin-top: 14px; }
+.arrow { --c: var(--thread); display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 11px; width: 100%; border: 1px solid var(--rule); background: var(--raised); border-radius: 6px 40px 40px 6px; padding: 8px 18px 8px 8px; text-align: left; position: relative; transition: transform .12s, border-color .12s; }
+.arrow:hover { transform: translateX(4px); border-color: var(--c); }
+.arrow[aria-expanded="true"] { border-color: var(--c); background: var(--surface); }
+.arrow .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--on-thread); font: 600 20px var(--title); }
+.arrow strong { font: 600 17px/1.3 var(--title); display: block; }
+.arrow small { color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.arrow .chev { color: var(--c); font-size: 18px; }
+.ag-1 { --c: #2E6E9E; } .ag-2 { --c: #7A4E8E; } .ag-3 { --c: #B3203A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ag-1 { --c: #79B2DE; } :root:not([data-theme="light"]) .ag-2 { --c: #C39BD6; } :root:not([data-theme="light"]) .ag-3 { --c: #F07A8C; } }
+.arrow-body { border-left: 3px solid var(--c); margin: -2px 0 6px 26px; padding: 5px 0 5px 16px; display: grid; gap: 8px; }
+.arrow-body p { margin: 0; max-width: 70ch; }
+.arrow-body .eg { background: var(--sunken); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; }
+.arrow-body .eg b { font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); display: block; }
+.arrow-body textarea { width: 100%; min-height: 76px; font: 13px/1.5 var(--body); color: var(--ink); background: var(--raised); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 8px; resize: vertical; }
+.passage { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 11px; }
+.passage input { font: inherit; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--raised); color: var(--ink); min-width: 220px; }
+.passage a, .passage button { font-size: 12px; font-weight: 700; }
+.passage button { border: 1px solid var(--rule-strong); background: var(--surface); border-radius: 6px; padding: 7px 10px; }
+.groups { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+.groups span { display: inline-flex; align-items: center; gap: 5px; }
+.groups i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+
+@media (max-width: 820px) { .dss-grid { grid-template-columns: 1fr; } }
+/* On a phone each chart shrinks to the screen's width; pinch to zoom in on it. */
+@media (max-width: 700px) { .story svg, .books svg, .map svg, .isaiah svg, .gos svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Resources · About the Bible</div>
+    <h1>About the Bible: its story, its books, its manuscripts</h1>
+    <p class="lede">How the whole story fits together, when each book was written, what the Dead Sea Scrolls showed us, why some “gospels” never made it in, and a simple way to read any passage well. Every graphic is interactive: hover or tap a piece to learn more, and follow the links into the deep dives.</p>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div id="panel"></div>
+  <p class="foot">Dates follow this study’s chronology (Jesus born 4 BC, crucified AD 33) and the early date of the Exodus (c. 1446 BC). Book dates are the ones conservative scholars generally give; many critical scholars date several books later, and the popovers say where the debate matters. Scripture links open the CSB.</p>
+</main>
+<script src="nav.js"></script><script src="kit.js"></script>
+<script src="reftagger.js"></script>
+<script src="wordlink.js"></script>
+<script>
+kitHeader('about-the-bible.html');
+const DD = 'deep-dives.html#', CH = 'church-history.html#', APP = 'Scarlet-Thread.html#view=';
+const svgEl = (vb, body, cls = '') => `<svg viewBox="${vb}" class="${cls}" role="group">${body}</svg>`;
+
+/* ============ 1. THE STORY ============ */
+// [id, x, y, era, label, sub, label side (r|l|a|b), pop]
+const STORY = [
+  ['creation', 200, 46, 'start', 'CREATION', 'Genesis 1–2', 'r', { k: 'The beginning', t: 'Creation', d: 'God makes the heavens and the earth by His word, and makes humanity in His image to rule the world under Him. Genesis gives no calendar year.', refs: ['Genesis 1:1', 'Genesis 1:26–28', 'John 1:1–3'], go: [['ologies.html#anthropology', 'Anthropology: what is a human being?'], ['ologies.html#theology-proper', 'Theology proper: who is God?']] }],
+  ['fall', 200, 104, 'start', 'FALL', 'Genesis 3', 'r', { k: 'The problem', t: 'The Fall', d: 'Adam and Eve disobey, death enters the world, and they are exiled from the garden. The first promise of rescue comes in the same chapter: the woman’s offspring will crush the serpent’s head.', refs: ['Genesis 3:15', 'Romans 5:12'], go: [['ologies.html#hamartiology', 'Hamartiology: what is sin?']] }],
+  ['flood', 200, 166, 'israel', 'FLOOD', 'Noah · Genesis 6–9', 'r', { k: 'Judgment and mercy', t: 'The Flood', d: 'God judges a violent world and saves Noah’s family in the ark, then promises never again to destroy the earth by flood. The rainbow is the sign of that covenant.', refs: ['Genesis 6:5–8', 'Genesis 9:8–17', '1 Peter 3:20–21'] }],
+  ['patriarchs', 200, 232, 'israel', 'PATRIARCHS', 'Abraham · Isaac · Jacob', 'r', { k: 'c. 2000–1800 BC', t: 'The patriarchs', d: 'God calls Abraham out of Ur and promises land, descendants, and blessing for all nations through him. The promise passes to Isaac, then Jacob (Israel), whose twelve sons become the twelve tribes.', refs: ['Genesis 12:1–3', 'Genesis 15:6', 'Galatians 3:8'], go: [[APP + 'timeline', 'Walk the patriarchs on the Timeline']] }],
+  ['exodus', 200, 300, 'israel', 'EXODUS', 'Moses · c. 1446 BC', 'l', { k: 'c. 1446 BC', t: 'The Exodus', d: 'After four centuries in Egypt, God brings Israel out through Moses with ten plagues, the Passover, and the crossing of the sea. At Sinai He gives the law and makes Israel His covenant people.', refs: ['Exodus 12:1–14', 'Exodus 14', 'Exodus 20:1–17'], go: [[DD + 'red-sea', 'Deep dive: the Exodus and the Red Sea']] }],
+  ['land', 200, 356, 'israel', 'PROMISED LAND', 'Joshua · Judges', 'r', { k: 'c. 1406–1050 BC', t: 'The Promised Land and the judges', d: 'Joshua leads Israel into Canaan. Then comes a cycle that repeats for three centuries: the people turn to idols, are oppressed, cry out, and God raises up a judge to rescue them.', refs: ['Joshua 1:1–9', 'Judges 2:16–19', 'Judges 21:25'] }],
+  ['kings', 200, 414, 'israel', 'KINGS', 'Saul · David · Solomon', 'l', { k: 'c. 1050–930 BC', t: 'The united kingdom', d: 'Israel asks for a king. Saul fails; David, the shepherd who faced Goliath, receives God’s promise of an everlasting throne; Solomon builds the temple and gains great wisdom but turns to his wives’ gods late in life.', refs: ['1 Samuel 8:4–7', '2 Samuel 7:12–16', '1 Kings 11:4'], go: [[DD + 'goliath', 'Deep dive: David and Goliath']] }],
+  ['temple', 200, 468, 'israel', 'TEMPLE', 'Built c. 966–959 BC', 'l', { k: 'c. 966 BC', t: 'Solomon’s temple', d: 'God’s presence fills the temple Solomon builds in Jerusalem. It stands for nearly four centuries, until Babylon burns it in 586 BC.', refs: ['1 Kings 6:1', '1 Kings 8:10–11', 'John 2:19–21'] }],
+  ['divided', 200, 530, 'judah', 'KINGDOM DIVIDED', '930 BC', 'l', { k: '930 BC', t: 'The kingdom divides', d: 'After Solomon’s death, ten northern tribes break away under Jeroboam as Israel, with Samaria as its later capital. Judah and Benjamin stay with David’s line in Jerusalem.', refs: ['1 Kings 12:16–20'], go: [[DD + 'carmel', 'Deep dive: Elijah confronts the north on Mount Carmel']] }],
+  ['assyria', 600, 560, 'north', 'EXILE TO ASSYRIA', 'Samaria falls · 722 BC', 'r', { k: '722 BC', t: 'Israel falls to Assyria', d: 'The northern kingdom never has a faithful king. After two centuries of warnings from prophets like Elijah, Amos, and Hosea, Assyria destroys Samaria and scatters the ten tribes.', refs: ['2 Kings 17:6–18', 'Hosea 11:1–9'], go: [[DD + 'jonah', 'Deep dive: Jonah and Nineveh, Assyria’s capital']] }],
+  ['babylon', 470, 352, 'judah', 'JERUSALEM DESTROYED', 'Exile to Babylon · 586 BC', 'br', { k: '605–586 BC', t: 'Judah exiled to Babylon', d: 'Nebuchadnezzar takes captives in three waves, including Daniel (605) and Ezekiel (597). In 586 BC his army burns Jerusalem and the temple. Jeremiah had warned of it, and promised a return after seventy years.', refs: ['2 Kings 25:8–12', 'Jeremiah 29:10–14', 'Psalm 137:1'], go: [['#ot', 'See which books were written in exile']] }],
+  ['return', 570, 296, 'judah', 'RETURN & REBUILDING', '538–445 BC', 'b', { k: '538–445 BC', t: 'Return and rebuilding', d: 'Cyrus of Persia lets the exiles go home. They rebuild the temple under Zerubbabel (finished 516 BC), Ezra teaches the law, and Nehemiah rebuilds the city walls in 52 days.', refs: ['Ezra 1:1–4', 'Nehemiah 6:15', 'Haggai 2:9'], go: [[DD + 'nehemiah', 'Deep dive: Nehemiah rebuilds the wall']] }],
+  ['silence', 668, 230, 'jesus', '', '', 'r', { k: 'c. 430 BC – AD 29', t: 'The 400 “silent” years', d: 'From Malachi to John the Baptist no new prophet speaks in Scripture. History was anything but quiet: Alexander the Great, the Greek kingdoms, the Maccabean revolt, the Hasmonean kings, and finally Rome. The Old Testament was translated into Greek, and the Dead Sea Scrolls were copied in these centuries.', refs: ['Malachi 4:5–6', 'Mark 1:2–4', 'Galatians 4:4'], go: [['#scrolls', 'The Dead Sea Scrolls'], [CH + 'caesars', 'Rome and the Caesars']] }],
+  ['birth', 752, 190, 'jesus', 'JESUS BORN', '4 BC', 'b', { k: '4 BC', t: 'The birth of Jesus', d: 'The promised son of David is born in Bethlehem, shortly before Herod the Great dies in 4 BC.', refs: ['Luke 2:1–20', 'Matthew 2:1–12', 'Micah 5:2'], go: [[DD + 'birth', 'Deep dive: the birth of Jesus'], [DD + 'parallel', 'The Gospels in parallel']] }],
+  ['cross', 800, 150, 'jesus', 'DEATH & RESURRECTION', 'Friday 3 April AD 33', 'a', { k: 'AD 33', t: 'Jesus’ death and resurrection', d: 'Jesus is crucified outside Jerusalem at Passover and rises on the third day, the center the whole story has been moving toward.', refs: ['1 Corinthians 15:3–8', 'Luke 24:25–27'], go: [[DD + 'cross', 'Deep dive: Jesus on the cross'], [DD + 'emmaus', 'Deep dive: the first Easter'], ['ologies.html#christology', 'Christology: who is Jesus?']] }],
+  ['pentecost', 900, 150, 'church', 'PENTECOST', 'The twelve apostles · AD 33', 'b', { k: 'AD 33', t: 'Pentecost', d: 'Fifty days after the resurrection the Spirit is poured out, Peter preaches, and about three thousand are baptized. The church begins in Jerusalem.', refs: ['Acts 2:1–41'], go: [[DD + 'pentecost', 'Deep dive: the day of Pentecost'], ['ologies.html#pneumatology', 'Pneumatology: the Holy Spirit']] }],
+  ['mission', 990, 150, 'church', 'GENTILE MISSION', 'The apostle Paul · AD 35–67', 'a', { k: 'AD 35–67', t: 'The Gentile mission', d: 'The persecutor Saul meets the risen Jesus and becomes Paul, apostle to the Gentiles. Churches spread across the Roman world, and most of the New Testament letters are written.', refs: ['Acts 9:1–19', 'Acts 13:46–48', 'Galatians 2:7–9'], go: [[DD + 'damascus', 'Deep dive: the Damascus road'], [CH + 'paul', 'Timeline of Paul’s ministry'], ['#nt', 'When the letters were written']] }],
+  ['church', 1075, 150, 'church', 'THE CHURCH', 'To the present', 'b', { k: 'AD 33 onward', t: 'The church', d: 'The story is still running: the gospel goes “to the ends of the earth,” and the church waits for Christ’s return and the new creation.', refs: ['Acts 1:8', 'Matthew 28:18–20', 'Revelation 21:1–5'], go: [[CH + 'church', 'Timeline of the early church'], ['ologies.html#ecclesiology', 'Ecclesiology: the church'], ['ologies.html#eschatology', 'Eschatology: last things']] }],
+];
+function story() {
+  const S = Object.fromEntries(STORY.map(s => [s[0], s]));
+  STORY.forEach(s => POP['st-' + s[0]] = s[7]);
+  const node = ([id, x, y, era, label, sub, side]) => {
+    if (id === 'silence') return '';
+    const anchor = side === 'l' ? 'end' : side === 'r' || side === 'br' ? 'start' : 'middle';
+    const lx = side === 'l' ? x - 22 : side === 'r' ? x + 22 : side === 'br' ? x + 14 : x, ly = side === 'a' ? y - 42 : side === 'b' || side === 'br' ? y + 34 : side === 'l' ? y - 8 : y - 2;
+    const mark = id === 'cross' ? `<circle class="node" cx="${x}" cy="${y}" r="17"/><path d="M${x} ${y - 10}v20M${x - 7} ${y - 4}h14" stroke="var(--e)" stroke-width="3" stroke-linecap="round"/>` : `<circle class="node" cx="${x}" cy="${y}" r="11"/>`;
+    return `<g class="e-${era}" data-pop="st-${id}">${mark}<rect class="hit" x="${anchor === 'end' ? lx - 190 : anchor === 'middle' ? lx - 95 : x - 14}" y="${Math.min(y, ly) - 18}" width="${anchor === 'start' ? 230 : 210}" height="${Math.abs(ly - y) + 38}"/><text class="lbl" x="${lx}" y="${ly}" text-anchor="${anchor}">${label}</text><text class="sm" x="${lx}" y="${ly + 16}" text-anchor="${anchor}">${sub}</text></g>`;
+  };
+  const stripes = Array.from({ length: 12 }, (_, i) => { const t = i / 11, x = 596 + t * 92, y = 282 - t * 64; return `<line x1="${x}" y1="${y + 16}" x2="${x + 6}" y2="${y - 16}" stroke="hsl(${210 - t * 180} 60% 55%)" stroke-width="6" stroke-linecap="round"/>`; }).join('');
+  const body = `
+    <defs><linearGradient id="col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--e-start)"/><stop offset=".22" stop-color="var(--e-israel)" stop-opacity=".5"/><stop offset=".3" stop-color="var(--e-israel)"/><stop offset="1" stop-color="var(--e-judah)"/></linearGradient>
+    <linearGradient id="church" x1="0" x2="1"><stop offset="0" stop-color="var(--e-church)"/><stop offset="1" stop-color="var(--ink)"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+    <rect x="194" y="46" width="12" height="484" rx="6" fill="url(#col)" opacity=".85"/>
+    <path d="M208 540 C 270 562, 330 560, 600 560" fill="none" stroke="var(--e-north)" stroke-width="10" stroke-linecap="round"/>
+    <text x="330" y="590" class="lbl" style="fill:var(--e-north);font-size:11px">NORTHERN KINGDOM: ISRAEL</text>
+    <path d="M210 530 L470 352" stroke="var(--e-judah)" stroke-width="12" stroke-linecap="round"/>
+    <text transform="translate(298 503) rotate(-34.4)" class="lbl" style="fill:var(--e-judah);font-size:11px">SOUTHERN KINGDOM: JUDAH</text>
+    <path d="M470 352 L570 296" stroke="var(--e-judah)" stroke-width="5" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <g data-pop="st-silence"><rect class="hit" x="586" y="190" width="120" height="130"/>${stripes}<text transform="translate(586 262) rotate(-34.8)" class="lbl" style="font-size:10px;fill:var(--muted)">400 YEARS OF SILENCE</text></g>
+    <path d="M752 190 L800 150" stroke="var(--e-jesus)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M818 150 L1120 150" stroke="url(#church)" stroke-width="12" stroke-linecap="round" marker-end="url(#ah)"/>
+    ${STORY.map(node).join('')}`;
+  return `<section class="figure story scroll-x">${svgEl('0 -10 1150 610', body)}</section>
+    <p class="hint">Hover a moment for the summary and the passages. Click to keep it open and jump to the deep dive.</p>
+    ${huffCredit('“Bible Timeline”', 'Dates are set to this study’s chronology, and the return from exile is added.')}`;
+}
+
+/* ============ 2. OLD TESTAMENT BOOKS ============ */
+// [abbr, book, early BC, late BC, traditional author, note, key refs]
+const OT = [
+  ['law', 'The Law', [
+    ['GEN', 'Genesis', 1446, 1406, 'Moses', 'Written during the wilderness years from older family records and God’s revelation.', ['Genesis 1:1', 'Luke 24:27']],
+    ['EXO', 'Exodus', 1446, 1406, 'Moses', 'Moses is said to write down the Lord’s words and Israel’s travels.', ['Exodus 24:4', 'Numbers 33:2']],
+    ['LEV', 'Leviticus', 1446, 1406, 'Moses', 'Given at Sinai in the first year after the Exodus.', ['Leviticus 27:34']],
+    ['NUM', 'Numbers', 1446, 1406, 'Moses', 'Covers the forty years in the wilderness.', ['Numbers 33:2']],
+    ['DEU', 'Deuteronomy', 1406, 1406, 'Moses (the last chapter by another hand)', 'Moses’ farewell sermons on the plains of Moab, just before his death. Chapter 34 records his death, so someone else, perhaps Joshua, finished it.', ['Deuteronomy 31:24–26', 'Deuteronomy 34:5–6']]]],
+  ['hist', 'History', [
+    ['JOS', 'Joshua', 1390, 1370, 'Joshua, with later additions', 'Written soon after the conquest, by an eyewitness (note “we” in 5:1 in some manuscripts).', ['Joshua 24:26']],
+    ['JDG', 'Judges', 1050, 1000, 'Unknown; tradition says Samuel', '“In those days there was no king” suggests a writer living under the early monarchy.', ['Judges 21:25']],
+    ['RUT', 'Ruth', 1010, 960, 'Unknown; tradition says Samuel', 'Ends with David’s genealogy, so it was written once David was known.', ['Ruth 4:17–22']],
+    ['1SA', '1 Samuel', 930, 722, 'Unknown; uses records of Samuel, Nathan, and Gad', 'Mentions “the kings of Judah” (27:6), so written after the kingdom divided in 930.', ['1 Chronicles 29:29']],
+    ['2SA', '2 Samuel', 930, 722, 'Unknown', 'Originally one book with 1 Samuel.', ['2 Samuel 7:12–16']],
+    ['1KI', '1 Kings', 561, 538, 'Unknown; tradition says Jeremiah', 'The last event is the release of King Jehoiachin in Babylon (561 BC), and the return from exile isn’t mentioned.', ['2 Kings 25:27–30']],
+    ['2KI', '2 Kings', 561, 538, 'Unknown', 'Originally one book with 1 Kings.', ['2 Kings 17:7–8']],
+    ['1CH', '1 Chronicles', 450, 400, 'Tradition says Ezra', 'Retells Israel’s story for the returned exiles, centered on David and the temple.', ['1 Chronicles 17:11–14']],
+    ['2CH', '2 Chronicles', 450, 400, 'Tradition says Ezra', 'Ends with Cyrus’s decree, the same words that open Ezra.', ['2 Chronicles 36:22–23']],
+    ['EZR', 'Ezra', 450, 440, 'Ezra', 'Partly in first person (“I, Ezra”).', ['Ezra 7:6', 'Ezra 7:27–28']],
+    ['NEH', 'Nehemiah', 430, 420, 'Nehemiah', 'Nehemiah’s own memoir, written after his second term as governor.', ['Nehemiah 1:1', 'Nehemiah 13:6–7'], DD + 'nehemiah'],
+    ['EST', 'Esther', 470, 400, 'Unknown', 'Set in the Persian court of Xerxes (486–465 BC). The only Old Testament book not found among the Dead Sea Scrolls.', ['Esther 4:14'], '#scrolls']]],
+  ['poet', 'Poetry and wisdom', [
+    ['JOB', 'Job', null, null, 'Unknown', 'The setting is patriarchal (Job offers his own sacrifices and wealth is counted in livestock), but no one knows when it was written. Dates proposed run from Moses’ time to Solomon’s and later.', ['Job 1:1', 'Job 19:25–27']],
+    ['PSA', 'Psalms', 1440, 530, 'David and others', 'Written across nearly a thousand years: from Moses (Psalm 90) through David (about half) to the exile (Psalm 137).', ['Psalm 90:1', 'Psalm 137:1']],
+    ['PRO', 'Proverbs', 960, 700, 'Solomon, with Agur, Lemuel, and others', 'Mostly Solomon’s; Hezekiah’s men copied a further collection around 700 BC.', ['Proverbs 1:1', 'Proverbs 25:1']],
+    ['ECC', 'Ecclesiastes', 940, 930, 'Solomon (traditional)', '“The son of David, king in Jerusalem.” Many conservative scholars hold Solomon wrote it late in life; others think a later sage writes in his voice.', ['Ecclesiastes 1:1', 'Ecclesiastes 12:13']],
+    ['SNG', 'Song of Songs', 965, 950, 'Solomon (traditional)', 'Likely from early in Solomon’s reign.', ['Song of Songs 1:1']]]],
+  ['maj', 'Major prophets', [
+    ['ISA', 'Isaiah', 740, 680, 'Isaiah', 'Ministered from Uzziah’s death (740) into Hezekiah’s reign. Critical scholars assign chapters 40–66 to later writers; conservatives read the book as Isaiah’s, as the New Testament quotes it.', ['Isaiah 6:1', 'John 12:38–41'], '#scrolls'],
+    ['JER', 'Jeremiah', 627, 580, 'Jeremiah, through Baruch', 'Dictated to his scribe Baruch over forty years, through the fall of Jerusalem.', ['Jeremiah 1:1–3', 'Jeremiah 36:4']],
+    ['LAM', 'Lamentations', 586, 586, 'Jeremiah (traditional)', 'Five laments over Jerusalem, written just after its fall.', ['Lamentations 1:1', 'Lamentations 3:22–23']],
+    ['EZK', 'Ezekiel', 593, 571, 'Ezekiel', 'A priest in exile in Babylon, dating his visions precisely.', ['Ezekiel 1:1–3']],
+    ['DAN', 'Daniel', 536, 530, 'Daniel', 'Conservatives date it to Daniel’s old age under Cyrus; critical scholars to about 165 BC. Copies at Qumran are from within decades of that later date.', ['Daniel 1:21', 'Matthew 24:15']]]],
+  ['min', 'Minor prophets', [
+    ['HOS', 'Hosea', 755, 715, 'Hosea', 'Prophet to the northern kingdom in its last decades.', ['Hosea 1:1']],
+    ['JOL', 'Joel', 835, 750, 'Joel', 'No king is named, so dates vary widely. Conservatives usually place it early.', ['Joel 2:28–32', 'Acts 2:16–21'], DD + 'pentecost'],
+    ['AMO', 'Amos', 760, 750, 'Amos', 'A shepherd from Tekoa preaching to the north “two years before the earthquake.”', ['Amos 1:1']],
+    ['OBA', 'Obadiah', 586, 553, 'Obadiah', 'Against Edom for gloating over Jerusalem’s fall. Some date it earlier, around 845 BC.', ['Obadiah 1:10–11']],
+    ['JON', 'Jonah', 780, 760, 'Jonah', 'Jonah son of Amittai prophesied under Jeroboam II.', ['2 Kings 14:25', 'Matthew 12:40'], DD + 'jonah'],
+    ['MIC', 'Micah', 735, 700, 'Micah', 'Contemporary of Isaiah; foretold Bethlehem as the ruler’s birthplace.', ['Micah 1:1', 'Micah 5:2']],
+    ['NAH', 'Nahum', 660, 612, 'Nahum', 'Foretells Nineveh’s fall, which came in 612 BC.', ['Nahum 1:1']],
+    ['HAB', 'Habakkuk', 609, 605, 'Habakkuk', 'Wrestles with God over the coming Babylonian invasion.', ['Habakkuk 2:4', 'Romans 1:17']],
+    ['ZEP', 'Zephaniah', 630, 627, 'Zephaniah', 'Preached under King Josiah, before his reforms.', ['Zephaniah 1:1']],
+    ['HAG', 'Haggai', 520, 520, 'Haggai', 'Four messages in 520 BC urging the returned exiles to rebuild the temple.', ['Haggai 1:1']],
+    ['ZEC', 'Zechariah', 520, 480, 'Zechariah', 'Began alongside Haggai; chapters 9–14 may come from later in his life.', ['Zechariah 9:9', 'Matthew 21:4–5']],
+    ['MAL', 'Malachi', 433, 420, 'Malachi', 'The last Old Testament prophet, around Nehemiah’s time. Then four hundred years of silence.', ['Malachi 3:1', 'Malachi 4:5–6']]]],
+];
+const OT_GUIDES = [[1446, 'Exodus', 'red-sea'], [1010, 'David', 'goliath'], [930, 'Divided', 'carmel'], [722, 'Samaria falls', 'jonah'], [586, 'Jerusalem falls', null], [538, 'Return', 'nehemiah']];
+function bookChart(groups, { from, to, ticks, guides, fmt, tag }) {
+  const L = 196, R = 980, X = y => L + (y - from) / (to - from) * (R - L);
+  let y = 40, rows = '';
+  for (const [sec, title, books] of groups) {
+    rows += `<text x="8" y="${y + 18}" class="sm" style="font-weight:700;letter-spacing:1.4px;text-transform:uppercase;fill:var(--c)" ><tspan class="sec-${sec}" style="fill:var(--c)">${title}</tspan></text>`;
+    y += 28;
+    for (const b of books) {
+      const [ab, name, e, l] = b, id = tag + ab;
+      const x1 = e == null ? L : X(e), x2 = e == null ? L + 60 : Math.max(X(l), X(e) + 8);
+      rows += `<g class="row sec-${sec}" data-pop="${id}" data-sec="${sec}"><rect class="row-bg" x="0" y="${y - 2}" width="${R + 10}" height="20" rx="3"/>
+        <text x="8" y="${y + 13}" style="font-size:11px">${name}</text>
+        ${e == null ? `<rect class="bar" x="${x1}" y="${y + 3}" width="60" height="10" rx="5" opacity=".35"/><text x="${x1 + 70}" y="${y + 13}" class="mono">date unknown</text>`
+          : `<rect class="bar" x="${x1}" y="${y + 3}" width="${x2 - x1}" height="10" rx="5"/><text x="${x2 + 6}" y="${y + 13}" class="mono">${fmt(e, l)}</text>`}</g>`;
+      y += 20;
+    }
+    y += 6;
+  }
+  const grid = ticks.map(t => `<line class="grid-line" x1="${X(t)}" x2="${X(t)}" y1="30" y2="${y}"/><text x="${X(t)}" y="22" text-anchor="middle" class="mono">${t}</text>`).join('');
+  const gl = (guides || []).map(([yr, l]) => `<g class="guide-g" data-pop="g-${yr}"><rect class="hit" x="${X(yr) - 6}" y="0" width="12" height="${y}"/><line class="guide" x1="${X(yr)}" x2="${X(yr)}" y1="30" y2="${y}"/><text x="${X(yr) + 4}" y="${y + 14}">${l}</text></g>`).join('');
+  return svgEl(`0 0 1000 ${y + 24}`, grid + gl + rows);
+}
+const sectionChips = (groups, attr) => `<div class="chips" data-filter="${attr}"><button class="chip" aria-pressed="true" data-s="">All</button>${groups.map(([s, t]) => `<button class="chip" aria-pressed="false" data-s="${s}">${t}</button>`).join('')}</div>`;
+function bindSectionChips() {
+  document.querySelectorAll('[data-filter]').forEach(box => box.onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    document.querySelectorAll('g.row').forEach(r => r.classList.toggle('dim-row', !!b.dataset.s && r.dataset.sec !== b.dataset.s));
+  });
+}
+function otBooks() {
+  for (const [, , books] of OT) for (const [ab, name, e, l, who, note, refs, link] of books)
+    POP['ot' + ab] = { k: e == null ? 'Date unknown' : e === l ? `c. ${e} BC` : `c. ${e}–${l} BC`, t: name, dl: [['Written by', who]], d: note, refs, go: link ? [[link, link.startsWith('#') ? 'See the Dead Sea Scrolls' : 'Read the deep dive']] : [] };
+  for (const [yr, l, dive] of OT_GUIDES) POP['g-' + yr] = { k: yr + ' BC', t: l === 'Divided' ? 'The kingdom divides' : l, d: 'A fixed point in Israel’s history. Books to the right of this line were written after it.', go: dive ? [[DD + dive, 'Related deep dive']] : [['#story', 'See it on the story timeline']] };
+  return `${sectionChips(OT, 'ot')}<div class="figure books scroll-x">${bookChart(OT, { from: 1500, to: 400, ticks: [1500, 1400, 1300, 1200, 1100, 1000, 900, 800, 700, 600, 500, 400], guides: OT_GUIDES, tag: 'ot', fmt: (e, l) => e === l ? `${e} BC` : `${e}–${l}` })}</div>
+    <p class="hint">Bars run from the earliest to the latest date conservative scholars usually give. Dashed lines mark turning points; hover them too.</p>
+    <aside class="btl hist"><span class="lab">Historical background</span><p>“Written” and “set” are different questions. Genesis is set in the earliest ages but was written down, on the traditional view, by Moses in the wilderness. Chronicles retells the time of David, but for exiles who had come home five centuries later.</p></aside>
+    ${credit('Dates follow conservative evangelical scholarship and the early date of the Exodus, after the widely shared chart “Dates OT Books Were Written.”')}`;
+}
+
+/* ============ 3. NEW TESTAMENT BOOKS ============ */
+const CITY = { Rome: [370, 129], Corinth: [578, 231], Ephesus: [667, 230], Macedonia: [600, 156], Antioch: [843, 274], Jerusalem: [825, 386], Caesarea: [812, 364], Patmos: [651, 248] };
+// [abbr, book, from, to, author, recipients, written from (CITY key or ''), note, deep link]
+const NT = [
+  ['gos', 'Gospels and Acts', [
+    ['MRK', 'Mark', 55, 65, 'John Mark, from Peter’s preaching', 'Roman believers (traditionally)', 'Rome', 'Papias (c. 110) says Mark wrote down what Peter taught. Usually seen as the first Gospel written.', DD + 'parallel'],
+    ['MAT', 'Matthew', 55, 65, 'Matthew (Levi), the tax collector', 'Jewish believers', '', 'Written for Jewish readers, full of fulfilled prophecy.', DD + 'parallel'],
+    ['LUK', 'Luke', 58, 62, 'Luke, Paul’s physician companion', 'Theophilus', '', 'Researched from eyewitnesses, perhaps during Paul’s two years in Caesarea.', DD + 'parallel'],
+    ['ACT', 'Acts', 62, 62, 'Luke', 'Theophilus', 'Rome', 'Ends with Paul under house arrest in Rome and says nothing of his trial, the fire of 64, or the fall of Jerusalem, which suggests it was finished around AD 62.', CH + 'paul'],
+    ['JHN', 'John', 85, 95, 'John, son of Zebedee', 'Believers in Asia', 'Ephesus', 'Irenaeus says John wrote at Ephesus late in life. Written “so that you may believe” (20:31).', DD + 'parallel']]],
+  ['paul', 'Paul’s letters', [
+    ['GAL', 'Galatians', 48, 49, 'Paul', 'Churches of southern Galatia', 'Antioch', 'Possibly his first letter, written from Antioch before the Jerusalem Council. Others date it to the mid-50s.', CH + 'paul'],
+    ['1TH', '1 Thessalonians', 50, 51, 'Paul, with Silas and Timothy', 'Thessalonian believers', 'Corinth', 'Written months after he had to flee Thessalonica.', CH + 'paul'],
+    ['2TH', '2 Thessalonians', 50, 51, 'Paul, with Silas and Timothy', 'Thessalonian believers', 'Corinth', 'Corrects confusion about the day of the Lord.', CH + 'paul'],
+    ['1CO', '1 Corinthians', 54, 55, 'Paul', 'Corinthian believers', 'Ephesus', 'Answers questions and rebukes divisions; chapter 15 preserves the earliest creed of the resurrection.', CH + 'paul'],
+    ['2CO', '2 Corinthians', 55, 56, 'Paul', 'Corinthian believers', 'Macedonia', 'His most personal letter, written from Macedonia after Titus brought good news.', CH + 'paul'],
+    ['ROM', 'Romans', 57, 57, 'Paul', 'Roman believers', 'Corinth', 'Written during three months in Corinth, before he took the collection to Jerusalem.', CH + 'paul'],
+    ['EPH', 'Ephesians', 60, 62, 'Paul', 'Ephesian believers', 'Rome', 'One of four “prison letters” from house arrest in Rome.', DD + 'prison'],
+    ['COL', 'Colossians', 60, 62, 'Paul', 'Colossian believers', 'Rome', 'Carried by Tychicus with Ephesians and Philemon.', DD + 'prison'],
+    ['PHM', 'Philemon', 60, 62, 'Paul', 'Philemon, a coworker', 'Rome', 'Sends the runaway slave Onesimus home “as a dear brother.”', DD + 'prison'],
+    ['PHP', 'Philippians', 60, 62, 'Paul', 'Philippian believers', 'Rome', 'A thank-you letter full of joy, from chains.', DD + 'prison'],
+    ['1TI', '1 Timothy', 62, 64, 'Paul', 'Timothy, in Ephesus', 'Macedonia', 'Written between his two Roman imprisonments.', CH + 'paul'],
+    ['TIT', 'Titus', 62, 64, 'Paul', 'Titus, in Crete', '', 'Written about the same time as 1 Timothy; the place isn’t stated.', CH + 'paul'],
+    ['2TI', '2 Timothy', 66, 67, 'Paul', 'Timothy, in Ephesus', 'Rome', 'His last letter, from a Roman prison shortly before his execution.', DD + 'prison']]],
+  ['gen', 'General letters and Revelation', [
+    ['JAS', 'James', 44, 49, 'James, the Lord’s brother', 'Jewish believers scattered abroad', 'Jerusalem', 'Possibly the earliest New Testament book, before the Gentile controversy of AD 49.', CH + 'apostles'],
+    ['HEB', 'Hebrews', 60, 69, 'Unknown', 'Jewish believers, perhaps in Rome', '', 'Speaks of temple sacrifices as still going on, so most conservatives date it before AD 70.', ''],
+    ['1PE', '1 Peter', 62, 64, 'Peter, through Silvanus', 'Believers in northern Asia Minor', 'Rome', 'Sent from “Babylon,” a code name for Rome, just before Nero’s persecution.', CH + 'apostles'],
+    ['2PE', '2 Peter', 64, 67, 'Peter', 'Believers in northern Asia Minor', 'Rome', 'Peter knows his death is near (1:14).', CH + 'apostles'],
+    ['JUD', 'Jude', 65, 80, 'Jude, the Lord’s brother', 'Unknown', '', 'Shares much material with 2 Peter.', ''],
+    ['1JN', '1 John', 85, 95, 'John', 'Churches around Ephesus', 'Ephesus', 'Written to assure believers and expose false teachers who denied Jesus came in the flesh.', ''],
+    ['2JN', '2 John', 85, 95, 'John, “the elder”', 'A church near Ephesus', 'Ephesus', 'A short note to “the elect lady and her children.”', ''],
+    ['3JN', '3 John', 85, 95, 'John, “the elder”', 'Gaius, a coworker', 'Ephesus', 'Commends Demetrius and warns about Diotrephes.', ''],
+    ['REV', 'Revelation', 95, 96, 'John', 'Seven churches in Asia', 'Patmos', 'Irenaeus dates it to the end of Domitian’s reign (c. 95). Some date it to around 68.', CH + 'church']]],
+];
+function ntBooks() {
+  const where = {};
+  for (const [, , books] of NT) for (const [ab, name, f, t, who, to, from, note, link] of books) {
+    if (from) (where[from] = where[from] || []).push(ab);
+    POP['nt' + ab] = { k: f === t ? `c. AD ${f}` : `c. AD ${f}–${t}`, t: name, dl: [['Written by', who], ['Written to', to], ['Written from', from || 'Not stated']], d: note, go: link ? [[link, link.includes('parallel') ? 'Read the Gospels in parallel' : 'Related timeline or deep dive']] : [] };
+  }
+  const name = Object.fromEntries(NT.flatMap(g => g[2]).map(b => [b[0], b[1]]));
+  for (const [c, list] of Object.entries(where)) POP['city-' + c] = { k: 'Written from', t: c === 'Macedonia' ? 'Macedonia (Philippi)' : c, d: list.map(a => `<b>${name[a]}</b>`).join(' · '), go: c === 'Rome' ? [[DD + 'prison', 'Paul in prison in Rome']] : c === 'Patmos' ? [[CH + 'church', 'The early church timeline']] : [] };
+  POP['city-Caesarea'] = { k: 'Possible place of research', t: 'Caesarea', d: 'Paul spent two years in custody here (AD 57–59). Luke, his companion, may have gathered eyewitness accounts for his Gospel during that time.', refs: ['Acts 24:27', 'Luke 1:1–4'] };
+  const land = 'M812 288L798 298L799 303L800 305L780 315L770 312L765 302L775 301L776 301L779 295L793 295L812 288ZM594 287L605 295L621 294L635 296L635 300L646 297L643 304L614 307L615 302L590 297L594 287ZM430 223L423 243L426 250L422 263L407 254L397 251L369 238L371 225L395 228L415 225L430 223ZM304 147L316 165L313 199L304 197L296 205L289 199L288 168L283 154L294 155L304 147ZM311 123L305 143L296 137L291 120L295 111L308 101L311 123ZM975 -15L975 0L975 18L975 47L975 76L975 91L975 106L975 94L975 113L975 121L975 120L975 128L975 137L975 155L975 161L975 165L975 173L975 177L975 184L975 195L975 198L975 202L975 213L975 243L975 259L975 289L975 302L975 307L975 318L975 320L975 306L975 287L975 261L975 256L975 235L975 230L975 235L975 237L975 232L975 230L975 226L975 215L975 212L975 207L975 193L975 189L975 186L975 179L975 187L975 199L975 206L975 194L975 184L975 167L975 154L975 163L975 180L975 197L975 198L975 210L975 227L975 231L975 242L975 250L975 232L975 242L975 256L975 263L975 276L975 289L975 307L975 321L975 346L975 369L975 389L975 407L975 414L975 428L975 436L975 456L975 477L975 479L975 497L975 493L975 486L975 462L975 428L975 432L975 423L975 433L975 432L975 443L975 449L975 468L975 490L975 496L975 497L972 497L975 497L973 497L967 497L965 497L955 497L944 497L939 497L925 497L916 497L903 497L900 497L890 497L880 497L870 497L863 497L859 497L853 497L845 497L833 497L823 481L813 481L816 467L817 458L819 448L818 444L813 454L809 473L803 487L798 491L792 483L783 472L768 435L766 438L775 464L787 490L802 497L809 497L816 497L834 497L830 497L854 497L857 497L864 497L859 497L862 497L870 497L877 497L888 497L900 497L905 497L916 497L944 497L955 497L966 497L972 497L975 497L961 497L956 497L952 497L938 497L933 497L925 497L922 497L916 497L912 497L904 497L895 497L909 497L904 497L911 497L919 497L926 497L930 497L931 497L936 497L930 497L922 497L909 497L891 497L868 497L846 497L838 497L824 497L816 497L814 497L824 497L827 497L831 497L827 497L832 497L829 497L821 497L804 497L780 497L771 497L773 497L778 497L777 497L772 497L769 497L764 497L750 497L747 497L738 497L732 497L721 497L699 497L684 497L669 497L648 497L638 497L636 497L623 497L614 497L592 497L580 497L571 497L551 497L534 497L521 497L512 497L504 497L497 497L488 497L485 497L479 497L485 497L471 497L461 497L447 497L432 497L424 497L420 497L415 497L408 497L405 497L397 497L387 497L377 497L372 497L356 497L355 497L353 497L356 497L362 497L370 497L375 497L386 497L393 497L395 497L388 497L382 497L378 497L385 497L379 497L375 497L365 497L366 497L364 497L358 497L342 497L321 497L308 497L296 497L301 497L306 497L310 497L306 497L313 497L316 497L308 497L299 497L295 497L290 497L269 497L262 497L254 497L238 497L227 497L221 497L207 497L191 497L174 497L157 497L141 497L110 497L99 497L81 497L63 497L54 497L40 497L27 497L3 497L-11 497L-15 497L-15 491L-15 481L-15 478L-15 461L-15 454L-15 433L-15 402L-15 380L-15 366L-15 349L-15 338L-15 327L-5 301L1 285L16 285L28 296L47 294L68 300L77 300L96 286L117 282L130 272L149 264L183 259L216 257L226 261L245 251L267 251L275 257L288 255L310 245L324 248L324 261L341 251L342 256L332 269L332 281L339 287L336 309L323 322L327 335L337 336L342 348L350 352L373 361L382 358L398 363L425 374L434 397L452 401L480 412L502 425L511 418L521 406L516 387L523 375L537 363L551 359L578 365L585 376L592 376L599 380L618 383L623 392L650 391L669 398L689 405L698 409L714 401L722 394L740 392L754 395L759 408L764 399L780 405L795 407L805 401L811 392L810 391L815 379L819 360L822 353L830 332L840 314L838 294L843 284L836 272L843 263L831 265L814 259L801 274L770 276L754 263L732 262L728 273L714 276L695 262L673 262L661 237L646 223L656 203L643 191L666 167L696 166L705 147L743 150L767 134L790 126L823 126L858 144L887 154L910 150L927 152L951 139L954 128L949 111L938 101L926 98L919 90L894 69L871 59L854 45L868 40L885 19L873 9L903 -1L902 -7L884 -3L869 -1L855 8L836 9L819 18L820 34L830 40L851 39L847 48L825 52L798 67L787 62L791 50L769 42L773 38L792 29L786 23L755 17L754 7L735 11L728 25L712 43L713 50L703 55L697 53L691 84L681 94L673 112L680 127L682 136L700 145L696 151L672 152L664 160L647 174L641 162L641 157L629 156L619 154L594 160L608 174L598 179L587 179L576 166L573 171L577 186L587 198L579 204L591 215L601 223L601 237L582 230L588 243L576 246L583 268L570 269L553 258L546 237L542 221L535 209L524 194L523 187L520 185L519 180L508 171L506 159L508 142L511 134L507 130L503 128L498 120L489 115L470 105L459 96L440 89L423 70L428 68L418 57L418 49L405 45L399 56L393 47L394 38L399 36L383 32L367 41L368 54L365 61L372 74L391 87L401 108L423 128L439 128L443 133L438 139L456 148L470 155L488 169L490 173L486 182L475 171L457 166L449 183L463 192L461 206L453 207L442 229L434 231L434 223L438 209L442 204L434 189L428 176L420 173L414 162L401 158L393 148L378 146L362 134L344 118L330 103L324 78L314 75L298 67L289 70L277 82L269 84L251 98L211 91L182 100L180 115L181 130L162 147L136 152L134 160L122 175L114 195L122 210L111 221L106 238L91 243L77 262L52 262L33 262L20 271L12 281L3 278L-5 270L-10 255L-15 251L-15 258L-15 254L-15 257L-15 237L-15 222L-15 219L-15 210L-15 193L-15 184L-15 174L-15 158L-15 148L-15 138L-15 130L-15 112L-15 101L-15 83L-15 87L12 87L33 91L50 90L82 91L92 76L96 25L75 -2L61 -14L30 -15L28 -15L54 -15L88 -15L81 -15L100 -15L147 -15L153 -15L170 -15L186 -15L197 -15L214 -15L241 -15L258 -15L262 -15L279 -15L282 -15L296 -15L291 -15L282 -15L285 -15L291 -15L308 -15L316 -15L332 -15L325 -15L327 -15L338 -15L333 -15L327 -15L313 -15L318 -15L339 -15L359 -15L370 -15L393 -15L402 -15L416 -15L447 -15L472 -15L492 -15L494 -15L513 -15L518 -15L545 -15L541 -15L552 -15L570 -15L586 -15L602 -15L606 -15L609 -15L601 -15L589 -15L587 -15L612 -15L637 -15L659 -15L680 -15L702 -15L681 -15L645 -15L610 -15L577 -15L566 -15L546 -15L551 -15L541 -15L551 -15L569 -15L615 -15L628 -15L626 -15L598 -15L564 -15L544 -15L547 -15L516 -15L477 -15L462 -15L477 -15L496 -15L477 -15L457 -15L449 -15L438 -15L413 -15L402 -15L379 -15L373 -15L356 -15L341 -15L327 -15L288 -15L261 -15L233 -15L226 -15L220 -15L238 -15L291 -15L331 -15L367 -15L415 -15L449 -15L504 -15L548 -15L580 -15L611 -15L647 -15L683 -15L746 -15L720 -15L742 -15L763 -15L796 -15L850 -15L926 -15L941 -15L943 -15L920 -15L888 -15L798 -15L784 -15L816 -15L819 -15L845 -15L860 -15L863 -15L850 -15L864 -15L912 -15L929 -15L915 -15L962 -15L975 -15Z';
+  const cities = Object.entries(CITY).map(([c, [x, y]]) => { const n = (where[c] || []).length; const left = ['Rome', 'Corinth', 'Macedonia', 'Caesarea'].includes(c); return `<g class="city" data-pop="city-${c}" data-city="${c}"><circle cx="${x}" cy="${y}" r="7"/><text x="${left ? x - 12 : x + 12}" y="${y + 4}" text-anchor="${left ? 'end' : 'start'}">${c === 'Macedonia' ? 'MACEDONIA' : c.toUpperCase()}</text><text class="cnt" x="${left ? x - 12 : x + 12}" y="${y + 18}" text-anchor="${left ? 'end' : 'start'}">${n ? n + (n > 1 ? ' books' : ' book') : 'Luke?'}</text></g>`; }).join('');
+  return `${sectionChips(NT, 'nt')}<div class="figure books scroll-x">${bookChart(NT, { from: 40, to: 100, ticks: [40, 50, 60, 70, 80, 90, 100], guides: [[49, 'Council'], [64, 'Fire of Rome'], [70, 'Temple falls']], tag: 'nt', fmt: (f, t) => f === t ? `AD ${f}` : `${f}–${t}` })}</div>
+    <p class="hint">Hover a book to light up where it was written. Hover a city to see every book written there.</p>
+    <h3 style="margin-top:22px">Where the books were written</h3>
+    <div class="figure map scroll-x">${svgEl('0 0 960 482', `<rect class="sea" width="960" height="482"/><path class="land" d="${land}"/>${cities}`)}</div>
+    ${credit('Places and recipients adapted from <b>“The New Testament Letters”</b> by <a href="https://www.visualtheology.church" target="_blank" rel="noopener">Visual Theology</a> (Tim Challies and Josh Byers); date ranges from the common chart “The Composition of New Testament Books,” aligned with this study’s Paul timeline. Map outline: Natural Earth.')}`;
+}
+function ntAfter() {
+  POP['g-49'] = { k: 'AD 49', t: 'The Jerusalem Council', d: 'Gentiles are welcomed without circumcision. James and perhaps Galatians come before it.', go: [[CH + 'councils', 'The church councils']] };
+  POP['g-64'] = { k: 'AD 64', t: 'The Great Fire and Nero’s persecution', d: 'Peter and Paul die in Rome in the years that follow, so letters written by them come before about AD 67.', go: [[CH + 'caesars', 'Rome and the Caesars']] };
+  POP['g-70'] = { k: 'AD 70', t: 'The temple destroyed', d: 'No New Testament book clearly mentions the temple’s fall as past, one reason many conservatives date most books before it.', go: [[CH + 'caesars', 'Rome and the Caesars']] };
+  bindSectionChips();
+}
+document.addEventListener('kit:pop', e => {
+  document.querySelectorAll('.hl').forEach(n => n.classList.remove('hl'));
+  const k = e.detail.key;
+  if (k.startsWith('nt')) { const b = NT.flatMap(g => g[2]).find(b => 'nt' + b[0] === k); if (b && b[6]) document.querySelector(`.city[data-city="${b[6]}"]`)?.classList.add('hl'); }
+  if (k.startsWith('city-')) NT.flatMap(g => g[2]).filter(b => b[6] === k.slice(5)).forEach(b => document.querySelector(`[data-pop="nt${b[0]}"]`)?.classList.add('hl'));
+});
+document.addEventListener('pointerout', e => { if (e.target.closest && e.target.closest('[data-pop]') && !document.querySelector('.pop.pinned')) setTimeout(() => { if (!document.querySelector('.pop.on')) document.querySelectorAll('.hl').forEach(n => n.classList.remove('hl')); }, 260); });
+
+/* ============ 4. DEAD SEA SCROLLS ============ */
+// [id, name, sub, y, color, label side]
+const SITES = [
+  ['jericho', 'Jericho', '', 70, '#2E86C1', 'r', { k: 'North end of the Dead Sea', t: 'Jericho', d: 'Caves in the cliffs near Jericho yielded a smaller group of documents in Hebrew, Aramaic, and Greek.', refs: ['Joshua 6:1–2', 'Luke 19:1–10'] }],
+  ['cave11', 'Cave 11', '', 118, '#17A589', 'l', { k: 'Found 1956', t: 'Qumran Cave 11', d: 'The last scroll cave found. It held the Temple Scroll, the longest of all the scrolls, and a great Psalms Scroll with several extra psalms.' }],
+  ['cave1', 'Cave 1', '', 142, '#58A55C', 'l', { k: 'Found 1946–47', t: 'Qumran Cave 1', d: 'Where it all began: Bedouin shepherds found jars holding seven scrolls, including the Great Isaiah Scroll, the Community Rule, and the War Scroll.' }],
+  ['qumran', 'Qumran', '', 166, '#E0A21B', 'r', { k: 'The settlement', t: 'Khirbet Qumran', d: 'The ruins of a settlement on a terrace above the shore, with cisterns, ritual baths, and a room many think was a scriptorium. It was destroyed by Rome around AD 68, and the scrolls were probably hidden in the caves before that.' }],
+  ['cave4', 'Cave 4', '', 190, '#D9483B', 'l', { k: 'Found 1952', t: 'Qumran Cave 4', d: 'The largest find: about 15,000 fragments from more than 500 manuscripts, cut into the marl cliff within sight of the settlement.' }],
+  ['murabbaat', 'Murabba’at', 'Bar Kokhba’s caves', 262, '#1F6FB2', 'l', { k: 'Second revolt, AD 132–135', t: 'Wadi Murabba’at', d: 'Refugees from the Bar Kokhba revolt left letters (some from Bar Kokhba himself) and a Minor Prophets scroll whose text matches the later Masoretic text closely.' }],
+  ['eingedi', 'Ein Gedi', '', 330, '#2E8B3A', 'l', { k: 'Oasis', t: 'Ein Gedi', d: 'David hid from Saul here. A charred scroll found in its ancient synagogue in 1970 was “virtually unrolled” by computer in 2015 and turned out to be Leviticus.', refs: ['1 Samuel 24:1–3'] }],
+  ['hever', 'Nahal Hever', 'Bar Kokhba’s caves', 372, '#A3201C', 'l', { k: 'Cave of Letters · Cave of Horrors', t: 'Nahal Hever', d: 'Two caves high in a canyon wall. The Cave of Letters held Bar Kokhba’s letters and a woman’s family archive; the Cave of Horrors held a Greek Minor Prophets scroll, and in 2021 gave up new fragments of it.' }],
+  ['masada', 'Masada', '', 440, '#A0662B', 'l', { k: 'Fell AD 73/74', t: 'Masada', d: 'Herod’s fortress, the last rebel stronghold of the first Jewish revolt. Excavations found copies of Psalms, Leviticus, Ezekiel, and Ben Sira.', go: [[CH + 'caesars', 'Rome and the Caesars']] }],
+];
+const COPIES = [['Psalms', 36, 'The most-copied book at Qumran, about 36 copies across the caves.'], ['Deuteronomy', 33, 'Huff counts 33 copies. Moses’ sermons were read and memorized widely.'], ['Genesis', 24, 'About 24 copies.'], ['Isaiah', 20, 'About 20 copies, including the nearly complete Great Isaiah Scroll.'], ['Exodus', 17, 'About 17 copies.'], ['Leviticus', 13, 'About 13 copies, some written in the older paleo-Hebrew script.']];
+const LANGS = [['א', 'Hebrew', 'About 75%', 'Most scrolls are in Hebrew, the language of the Old Testament and of the sect’s own writings.'], ['ܐ', 'Aramaic', 'Many texts', 'The everyday language of Jews in Jesus’ day. Parts of Daniel and Ezra are in Aramaic, along with books like the Genesis Apocryphon.'], ['α', 'Greek', 'A few', 'Mostly Greek copies of the Law and the Minor Prophets, and some documents from the revolt caves.'], ['𐡍', 'Nabataean', 'Rare', 'The language of the Arab kingdom to the east, found in legal documents from the Bar Kokhba caves.']];
+const OTHER = [['Book of Enoch', 'An apocalyptic book in Aramaic, quoted in Jude 14–15. Not in the Jewish or Protestant canon (it is canonical in the Ethiopian church).', ['Jude 1:14–15']], ['Book of Jubilees', 'Retells Genesis and Exodus on a calendar of “jubilees.” At least 14 copies were found.'], ['Book of Tobit', 'A story of piety and an angel guide, found in Aramaic and Hebrew. It is in the Catholic and Orthodox Old Testaments.'], ['Wisdom of Sirach', 'Proverbs-like teaching by Ben Sira (c. 180 BC), found at Qumran and Masada.'], ['The War Scroll', 'Describes a final war between the Sons of Light and the Sons of Darkness.'], ['The Community Rule', 'The rule book for joining and living in the community, with strict discipline and ritual washings.'], ['The Rule of Blessing', 'Blessings for the community’s leaders and the coming messiahs.'], ['The Temple Scroll', 'Rewrites the laws of the temple as if God speaks them directly. The longest scroll.'], ['The Copper Scroll', 'Engraved on copper instead of written on leather or papyrus, it lists 64 places where silver and gold were hidden. None of the treasure has ever been found.']];
+function scrolls() {
+  SITES.forEach(s => POP['site-' + s[0]] = s[6]);
+  COPIES.forEach(([b, n, d]) => POP['cp-' + b] = { k: n + ' copies', t: b, d });
+  LANGS.forEach(([, l, s, d]) => POP['lang-' + l] = { k: s, t: l, d });
+  OTHER.forEach(([t, d, refs], i) => POP['oth' + i] = { k: 'Also found', t, d, refs });
+  Object.assign(POP, {
+    'st-count': { k: 'The collection', t: '970+ manuscripts', d: 'Pieced together from tens of thousands of fragments. Most are tiny, but scholars have reassembled them into more than 970 distinct manuscripts.', c: 'Figures from Wesley Huff’s infographic.' },
+    'st-date': { k: 'Dating', t: '3rd century BC – 1st century AD', d: 'Dated by handwriting style, radiocarbon tests, and coins and pottery in the caves. The latest were hidden before Rome destroyed Qumran around AD 68.' },
+    'st-canon': { k: 'Contents', t: 'Every Old Testament book but Esther', d: 'About a quarter of the scrolls are copies of biblical books. Esther may simply not have survived, or the community may not have used it.', refs: ['Esther 9:20–28'] },
+    'st-esther': { k: 'Missing', t: 'Why no Esther?', d: 'Esther never mentions God by name, and the feast of Purim it founds isn’t in the community’s calendar. Or a copy may just have rotted away. No one knows.' },
+    'long': { k: 'Longest', t: 'About 28–29 feet', d: 'The Temple Scroll from Cave 11 is the longest; Huff gives 29 feet. The Great Isaiah Scroll runs about 24 feet.' },
+    'short': { k: 'Smallest', t: 'About 3 inches', d: 'Some scrolls are barely the size of a palm, such as tiny copies of Scripture made for tefillin (phylacteries) worn on the forehead and arm.', refs: ['Deuteronomy 6:8', 'Matthew 23:5'] },
+    'who': { k: 'Who wrote them?', t: 'The Essenes, and perhaps others', d: 'Most scholars think the scrolls belonged to the Essenes, a strict Jewish sect described by Josephus, Philo, and Pliny the Elder. Others think some came from Sadducees or from Jerusalem libraries hidden during the war with Rome.' },
+    'is-1': { k: 'Isaiah 7:14', t: '“The virgin will conceive”', d: 'The famous promise of Immanuel, quoted in Matthew 1:23, reads here as in our Bibles.', refs: ['Isaiah 7:14', 'Matthew 1:22–23'] },
+    'is-2': { k: 'Isaiah 40', t: 'A new column, not a new book', d: 'Chapter 40 begins near the bottom of a column, continuing directly from chapter 39 with no break. The scribe copied Isaiah as one book.', refs: ['Isaiah 40:1–3'] },
+    'is-3': { k: 'Isaiah 53', t: 'The suffering servant', d: 'The great chapter about the servant “pierced for our transgressions” is here, a century or more before Jesus, almost word for word as in the Masoretic text.', refs: ['Isaiah 53:5', 'Acts 8:32–35'] },
+    'is-all': { k: '1QIsaᵃ · c. 150–100 BC', t: 'The Great Isaiah Scroll', d: 'Seventeen sheets of leather sewn together into 54 columns, about 24 feet long, with all 66 chapters. Before 1947 the oldest complete Hebrew Isaiah was about 1,000 years younger. Comparing them showed how carefully the text had been copied: the differences are mostly spelling and small slips.', go: [['https://dss.collections.imj.org.il/isaiah', 'See the scroll at the Israel Museum ↗']] },
+    'f-cave': { k: 'Nahal Hever', t: 'The “Cave of Horrors”', d: 'First excavated in 1953–1955, it got its name from the skeletons of about forty men, women, and children who died there hiding from Rome during the Bar Kokhba revolt (AD 132–135). The cave is reached only by rappelling down a sheer cliff.' },
+    'f-frag': { k: '8HevXIIgr', t: 'The new fragments', d: 'Parts of a Greek scroll of the Minor Prophets already known from the same cave. The new pieces preserve Zechariah 8:16–17 and Nahum 1:5–6, and the largest is not much bigger than a thumbnail.', refs: ['Zechariah 8:16–17', 'Nahum 1:5–6'] },
+    'f-name': { k: 'The divine name', t: 'YHWH in paleo-Hebrew', d: 'The scroll is in Greek, but where God’s personal name appears the scribe wrote it in the old Hebrew alphabet, the script of the First Temple period. He treated the name as too holy to translate.', refs: ['Exodus 3:14–15'] },
+    'f-kaige': { k: 'Translation style', t: 'The kaige revision', d: 'The Greek is not the standard Septuagint but a Jewish revision of it, nicknamed kaige (also called proto-Theodotion). It brings the Greek closer to the Hebrew, word for word, much like a formal-equivalence Bible today.', go: [['bible-translations.html', 'Translation philosophies today']] },
+    'f-lxx': { k: 'LXX', t: 'The Septuagint', d: 'The earliest Greek translation of the Hebrew Bible, begun in Alexandria in the third century BC and finished by about the second. It also includes several books of the Apocrypha. The New Testament writers often quote it.' },
+    'f-mt': { k: 'MT', t: 'The Masoretic Text', d: 'The standard Hebrew text of the Old Testament, with the vowel points and accents added by Jewish scribes (the Masoretes) between the 7th and 10th centuries AD. Most English Old Testaments translate it.' },
+    'f-other': { k: 'Also found', t: 'Far older finds', d: 'The same survey found a partly mummified child about 6,000 years old, wrapped in cloth, and a complete woven basket about 10,500 years old, possibly the oldest yet found.' },
+  });
+  const lake = 'M150 96 C 132 120, 124 160, 128 200 C 132 240, 126 270, 130 300 C 134 340, 126 372, 132 400 C 136 430, 150 470, 176 492 C 200 506, 224 496, 230 470 C 238 430, 232 400, 236 360 C 240 320, 250 290, 246 250 C 244 210, 238 170, 232 130 C 226 104, 196 84, 150 96 Z';
+  const sites = SITES.map(([id, n, sub, y, col, side]) => {
+    const x = id === 'jericho' ? 140 : (id === 'qumran' ? 116 : 112), lx = side === 'r' ? x + 14 : x - 14;
+    return `<g class="site" data-pop="site-${id}" style="--sc:${col}"><circle cx="${x}" cy="${y}" r="8"/><rect class="hit" x="${side === 'r' ? x - 10 : x - 140}" y="${y - 16}" width="150" height="${sub ? 40 : 28}"/><text x="${lx}" y="${y + 5}" text-anchor="${side === 'r' ? 'start' : 'end'}">${n}</text>${sub ? `<text class="sm" x="${lx}" y="${y + 20}" text-anchor="end">${sub}</text>` : ''}</g>`;
+  }).join('');
+  const max = Math.max(...COPIES.map(c => c[1]));
+  const cols = Array.from({ length: 54 }, (_, i) => `<line class="colline" x1="${40 + i * 17.4 + 8}" x2="${40 + i * 17.4 + 8}" y1="22" y2="78"/>`).join('');
+  const seams = Array.from({ length: 18 }, (_, i) => `<line x1="${40 + i * 52.2}" x2="${40 + i * 52.2}" y1="16" y2="84" stroke="#B79C63" stroke-width="1.5"/>`).join('');
+  const mark = (id, col, label) => { const x = 40 + col * 17.4; return `<g class="ismark" data-pop="${id}"><line x1="${x}" x2="${x}" y1="84" y2="104" stroke="var(--thread)" stroke-width="1.5"/><circle cx="${x}" cy="108" r="6"/><text x="${x}" y="128" text-anchor="middle">${label}</text></g>`; };
+  return `<div class="stats">
+      <button class="stat" data-pop="st-count"><b>970+</b><span>manuscripts from tens of thousands of fragments</span></button>
+      <button class="stat" data-pop="st-date"><b>250 BC–AD 68</b><span>when the scrolls were copied</span></button>
+      <button class="stat" data-pop="st-canon"><b>38 of 39</b><span>Old Testament books, all but Esther</span></button>
+      <button class="stat" data-pop="lang-Hebrew"><b>75%</b><span>written in Hebrew</span></button></div>
+    <div class="dss-grid">
+      <div class="dsmap" aria-label="Map of scroll sites along the Dead Sea">${svgEl('0 0 330 520', `<path class="river" d="M150 0 C 156 30, 140 60, 150 96"/><path class="lake" d="${lake}"/><text x="182" y="290" text-anchor="middle" style="font:italic 600 18px var(--title);fill:var(--sea-ink);letter-spacing:2px">DEAD</text><text x="182" y="314" text-anchor="middle" style="font:italic 600 18px var(--title);fill:var(--sea-ink);letter-spacing:2px">SEA</text><text x="160" y="22" class="sm">Jordan River</text>${sites}`)}</div>
+      <div>
+        <h3>Where they were found</h3>
+        <p class="sub" style="font-size:13px">Eleven caves around Qumran, found between 1946 and 1956, and more caves farther south used by refugees from the revolts against Rome. Tap a site on the map.</p>
+        <h3 style="margin-top:14px">Languages</h3>
+        <div class="lang">${LANGS.map(([g, l, s]) => `<button data-pop="lang-${l}"><i>${g}</i><span>${l} <small>${s}</small></span></button>`).join('')}</div>
+        <h3 style="margin-top:14px">Most-copied books</h3>
+        <div class="copies">${COPIES.map(([b, n]) => `<button class="copy" data-pop="cp-${b}"><span>${b}</span><span class="track"><i style="width:${n / max * 100}%"></i></span><b>${n}</b></button>`).join('')}</div>
+      </div>
+    </div>
+    <section class="block" id="isaiah"><h3>The Great Isaiah Scroll</h3><p class="sub" style="font-size:13px">One of very few scrolls that survives nearly complete, from start to finish. Tap the scroll or the markers.</p>
+      <div class="isaiah scroll-x">${svgEl('0 0 1020 140', `<g data-pop="is-all"><rect class="sheet" x="34" y="16" width="952" height="68" rx="4"/>${cols}${seams}<text x="986" y="10" text-anchor="end" class="mono">≈ 24 feet · 54 columns · 17 sheets</text></g>${mark('is-1', 6.2, 'Isaiah 7')}${mark('is-2', 32.5, 'Isaiah 40')}${mark('is-3', 43.8, 'Isaiah 53')}`)}</div></section>
+    <section class="block"><h3>Also in the caves</h3><div class="chips">${OTHER.map((o, i) => `<button class="chip" data-pop="oth${i}">${o[0]}</button>`).join('')}</div>
+      <div class="cards"><button class="card" style="text-align:left" data-pop="long"><span class="pill">Longest</span><h3>About 29 feet</h3><p>The Temple Scroll</p></button><button class="card" style="text-align:left" data-pop="short"><span class="pill">Smallest</span><h3>About 3 inches</h3><p>Tiny scrolls for phylacteries</p></button><button class="card" style="text-align:left" data-pop="who"><span class="pill">Open question</span><h3>Who wrote them?</h3><p>The Essenes, and perhaps others</p></button><button class="card" style="text-align:left" data-pop="st-esther"><span class="pill">Missing</span><h3>Why no Esther?</h3><p>Three possible answers</p></button></div></section>
+    <section class="block" id="find2021"><div class="eyebrow">March 2021</div><h2>The first new biblical scroll fragments in 60 years</h2>
+      <p class="sub">The Israel Antiquities Authority announced dozens of new fragments found during a rescue survey of the Judean Desert caves, the first biblical scroll pieces discovered since the 1960s.</p>
+      <div class="find2021">
+        <button class="card" data-pop="f-cave"><span class="pill">Where</span><h3>The Cave of Horrors</h3><p>Nahal Hever, reached only by rope</p></button>
+        <button class="card" data-pop="f-frag"><span class="pill">What</span><h3>Zechariah 8:16–17 · Nahum 1:5–6</h3><p>In Greek, from the Minor Prophets scroll 8HevXIIgr</p></button>
+        <button class="card" data-pop="f-name"><span class="pill">The name of God</span><span class="paleo" aria-label="YHWH in paleo-Hebrew letters">𐤉𐤄𐤅𐤄</span><p>Greek text, but God’s name in the ancient Hebrew script</p></button>
+        <button class="card" data-pop="f-kaige"><span class="pill">Translation</span><h3>The kaige revision</h3><p>A Greek text revised toward the Hebrew</p></button>
+        <button class="card" data-pop="f-lxx"><span class="pill">Compare</span><h3>Septuagint (LXX)</h3><p>The first Greek Old Testament</p></button>
+        <button class="card" data-pop="f-mt"><span class="pill">Compare</span><h3>Masoretic Text (MT)</h3><p>The standard Hebrew text</p></button>
+        <button class="card" data-pop="f-other"><span class="pill">Also found</span><h3>6,000 and 10,500 years old</h3><p>A mummified child and a woven basket</p></button>
+      </div>
+      <aside class="btl safe"><span class="lab">Between the lines · Safe to assume</span><p>The people who carried this scroll into the cave were Jewish families fleeing Rome around AD 135. With little food or water, they still brought their Scripture with them up a cliff face.</p></aside></section>
+    ${huffCredit('“The Dead Sea Scrolls” and “The 2021 Dead Sea Scroll Discoveries”', 'The Psalms and Exodus counts and the Isaiah markers are added from standard surveys.')}`;
+}
+
+/* ============ 5. CANONICAL AND APOCRYPHAL GOSPELS ============ */
+// [id, label, from, to, kind (canon|apoc|forge), date label, note]
+const GOS = [
+  ['paul', 'Paul’s letters', 48, 67, 'canon', 'AD 40s–60s', 'Our earliest Christian writings. 1 Corinthians 15:3–7 passes on a creed Paul received within a few years of the resurrection.', [['#nt', 'When each letter was written']], ['1 Corinthians 15:3–7']],
+  ['syn', 'Synoptic Gospels', 45, 75, 'canon', 'AD 40s–70s', 'Matthew, Mark, and Luke. Written while eyewitnesses were still alive and could be asked.', [[DD + 'parallel', 'The Gospels in parallel']], ['Luke 1:1–4']],
+  ['heb', 'Hebrews', 50, 70, 'canon', 'AD 50–70', 'Assumes the temple is still standing.', [], ['Hebrews 10:1–2']],
+  ['acts', 'Acts', 60, 65, 'canon', 'AD 60–65', 'Ends with Paul alive under house arrest in Rome.', [[CH + 'paul', 'Paul’s ministry']], ['Acts 28:30–31']],
+  ['john', 'Gospel of John', 60, 95, 'canon', 'AD 60–95', 'Written by the “disciple whom Jesus loved,” who insists on his eyewitness testimony.', [[DD + 'parallel', 'The Gospels in parallel']], ['John 21:24']],
+  ['ebion', 'Gospel of the Ebionites', 120, 130, 'apoc', 'c. AD 120', 'Known only from quotations by Epiphanius. A Jewish-Christian group that denied the virgin birth.'],
+  ['egypt', 'Gospel of the Egyptians', 120, 130, 'apoc', 'c. AD 120', 'Survives only in quotations by Clement of Alexandria; ascetic sayings rejecting marriage.'],
+  ['hebg', 'Gospel of the Hebrews', 130, 150, 'apoc', 'c. AD 140', 'A Jewish-Christian gospel known from quotations by Jerome and others.'],
+  ['truth', 'Gospel of Truth', 140, 180, 'apoc', 'AD 140–180', 'A Valentinian Gnostic meditation, not a narrative of Jesus’ life. Irenaeus knew of it around 180.'],
+  ['thomas', 'Gospel of Thomas', 130, 330, 'apoc', 'AD 130–330', '114 sayings with no birth, death, or resurrection. Huff dates it 130–330; most scholars place the original Greek in the mid-2nd century, with the full Coptic copy from about 340.'],
+  ['peter', 'Gospel of Peter', 150, 250, 'apoc', 'AD 150–250', 'Includes a talking cross that comes out of the tomb. Serapion, bishop of Antioch, rejected it around 200.'],
+  ['judas', 'Gospel of Judas', 180, 350, 'apoc', 'AD 180–350', 'A Gnostic text in which Judas alone understands Jesus. Irenaeus condemned it around 180; the surviving Coptic copy is from about 280.'],
+  ['mary', 'Gospel of Mary', 200, 300, 'apoc', 'AD 200–300', 'A Gnostic dialogue featuring Mary Magdalene. Huff dates it 200–300; some place it in the late 2nd century.'],
+  ['inf', 'Infancy Gospel of Thomas', 200, 500, 'apoc', 'AD 200–500', 'Fanciful stories of a boy Jesus who strikes playmates dead. Not related to the Gospel of Thomas.'],
+  ['philip', 'Gospel of Philip', 300, 300, 'apoc', 'c. AD 300', 'A Gnostic collection of sayings, known from the Nag Hammadi library.'],
+  ['nag', 'Nag Hammadi library', 300, 400, 'apoc', 'AD 300–400', 'Thirteen Coptic books buried in Egypt in the late 4th century and found in 1945. They preserve Thomas, Philip, Truth, and many other Gnostic writings.'],
+  ['barn', 'Gospel of Barnabas', 1500, 1500, 'forge', '1500s', 'A medieval work that has Jesus deny He is the Son of God and foretell Muhammad. It quotes Dante’s Divine Comedy.'],
+  ['holy12', 'Gospel of the Holy Twelve', 1900, 1900, 'forge', '20th century', 'Published around 1900 by Gideon Ouseley and presented as an ancient vegetarian gospel.'],
+  ['secret', 'Secret Gospel of Mark', 1958, 1958, 'forge', '20th century', 'Known only from Morton Smith’s photographs of a letter he said he found in 1958; the original has never been examined. Huff and many scholars judge it a modern forgery, though some still defend it.'],
+  ['wife', 'Gospel of Jesus’ Wife', 2012, 2012, 'forge', '21st century', 'A papyrus fragment announced in 2012 and exposed as a modern forgery by 2016, when its dealer’s story fell apart.'],
+];
+const KIND = { canon: 'In the New Testament', apoc: 'Apocryphal', forge: 'Medieval or modern forgery' };
+let gosFilter = '';
+function gospels() {
+  GOS.forEach(([id, l, f, t, k, dl, note, go, refs]) => POP['go-' + id] = { k: KIND[k] + ' · ' + dl, t: l, d: note, refs,
+    html: k === 'forge' ? '' : `<p style="color:var(--muted);font-size:11px">Written about <b style="color:var(--ink)">${f - 33}${t > f ? '–' + (t - 33) : ''} years</b> after the crucifixion.</p>`, go: go || [] });
+  POP['go-born'] = { k: '4 BC', t: 'Jesus born', go: [[DD + 'birth', 'Deep dive: the birth of Jesus']] };
+  POP['go-died'] = { k: 'AD 33', t: 'Jesus dies and rises', d: 'Every document on this chart is measured from here.', go: [[DD + 'cross', 'Deep dive: Jesus on the cross']] };
+  POP['go-gap'] = { k: 'The gap', t: '15 to 60 years', d: 'The New Testament writings all fall within a single lifetime of the events, when eyewitnesses and their opponents were still around. The apocryphal gospels come a century or more later, often under the names of apostles who had long since died.' };
+  const L = 40, W = 860, X = y => L + (y + 10) / 560 * W;
+  const lanes = [], items = GOS.filter(g => g[4] !== 'forge');
+  let svg = '';
+  const cent = [['1st century AD', 0, 100, '#2E86C1'], ['2nd century', 100, 200, '#58A55C'], ['3rd century', 200, 300, '#E0B21B'], ['4th century', 300, 400, '#E0703B'], ['5th century and on', 400, 550, '#C2477E']];
+  svg += cent.map(([l, a, b, c]) => `<rect x="${X(a)}" y="300" width="${X(b) - X(a)}" height="30" fill="${c}" class="cent"/><text x="${X(a) + 8}" y="320" style="font-size:11px;font-weight:700;fill:#fff">${l.toUpperCase()}</text>`).join('');
+  svg += `<rect x="${X(-10)}" y="300" width="${X(0) - X(-10)}" height="30" fill="var(--sunken)"/>`;
+  for (let c = 0; c <= 550; c += 10) svg += `<line x1="${X(c)}" x2="${X(c)}" y1="${c % 100 ? 330 : 296}" y2="${c % 50 ? 336 : 342}" stroke="var(--rule-strong)"/>`;
+  svg += `<g data-pop="go-born"><line x1="${X(-4)}" x2="${X(-4)}" y1="330" y2="348" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${X(-4) - 4}" y="360" class="sm" text-anchor="start" style="font-weight:700;fill:var(--ink)">Jesus born 4 BC</text></g>`;
+  svg += `<g data-pop="go-died"><line x1="${X(33)}" x2="${X(33)}" y1="330" y2="378" stroke="var(--ink)" stroke-width="2"/><text x="${X(33)}" y="392" class="sm" text-anchor="middle" style="font-weight:700;fill:var(--ink)">Jesus dies AD 33</text></g>`;
+  svg += `<g data-pop="go-gap"><path d="M${X(33)} 406 v8 H${X(95)} v-8" fill="none" stroke="var(--muted)"/><text x="${X(64)}" y="432" text-anchor="middle" class="sm" style="font-weight:700">15–60 YEARS</text></g>`;
+  items.forEach(it => {
+    const [id, l, f, t, k, dl] = it;
+    const x1 = X(f), x2 = Math.max(X(t), x1 + 6), span = Math.max(Math.max(l.length * 7.4, dl.length * 6.4) + 10, x2 - x1);
+    let lane = 0;
+    while ((lanes[lane] || []).some(([a, b]) => !(x1 > b + 6 || x1 + span < a - 6))) lane++;
+    (lanes[lane] = lanes[lane] || []).push([x1, x1 + span]);
+    const y = 270 - lane * 44;
+    svg += `<g class="gitem gl-${k}" data-pop="go-${id}" data-k="${k}"><rect class="hit" x="${x1 - 4}" y="${y - 30}" width="${span + 8}" height="44"/><rect class="gbar" x="${x1}" y="${y + 4}" width="${x2 - x1}" height="7" rx="3.5"/><line x1="${x1}" x2="${x1}" y1="${y + 11}" y2="300" stroke="var(--c)" stroke-width="1" opacity=".5"/><text x="${x1}" y="${y - 12}">${l}</text><text class="d" x="${x1}" y="${y}">${dl}</text></g>`;
+  });
+  const late = GOS.filter(g => g[4] === 'forge').map(([id, l, , , k, dl], i) => `<g class="gitem gl-${k}" data-pop="go-${id}" data-k="${k}"><rect class="hit" x="${8 + i * 228}" y="2" width="220" height="44"/><rect class="gbar" x="${10 + i * 228}" y="8" width="5" height="34" rx="2"/><text x="${24 + i * 228}" y="22">${l}</text><text class="d" x="${24 + i * 228}" y="38">${dl}</text></g>`).join('');
+  return `<div class="chips" id="gosChips">${[['', 'All'], ['canon', 'New Testament'], ['apoc', 'Apocryphal'], ['forge', 'Forgeries']].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === gosFilter}">${l}</button>`).join('')}</div>
+    <div class="figure gos scroll-x">${svgEl('0 -150 940 590', svg)}</div>
+    <h3 style="margin-top:18px">Much later inventions</h3><div class="figure gos scroll-x">${svgEl('0 0 920 50', late)}</div>
+    <div class="legend"><span style="--c:var(--c-canon)"><i></i>In the New Testament</span><span style="--c:var(--c-apoc)"><i></i>Apocryphal gospels and collections</span><span style="--c:var(--c-forge)"><i></i>Medieval or modern forgeries</span></div>
+    <aside class="btl hist"><span class="lab">Historical background</span><p>The early church’s test for a gospel was not a vote at a council but whether it came from an apostle or an apostle’s close companion, and whether churches everywhere had read it from the beginning. By about AD 180, Irenaeus could say there are four Gospels “and no more,” as naturally as four winds.</p></aside>
+    ${huffCredit('“The History of Gospels from Canonical to Apocryphal”', 'Dates follow his chart, except Jesus’ birth and death, which use this study’s chronology. All dates are approximate ranges.')}`;
+}
+function gospelsAfter() {
+  const box = document.getElementById('gosChips');
+  const apply = () => document.querySelectorAll('g.gitem').forEach(g => g.classList.toggle('dim-row', !!gosFilter && g.dataset.k !== gosFilter));
+  box.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; gosFilter = b.dataset.k; box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); apply(); };
+  apply();
+}
+
+/* ============ 6. THE 7 ARROWS ============ */
+const ARROWS = [
+  [1, 'What does this passage say?', 'Read it slowly, more than once, and in its context. Who is speaking, to whom, and what happens? Restate it in your own words before asking what it means.', 'A storm hits the boat at night while Jesus sleeps. The terrified disciples wake Him; He rebukes the wind, the sea goes calm, and He asks why they are afraid. They ask each other, “Who then is this?”'],
+  [1, 'What did this passage mean to its original audience?', 'Think about who first heard or read this, and what they knew. What would it have meant in their language, culture, and situation?', 'Mark’s first readers, likely Christians in Rome facing Nero’s persecution, would hear Jesus’ question “Why are you afraid?” as spoken to them. And every Jewish listener knew only God rules the sea (Psalm 107:23–30).'],
+  [2, 'What does this passage tell us about God?', 'Scripture is first about God: His character, His works, His promises. What does He do, say, or reveal here?', 'Jesus does what only God does: He commands the wind and waves, and they obey. He is present and in control even while He seems to be asleep.'],
+  [2, 'What does this passage tell us about man?', 'What does it show about human nature, sin, need, or our calling as people made in God’s image?', 'Even disciples who have seen miracles panic and accuse Him: “Don’t you care that we’re going to die?” Fear makes us doubt God’s goodness.'],
+  [3, 'What does this passage demand of me?', 'Is there a command to obey, a sin to confess, a promise to trust, or an example to follow or avoid? Be specific about this week.', 'To trust Jesus in the storm I am in right now, and to bring my fear to Him honestly instead of accusing Him of not caring.'],
+  [3, 'How does this passage change the way I relate to people?', 'Truth about God and ourselves always reaches our relationships. Who should I treat differently because of this?', 'When a friend is in a storm, I can point them to the One the wind obeys, and be patient with their fear because I know my own.'],
+  [3, 'What does this passage prompt me to pray to God?', 'Turn what you’ve learned into prayer: praise, confession, thanks, and requests.', '“Lord, you rule the wind and the sea. Forgive me for doubting your care. Give me faith in the storm, and help me to steady others.”'],
+];
+const AGROUP = { 1: 'Understand it', 2: 'Learn from it', 3: 'Live it' };
+let passage = 'Mark 4:35–41', openArrow = 0;
+const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function arrows() {
+  const sample = passage === 'Mark 4:35–41';
+  return `<div class="passage"><label for="psg" style="font-weight:700">Passage</label><input id="psg" value="${esc(passage)}" placeholder="e.g. Psalm 23"><a id="psgLink" href="${bible(passage)}">Read it in the Bible ›</a><button id="copyNotes">Copy my notes</button></div>
+    <div class="groups">${Object.entries(AGROUP).map(([g, l]) => `<span class="ag-${g}"><i></i>${l}</span>`).join('')}</div>
+    <div class="arrows">${ARROWS.map(([g, q, how, eg], i) => `<button class="arrow ag-${g}" aria-expanded="${openArrow === i}" data-i="${i}"><span class="n">${i + 1}</span><span><small>${AGROUP[g]}</small><strong>${q}</strong></span><span class="chev">${openArrow === i ? '−' : '+'}</span></button>
+      ${openArrow === i ? `<div class="arrow-body ag-${g}"><p>${how}</p>${sample ? `<div class="eg"><b>Example from Mark 4:35–41</b>${eg}</div>` : ''}<textarea data-note="${i}" aria-label="My notes for arrow ${i + 1}" placeholder="Your answer for ${esc(passage)}…">${esc(store.get('arrows:' + passage + ':' + i))}</textarea></div>` : ''}`).join('')}</div>
+    <p class="hint">Notes save in this browser, one set per passage.</p>
+    ${credit('The <b>7 Arrows of Bible Reading</b> are from Donny Mathis and Matt Rogers, <i>Seven Arrows: Aiming Bible Readers in the Right Direction</i>. The example answers are ours.')}`;
+}
+function arrowsAfter() {
+  document.querySelectorAll('.arrow').forEach(b => b.onclick = () => { const i = +b.dataset.i; openArrow = openArrow === i ? -1 : i; renderArrows(); });
+  document.querySelectorAll('[data-note]').forEach(t => t.oninput = () => store.set('arrows:' + passage + ':' + t.dataset.note, t.value));
+  const inp = document.getElementById('psg');
+  inp.onchange = () => { passage = inp.value.trim() || 'Mark 4:35–41'; renderArrows(); };
+  document.getElementById('copyNotes').onclick = async e => {
+    const text = passage + '\n\n' + ARROWS.map(([, q], i) => `${i + 1}. ${q}\n${store.get('arrows:' + passage + ':' + i) || '—'}`).join('\n\n');
+    try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy failed'; }
+  };
+}
+function renderArrows() {
+  const head = document.querySelector('.panel-head');
+  document.getElementById('panel').innerHTML = head.outerHTML + arrows();
+  arrowsAfter();
+}
+
+kitTabs([
+  ['story', 'The story', 'The story of the Bible', 'Creation to the church', 'One storyline runs from Genesis to Revelation. Follow it from creation, through Israel’s kingdoms and exiles, to Jesus and the church.', story],
+  ['ot', 'Old Testament books', 'When the Old Testament was written', 'c. 1446–420 BC', 'Thirty-nine books written over about a thousand years, from Moses in the wilderness to Malachi after the exile.', otBooks, bindSectionChips],
+  ['nt', 'New Testament books', 'When and where the New Testament was written', 'c. AD 45–96', 'Twenty-seven books written within about fifty years, most of them by people who knew Jesus or His apostles.', ntBooks, ntAfter],
+  ['scrolls', 'Dead Sea Scrolls', 'The Dead Sea Scrolls', 'Found 1946–56 and 2021', 'Hidden in caves near the Dead Sea two thousand years ago, these scrolls include copies of the Old Testament a thousand years older than any known before 1947.', scrolls],
+  ['gospels', 'Gospels and “gospels”', 'Canonical and apocryphal gospels', '1st century to today', 'Why Matthew, Mark, Luke, and John, and not Thomas, Judas, or Mary? Start with the dates: the further a text is from the events, the less it can tell us about them.', gospels, gospelsAfter],
+  ['read', 'How to read it', 'Seven questions for any passage', 'The 7 Arrows', 'A simple method for reading the Bible: ask the same seven questions of any passage. The first two help you understand it, the next two teach you from it, and the last three help you live it.', arrows, arrowsAfter],
+], 'About the Bible');
+</script>
+</body>
+</html>

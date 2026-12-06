@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Connecting Scripture · Scarlet Thread</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1D2230">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scarlet Thread">
+<meta property="og:title" content="Connecting Scripture · Scarlet Thread">
+<meta property="og:description" content="Every link between an Old Testament verse and a New Testament verse, drawn book to book: hover a book to trace its threads, click a strand to read the verses.">
+<meta property="og:url" content="https://scarlet-thread.jtford727.workers.dev/connections">
+<meta property="og:image" content="https://scarlet-thread.jtford727.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scarlet Thread: a scarlet thread wound around a cross">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://scarlet-thread.jtford727.workers.dev/og-image.png">
+<meta name="description" content="Every link between an Old Testament verse and a New Testament verse, drawn book to book: hover a book to trace its threads, click a strand to read the verses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+:root { --q: var(--thread); --e: #3A78B0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --e: #5FA8E6; } }
+:root[data-theme="dark"] { --e: #5FA8E6; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 19px; margin-top: 14px; }
+.controls .chips { margin: 0; }
+.strength { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.strength input { accent-color: var(--thread); width: 150px; }
+.strength output { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 24ch; }
+.legend i.q { --c: var(--q); } .legend i.e { --c: var(--e); }
+
+.board { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 13px; align-items: start; margin-top: 11px; }
+.board .figure { margin: 0; padding: 8px 5px; }
+.chart.compact text { font-size: 9.5px; }
+.chart.compact text.n { font-size: 9px; }
+.chart.compact .head { font-size: 9px; letter-spacing: 1px; }
+.chart text { fill: var(--ink); font: 700 10.5px var(--body); }
+.chart text.n { fill: var(--muted); font: 400 9px var(--mono); }
+.chart .head { font: 700 9px var(--body); letter-spacing: 2px; fill: var(--gold); }
+.chart circle { fill: var(--ink); }
+.links path { fill: none; stroke-linecap: round; transition: opacity .15s; pointer-events: none; }
+.links .e { stroke: var(--e); opacity: .26; }
+.links .q { stroke: var(--q); opacity: .6; }
+.dim .links path { opacity: .04; }
+.dim .links .e.on { opacity: .75; }
+.dim .links .q.on { opacity: .95; }
+.hits path { fill: none; stroke: transparent; stroke-width: 10; pointer-events: none; cursor: pointer; }
+.dim .hits path.on { pointer-events: stroke; }
+.bk { cursor: pointer; outline: none; }
+.bk rect { fill: transparent; }
+.bk.empty text, .bk.empty circle { opacity: .3; }
+.dim .bk text, .dim .bk circle { opacity: .28; }
+.dim .bk.rel text, .dim .bk.rel circle { opacity: 1; }
+.bk:hover text:not(.n), .bk.sel text:not(.n), .bk:focus-visible text:not(.n) { fill: var(--thread); }
+.bk.sel circle { fill: var(--thread); }
+.bk:focus-visible rect { stroke: var(--thread); stroke-width: 2; }
+
+.side { border: 1px solid var(--rule); border-radius: 8px; background: var(--raised); padding: 13px; position: sticky; top: 56px; max-height: calc(100vh - 72px); overflow: auto; }
+.side h3 { font-size: 20px; margin: 2px 0 3px; }
+.side .sub { font-size: 12px; margin: 0 0 10px; }
+.side h4 { margin: 14px 0 5px; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+.side .back:not(.back-ico) { border: 0; background: none; padding: 0; color: var(--link); font-size: 11px; }
+.side .stats { margin: 8px 0; grid-template-columns: 1fr 1fr; }
+.side .stats b { font-size: 22px; }
+.bars { display: grid; gap: 2px; }
+.bars button { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(50px, 1fr) auto; align-items: center; gap: 6px; border: 0; background: none; padding: 3px 3px; border-radius: 4px; text-align: left; font-size: 11px; }
+.bars button:hover { background: var(--sunken); }
+.bars .track { height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; display: flex; }
+.bars .track i { height: 100%; }
+.bars .track .q { background: var(--q); } .bars .track .e { background: var(--e); }
+.bars small { font: 9px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.vlist li { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 11.5px; }
+.vlist li:first-child { border-top: 0; }
+.vlist .pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 5px; }
+.vlist .pair span { color: var(--muted); }
+.vlist .meta { font: 9px var(--mono); color: var(--muted); text-align: right; }
+.vlist .tag { display: inline-block; font: 700 9px var(--body); letter-spacing: .8px; text-transform: uppercase; color: var(--q); }
+.more { margin-top: 6px; border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 4px 10px; font-size: 11px; }
+.tip { position: fixed; z-index: 40; pointer-events: none; background: var(--raised); border: 1px solid var(--rule-strong); border-radius: 6px; box-shadow: var(--shadow); padding: 5px 8px; font-size: 11px; opacity: 0; transition: opacity .1s; }
+.tip.on { opacity: 1; }
+.tip small { display: block; color: var(--muted); font-size: 9.5px; }
+
+@media (max-width: 900px) {
+  .board { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main>
+  <section class="page-head">
+    <div class="eyebrow">Connecting Scripture</div>
+    <h1>The Old Testament in the New</h1>
+    <p class="lede">Every strand is a place where a New Testament passage quotes, echoes, or leans on an Old Testament one. Hover a book to trace its threads; click a book or a strand to read the verses.</p>
+  </section>
+
+  <div class="controls">
+    <div class="chips" role="group" aria-label="Kind of connection">
+      <button class="chip" data-mode="all" aria-pressed="true">All connections</button>
+      <button class="chip" data-mode="quote" aria-pressed="false">Shared wording</button>
+      <button class="chip" data-mode="echo" aria-pressed="false">Themes and echoes</button>
+    </div>
+    <label class="strength">Strength <input type="range" id="strength" min="0" max="6" step="1" value="2" aria-describedby="strengthOut"><output id="strengthOut"></output></label>
+  </div>
+  <div class="legend">
+    <span><i class="q"></i>Shared wording: a quotation or close echo, with words in common</span>
+    <span><i class="e"></i>Thematic link: same idea, image, or event</span>
+  </div>
+
+  <div class="board">
+    <div class="figure"><svg class="chart" id="chart" role="img" aria-label="Connections from Old Testament books to New Testament books"></svg></div>
+    <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+
+  <div class="foot">
+    <p><b>Where the strands come from.</b> The links are the <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info cross references</a> (CC BY), which start from the Treasury of Scripture Knowledge and are ranked by readers’ votes on how helpful each one is. Only links between the two Testaments are drawn. <b>Strength</b> is a minimum per link, not a total: each cross reference carries its own count of readers who voted it helpful, and links below the chosen count are hidden so the strongest connections stand out.</p>
+    <p><b>Shared wording</b> is marked automatically: a link counts when the two passages, in the Berean Standard Bible, share a run of four or more words with at least three key words (or five words with two). That catches most direct quotations, plus some close verbal echoes; a quotation the New Testament paraphrases heavily may show as thematic. Hover any reference for the CSB text.</p>
+  </div>
+</main>
+<div class="tip" id="tip"></div>
+<script src="nav.js"></script><script src="kit.js"></script>
+<script src="reftagger.js"></script>
+<script src="connections-data.js"></script>
+<script>
+kitHeader('connections.html');
+
+const NAMES = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', 'Judges', 'Ruth', '1 Samuel', '2 Samuel',
+  '1 Kings', '2 Kings', '1 Chronicles', '2 Chronicles', 'Ezra', 'Nehemiah', 'Esther', 'Job', 'Psalms', 'Proverbs',
+  'Ecclesiastes', 'Song of Solomon', 'Isaiah', 'Jeremiah', 'Lamentations', 'Ezekiel', 'Daniel', 'Hosea', 'Joel',
+  'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah', 'Malachi',
+  'Matthew', 'Mark', 'Luke', 'John', 'Acts', 'Romans', '1 Corinthians', '2 Corinthians', 'Galatians', 'Ephesians',
+  'Philippians', 'Colossians', '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus', 'Philemon',
+  'Hebrews', 'James', '1 Peter', '2 Peter', '1 John', '2 John', '3 John', 'Jude', 'Revelation'];
+// Hash codes, so other pages can link to #Isa or #Isa.Matt.
+const CODES = ('Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer ' +
+  'Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal ' +
+  'Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev').split(' ');
+const OT = 39, VOTES = [3, 5, 10, 20, 35, 50, 100];
+const fmt = n => n.toLocaleString('en-US');
+const ref = k => `${(k >> 16) === 18 ? 'Psalm' : NAMES[k >> 16]} ${(k >> 8) & 255}:${k & 255}`;
+const refA = k => `<a class="ref" href="${bible(ref(k))}">${ref(k)}</a>`;
+
+let minVotes = 10, mode = 'all', focus = null, hover = null, listMax = 40;
+let pairs, tot, totQ, kept;
+
+/* Count the links that pass the current filters, per book and per book pair ([thematic, shared wording]). */
+function tally() {
+  pairs = new Map(); tot = new Array(66).fill(0); totQ = new Array(66).fill(0); kept = [];
+  for (let i = 0; i < XREF.length; i += 4) {
+    const q = XREF[i + 3];
+    if (XREF[i + 2] < minVotes || (mode === 'quote' && !q) || (mode === 'echo' && q)) continue;
+    const o = XREF[i] >> 16, n = XREF[i + 1] >> 16, key = o * 100 + n;
+    if (!pairs.has(key)) pairs.set(key, [0, 0]);
+    pairs.get(key)[q]++; tot[o]++; tot[n]++; totQ[o] += q; totQ[n] += q;
+    kept.push(i);
+  }
+}
+const pairCount = (o, n) => { const p = pairs.get(o * 100 + n); return p ? p[0] + p[1] : 0; };
+
+/* Chart geometry */
+// A compact layout on phones keeps both Testaments on screen instead of scrolling sideways.
+const TOP = 52, H = 960;
+let W, XL, XR, compact;
+function layout() {
+  compact = svg.parentNode.clientWidth < 560;
+  [W, XL, XR] = compact ? [440, 112, 328] : [780, 168, 612];
+  svg.classList.toggle('compact', compact);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H + 8}`);
+}
+const y = b => b < OT ? TOP + b * (H - TOP - 20) / (OT - 1) : TOP + (b - OT) * (H - TOP - 20) / 26;
+const curve = (o, n) => { const c = (XR - XL) * .4; return `M${XL} ${y(o).toFixed(1)}C${XL + c} ${y(o).toFixed(1)} ${XR - c} ${y(n).toFixed(1)} ${XR} ${y(n).toFixed(1)}`; };
+const svg = document.getElementById('chart');
+
+function drawChart() {
+  let max = 1;
+  pairs.forEach(p => { max = Math.max(max, p[0], p[1]); });
+  const width = n => (0.5 + 9 * Math.sqrt(n / max)).toFixed(2);
+  const list = [...pairs.entries()].map(([k, p]) => [Math.floor(k / 100), k % 100, p]);
+  const path = (o, n, c, cnt) => `<path class="${c}" data-o="${o}" data-n="${n}" d="${curve(o, n)}" stroke-width="${width(cnt)}"/>`;
+  const layer = c => list.filter(l => l[2][c]).sort((a, b) => b[2][c] - a[2][c]).map(([o, n, p]) => path(o, n, c ? 'q' : 'e', p[c])).join('');
+  const book = b => {
+    const left = b < OT, x = left ? XL : XR, tx = left ? XL - 10 : XR + 10;
+    return `<g class="bk${tot[b] ? '' : ' empty'}" data-b="${b}" tabindex="0" role="button" aria-label="${NAMES[b]}, ${tot[b]} links">
+      <rect x="${left ? 0 : XR - 6}" y="${y(b) - 13}" width="${left ? XL + 6 : W - XR + 6}" height="26"/>
+      <circle cx="${x}" cy="${y(b)}" r="3"/>
+      <text x="${tx}" y="${y(b) - 1}" text-anchor="${left ? 'end' : 'start'}">${NAMES[b]}</text>
+      <text class="n" x="${tx}" y="${y(b) + 10}" text-anchor="${left ? 'end' : 'start'}">${fmt(tot[b])}×</text></g>`;
+  };
+  layout();
+  svg.innerHTML = `<text class="head" x="${XL - 10}" y="18" text-anchor="end">OLD TESTAMENT</text><text class="head" x="${XR + 10}" y="18">NEW TESTAMENT</text>
+    <g class="links">${layer(0)}${layer(1)}</g>
+    <g class="hits">${list.map(([o, n]) => `<path data-o="${o}" data-n="${n}" d="${curve(o, n)}"/>`).join('')}</g>
+    <g>${NAMES.map((_, b) => book(b)).join('')}</g>`;
+  applyFocus();
+}
+
+/* Highlight the hovered or selected book (or pair) and show pair counts beside its partners. */
+function applyFocus() {
+  const a = hover !== null ? { b: hover } : focus;
+  svg.classList.toggle('dim', !!a);
+  svg.querySelectorAll('.links path, .hits path').forEach(p => {
+    const o = +p.dataset.o, n = +p.dataset.n;
+    p.classList.toggle('on', !!a && (a.n !== undefined ? o === a.b && n === a.n : o === a.b || n === a.b));
+  });
+  svg.querySelectorAll('.bk').forEach(g => {
+    const b = +g.dataset.b, c = g.querySelector('.n');
+    let rel = false, count = tot[b];
+    if (a) {
+      if (a.n !== undefined) rel = b === a.b || b === a.n;
+      else if (b === a.b) rel = true;
+      else if ((b < OT) !== (a.b < OT)) { count = b < OT ? pairCount(b, a.b) : pairCount(a.b, b); rel = count > 0; }
+    }
+    g.classList.toggle('rel', rel);
+    g.classList.toggle('sel', !!focus && (b === focus.b || b === focus.n));
+    c.textContent = rel || !a ? fmt(count) + '×' : '';
+  });
+}
+
+/* Side panel */
+const side = document.getElementById('side');
+const bar = (label, p, max, attrs) => `<button ${attrs}><span>${label}</span><span class="track"><i class="q" style="width:${100 * p[1] / max}%"></i><i class="e" style="width:${100 * p[0] / max}%"></i></span><small>${fmt(p[0] + p[1])}</small></button>`;
+const modeWord = () => mode === 'quote' ? 'shared-wording links' : mode === 'echo' ? 'thematic links' : 'links';
+
+function verseRow(i, flip) {
+  const [a, b] = flip ? [XREF[i + 1], XREF[i]] : [XREF[i], XREF[i + 1]];
+  return `<li><span class="pair">${refA(a)}<span>→</span>${refA(b)}</span><span class="meta">${XREF[i + 2]} votes</span>${XREF[i + 3] ? '<span class="tag">Shared wording</span>' : ''}</li>`;
+}
+function verseList(rows, flip) {
+  rows.sort((a, b) => XREF[b + 2] - XREF[a + 2]);
+  return `<ul class="vlist">${rows.slice(0, listMax).map(i => verseRow(i, flip)).join('')}</ul>` +
+    (rows.length > listMax ? `<button class="more" data-more>Show ${fmt(Math.min(rows.length - listMax, 200))} more of ${fmt(rows.length)}</button>` : '');
+}
+
+function renderSide() {
+  if (!focus) {
+    const top = [...pairs.entries()].sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1]).slice(0, 10);
+    const books = side => NAMES.map((_, b) => b).filter(b => (b < OT) === side).sort((a, b) => tot[b] - tot[a]).slice(0, 5);
+    const quoted = kept.reduce((s, i) => s + XREF[i + 3], 0), max = top.length ? top[0][1][0] + top[0][1][1] : 1;
+    side.innerHTML = `<div class="eyebrow">Overview</div><h3>${fmt(kept.length)} ${modeWord()}</h3>
+      <p class="sub">Click any book in the chart, or start with one of the busiest strands below.</p>
+      <div class="stats"><div><b>${fmt(quoted)}</b><span>with shared wording</span></div><div><b>${fmt(kept.length - quoted)}</b><span>thematic</span></div></div>
+      <h4>Busiest strands</h4><div class="bars">${top.map(([k, p]) => bar(`${NAMES[Math.floor(k / 100)]} → ${NAMES[k % 100]}`, p, max, `data-pair="${k}"`)).join('')}</div>
+      <h4>Most-cited Old Testament books</h4><div class="chips">${books(true).map(b => `<button class="chip" data-book="${b}">${NAMES[b]} · ${fmt(tot[b])}</button>`).join('')}</div>
+      <h4>Most-citing New Testament books</h4><div class="chips">${books(false).map(b => `<button class="chip" data-book="${b}">${NAMES[b]} · ${fmt(tot[b])}</button>`).join('')}</div>`;
+  } else if (focus.n === undefined) {
+    const b = focus.b, isOT = b < OT;
+    const partners = NAMES.map((_, x) => x).filter(x => (x < OT) !== isOT)
+      .map(x => [x, pairs.get(isOT ? b * 100 + x : x * 100 + b) || [0, 0]]).filter(p => p[1][0] + p[1][1]).sort((a, c) => c[1][0] + c[1][1] - a[1][0] - a[1][1]);
+    const max = partners.length ? partners[0][1][0] + partners[0][1][1] : 1;
+    // The verses in this book with the most links across the Testaments.
+    const byVerse = new Map();
+    kept.forEach(i => { const k = XREF[isOT ? i : i + 1]; if (k >> 16 === b) byVerse.set(k, (byVerse.get(k) || 0) + 1); });
+    const topVerses = [...byVerse.entries()].sort((a, c) => c[1] - a[1]).slice(0, 8);
+    side.innerHTML = `<button class="back back-ico" data-clear title="All books" aria-label="All books">&lt;</button><div class="eyebrow" style="margin-top:6px">${isOT ? 'Old' : 'New'} Testament</div>
+      <h3>${NAMES[b]}</h3><p class="sub">${fmt(tot[b])} ${modeWord()} ${isOT ? 'into' : 'from'} ${partners.length} ${isOT ? 'New' : 'Old'} Testament books${totQ[b] ? `, ${fmt(totQ[b])} with shared wording` : ''}.</p>
+      ${partners.length ? `<h4>${isOT ? 'Where it is picked up' : 'What it draws on'}</h4><div class="bars">${partners.map(([x, p]) => bar(NAMES[x], p, max, `data-pair="${isOT ? b * 100 + x : x * 100 + b}"`)).join('')}</div>` : '<p class="sub">No links at this strength. Lower the strength to see more.</p>'}
+      ${topVerses.length ? `<h4>Most-connected verses</h4><ul class="vlist">${topVerses.map(([k, c]) => `<li><span class="pair">${refA(k)}</span><span class="meta">${c} link${c > 1 ? 's' : ''}</span></li>`).join('')}</ul>` : ''}`;
+  } else {
+    const { b: o, n } = focus, rows = kept.filter(i => XREF[i] >> 16 === o && XREF[i + 1] >> 16 === n), p = pairs.get(o * 100 + n) || [0, 0];
+    side.innerHTML = `<button class="back" data-book="${o}">← ${NAMES[o]}</button> · <button class="back" data-book="${n}">${NAMES[n]}</button>
+      <h3 style="margin-top:6px">${NAMES[o]} → ${NAMES[n]}</h3><p class="sub">${fmt(rows.length)} ${modeWord()}${p[1] ? `, ${fmt(p[1])} with shared wording` : ''}. Strongest first; hover a reference to read it.</p>
+      ${rows.length ? verseList(rows) : '<p class="sub">No links at this strength.</p>'}`;
+  }
+  side.scrollTop = 0;
+}
+
+function select(f) {
+  focus = f; listMax = 40;
+  const h = !f ? '' : CODES[f.b] + (f.n !== undefined ? '.' + CODES[f.n] : '');
+  history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+  applyFocus(); renderSide();
+}
+function update() { tally(); drawChart(); renderSide(); }
+
+/* Chart events */
+svg.addEventListener('pointerover', e => {
+  const g = e.target.closest('.bk');
+  if (g && hover !== +g.dataset.b) { hover = +g.dataset.b; applyFocus(); }
+});
+svg.addEventListener('pointerout', e => {
+  const g = e.target.closest('.bk');
+  if (g && !g.contains(e.relatedTarget)) { hover = null; applyFocus(); }
+});
+svg.addEventListener('click', e => {
+  const g = e.target.closest('.bk'), h = e.target.closest('.hits path');
+  if (g) { const b = +g.dataset.b; hover = null; select(focus && focus.b === b && focus.n === undefined ? null : { b }); }
+  else if (h) { hideTip(); select({ b: +h.dataset.o, n: +h.dataset.n }); }
+});
+svg.addEventListener('keydown', e => {
+  const g = e.target.closest('.bk');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select({ b: +g.dataset.b }); }
+});
+
+/* Strand tooltip */
+const tip = document.getElementById('tip');
+function hideTip() { tip.classList.remove('on'); }
+svg.addEventListener('pointermove', e => {
+  const h = e.target.closest('.hits path');
+  if (!h) return hideTip();
+  const o = +h.dataset.o, n = +h.dataset.n, p = pairs.get(o * 100 + n) || [0, 0];
+  tip.innerHTML = `<b>${NAMES[o]} → ${NAMES[n]}</b><small>${fmt(p[0] + p[1])} ${modeWord()}${p[1] ? ` · ${fmt(p[1])} shared wording` : ''} · click to read</small>`;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = (e.clientY + 16) + 'px';
+  tip.classList.add('on');
+});
+svg.addEventListener('pointerleave', hideTip);
+
+/* Panel and control events */
+side.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.pair) select({ b: Math.floor(t.dataset.pair / 100), n: t.dataset.pair % 100 });
+  else if (t.dataset.book) select({ b: +t.dataset.book });
+  else if ('clear' in t.dataset) select(null);
+  else if ('more' in t.dataset) { const s = side.scrollTop; listMax += 200; renderSide(); side.scrollTop = s; }
+});
+document.querySelectorAll('[data-mode]').forEach(btn => btn.onclick = () => {
+  mode = btn.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === btn));
+  update();
+});
+const strength = document.getElementById('strength'), strengthOut = document.getElementById('strengthOut');
+strength.oninput = () => {
+  minVotes = VOTES[strength.value];
+  strengthOut.value = `Links with ${minVotes}+ helpful votes`;
+  update();
+};
+
+/* Start from the hash: #Isa or #Isa.Matt */
+function fromHash() {
+  const [a, b] = location.hash.slice(1).split('.').map(c => CODES.indexOf(decodeURIComponent(c)));
+  if (a < 0 || a === undefined) return null;
+  if (b >= 0 && (a < OT) !== (b < OT)) return a < OT ? { b: a, n: b } : { b: b, n: a };
+  return { b: a };
+}
+addEventListener('resize', () => { if ((svg.parentNode.clientWidth < 560) !== compact) drawChart(); });
+addEventListener('hashchange', () => { focus = fromHash(); applyFocus(); renderSide(); });
+strengthOut.value = `Links with ${minVotes}+ helpful votes`;
+focus = fromHash();
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+/* Theology: the comparison grid, per-view colors, side-by-side views, topic reading column, view cards, My positions, and glossary pop-ups. */
+:root{--tv0:#DCE6F0;--tv0-ink:#1F4468;--tv1:#ECE3CC;--tv1-ink:#6B4E14;--tv2:#E6E1EA;--tv2-ink:#4F3D66;--tv3:#E3E5DA;--tv3-ink:#4A4E30;--tv4:#F2DCDC;--tv4-ink:#8A2430;--tv5:#D8EAE6;--tv5-ink:#22594F}
+:root[data-theme="dark"]{--tv0:#22325A;--tv0-ink:#BFD2F2;--tv1:#33291A;--tv1-ink:#E3C27A;--tv2:#3A2140;--tv2-ink:#DCC0E6;--tv3:#2C2E22;--tv3-ink:#D6D9B2;--tv4:#42202A;--tv4-ink:#F0B7BE;--tv5:#1B3632;--tv5-ink:#A8DCD2}
+.tv0{--tv:var(--tv0);--tv-ink:var(--tv0-ink)}.tv1{--tv:var(--tv1);--tv-ink:var(--tv1-ink)}.tv2{--tv:var(--tv2);--tv-ink:var(--tv2-ink)}
+.tv3{--tv:var(--tv3);--tv-ink:var(--tv3-ink)}.tv4{--tv:var(--tv4);--tv-ink:var(--tv4-ink)}.tv5{--tv:var(--tv5);--tv-ink:var(--tv5-ink)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.theo-page{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--raised);scrollbar-width:thin}
+.theo-page .kicker{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--thread)}
+.theo-page h2{font:700 36px/1.1 var(--font-title);letter-spacing:-.4px;margin:5px 0}
+.theo-foot{margin:22px 0 0;font-size:9px;line-height:1.6;color:var(--muted)}
+
+/* The grid */
+.theo-wrap{max-width:1440px;margin:0 auto;padding:22px 22px 29px}
+.theo-head{display:flex;align-items:flex-end;justify-content:space-between;gap:19px}
+.theo-head p{max-width:680px;margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.theo-refs{display:flex;gap:6px;flex-shrink:0}
+.theo-refs button,.theo-expand{border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);padding:6px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.theo-refs button:hover,.theo-expand:hover{border-color:var(--rule-strong);color:var(--thread)}
+.theo-controls{display:flex;align-items:center;gap:13px;margin:18px 0 5px;flex-wrap:wrap}
+.theo-pick{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.theo-pick>span{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-right:3px}
+.theo-pick button{border:1px solid var(--rule);border-radius:16px;background:var(--surface);color:var(--ink);padding:3px 9px;font-size:10.5px;font-weight:600;cursor:pointer}
+.theo-pick button:hover{border-color:var(--rule-strong)}
+.theo-pick button[aria-pressed="true"]{background:transparent;border-color:transparent;border-radius:0;color:var(--thread);font-weight:700;box-shadow:inset 0 -2px var(--thread)}
+.theo-pick .theo-all{border-style:dashed;color:var(--muted)}
+#theo-filter{width:240px;max-width:100%;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:6px 9px;font:12px var(--font-body);color:var(--ink)}
+.theo-hint{margin:5px 0 11px;font-size:11px;color:var(--muted)}
+.theo-hint b{color:var(--ink)}
+.theo-grid-wrap{border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.theo-grid{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:10.5px;line-height:1.35}
+.theo-grid th,.theo-grid td{padding:6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.theo-grid thead th{position:sticky;top:0;z-index:2;background:var(--sunken);font-size:9.5px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--rule-strong)}
+.theo-grid thead th:first-child{width:220px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-size:9px}
+.theo-grid thead th:first-child{border-top-left-radius:10px}.theo-grid thead th:last-child{border-top-right-radius:10px}
+.theo-grid.paired thead th:first-child{width:34%}
+.theo-area th{padding:13px 8px 6px!important;background:var(--surface);font:700 9px var(--font-body);letter-spacing:1.1px;text-transform:uppercase;color:var(--thread)}
+.theo-area small{margin-left:8px;font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.theo-grid tbody tr:not(.theo-area,.theo-side-row):hover>*{background:var(--raised)}
+.theo-grid tbody th{font-weight:400}
+.theo-topic{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer}
+.theo-topic b{display:block;font:700 13px/1.25 var(--font-title)}
+.theo-topic small{display:block;margin-top:2px;font-size:9.5px;line-height:1.35;color:var(--muted)}
+.theo-topic:hover b{color:var(--thread)}
+.theo-same{display:inline-block;margin-top:4px;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ev-scripture);background:var(--ev-scripture-soft);padding:1px 5px;border-radius:4px}
+.tv-chip{display:block;width:100%;margin:0 0 3px;padding:4px 6px;border:0;border-radius:6px;background:var(--tv);color:var(--tv-ink);font-size:10px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.tv-chip:hover{box-shadow:inset 0 0 0 1.5px var(--tv-ink)}
+.theo-grid.paired .tv-chip{font-size:11px;padding:6px 7px}
+.theo-empty{margin:13px 0;color:var(--muted)}
+
+/* Topic reading column */
+.theo-read{max-width:780px;margin:0 auto;padding:19px 26px 32px}
+.theo-back{margin:0 0 11px -10px}
+.theo-read h3{display:flex;align-items:center;gap:6px;font:700 9.5px/1.4 var(--font-body);letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin:24px 0 10px;padding-top:13px;border-top:1px solid var(--rule)}
+.theo-read h3 small{font:9px var(--font-ref);letter-spacing:0}
+.theo-expand{margin-left:auto;padding:3px 8px;font-size:10px;letter-spacing:0;text-transform:none}
+.theo-read p{font-size:13px;line-height:1.7}
+.theo-read .refs a{font-size:11px}
+.theo-question{font:italic 17px/1.45 var(--font-title);color:var(--muted);margin:6px 0 14px}
+.theo-common{margin:14px 0 0;padding:11px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.theo-common b,.theo-label,.theo-argue b{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.theo-common p{margin:3px 0 0;font-size:12.5px}
+.theo-stands{display:grid;border:1px solid var(--rule);border-radius:10px;background:var(--surface);overflow:hidden}
+.theo-stands>div{display:grid;grid-template-columns:150px 200px 1fr;gap:10px;padding:8px 11px;border-top:1px solid var(--rule);align-items:start}
+.theo-stands>div:first-child{border-top:0}
+.theo-stands>div.on{background:var(--thread-soft)}
+.theo-stands b{font-size:11.5px}
+.theo-stands p{margin:0;font-size:11px!important;line-height:1.5!important;color:var(--muted)}
+.theo-view{margin:0 0 8px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);scroll-margin-top:10px;overflow:hidden}
+.theo-view summary{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;cursor:pointer;list-style:none}
+.theo-view summary::-webkit-details-marker{display:none}
+.theo-view summary::after{content:"+";margin-left:auto;font:400 18px/1 var(--font-body);color:var(--muted)}
+.theo-view[open] summary::after{content:"–"}
+.theo-view[open] summary{background:var(--tv);color:var(--tv-ink)}
+.tv-swatch{flex:none;width:12px;height:12px;margin-top:5px;border-radius:3px;background:var(--tv);box-shadow:inset 0 0 0 1px var(--tv-ink)}
+.theo-view summary b{display:block;font:700 17px/1.25 var(--font-title)}
+.theo-view summary small{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.theo-view[open] summary small{color:inherit;opacity:.85}
+.theo-view-body{padding:3px 14px 14px}
+.theo-view-body>p{margin:10px 0}
+.theo-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:10px 0}
+.theo-cells>div{padding:6px 8px;border-radius:6px;background:var(--raised);border:1px solid var(--rule)}
+.theo-cells dt{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.theo-cells dd{margin:2px 0 0;font-size:11.5px;line-height:1.45}
+.trad-chips{display:flex;flex-wrap:wrap;gap:3px}
+.trad-chip{font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--ev-tradition-soft);color:var(--ev-tradition)}
+.trad-chip.on{background:transparent;border-color:transparent;border-radius:0;color:var(--thread);font-weight:700;box-shadow:inset 0 -2px var(--thread)}
+.trad-none{font-size:10px;color:var(--muted);font-style:italic}
+.theo-label{display:block;margin:11px 0 3px}
+.theo-voices{margin:0;font-size:12px!important;color:var(--muted)}
+.theo-person{border:0;background:none;padding:0;font:inherit;color:var(--thread);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.theo-person:hover{text-decoration-style:solid}
+.theo-argue{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.theo-argue>div{padding:10px 11px;border-radius:8px;background:var(--raised);border:1px solid var(--rule)}
+.theo-argue>div:first-child{border-top:3px solid var(--ev-scripture)}
+.theo-argue>div:last-child{border-top:3px solid var(--ev-history)}
+.theo-argue p{margin:3px 0 0;font-size:12px!important;line-height:1.55!important}
+.theo-source{margin:6px 0 0;padding:8px 11px;border-left:3px solid var(--ev-tradition);background:var(--raised);border-radius:0 6px 6px 0}
+.theo-source blockquote{margin:0;padding:0;border:0;font:italic 14px/1.5 var(--font-title);color:var(--ink)}
+.theo-source p{margin:0;font-size:12px!important}
+.theo-source figcaption{margin-top:5px;font-size:10px;color:var(--muted)}
+.theo-hinges{margin:0;padding-left:18px}
+.theo-hinges li{margin:0 0 6px;font-size:13px;line-height:1.6}
+.theo-history{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.theo-history li{position:relative;padding:0 0 10px 14px}
+.theo-history li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--raised);border:2px solid var(--thread)}
+.theo-history span{font:10px var(--font-ref);color:var(--thread-deep)}
+.theo-history p{margin:0;font-size:12.5px!important}
+.term{display:inline;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--ev-tradition);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.term:hover{color:var(--ev-tradition)}
+#term-pop{position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));padding:10px 11px;background:var(--raised);border:1px solid var(--rule-strong);border-radius:8px;box-shadow:0 10px 30px rgb(var(--shade) / .18);font-size:11.5px;line-height:1.5}
+#term-pop b{font:700 14px var(--font-title)}
+#term-pop p{margin:3px 0 6px}
+#term-pop button{border:0;background:none;padding:0;color:var(--link);font-size:10.5px;font-weight:700;cursor:pointer}
+.theo-glossary{margin:16px 0 0}
+.theo-glossary>div{padding:10px 0;border-top:1px solid var(--rule);scroll-margin-top:16px}
+.theo-glossary dt{font:700 15px var(--font-title)}
+.theo-glossary dd{margin:2px 0 0;font-size:12.5px}
+.theo-glossary .flash{animation:theo-flash 1.6s ease-out}
+@keyframes theo-flash{from{background:var(--thread-soft)}to{background:transparent}}
+.theo-used{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 3px}
+/* Compare the views: a topic's views side by side under its grid row */
+.theo-more{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--muted);padding:2px 8px;font-size:9.5px;font-weight:700;cursor:pointer}
+.theo-more::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+.theo-more[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
+.theo-more:hover,.theo-more[aria-expanded="true"]{color:var(--thread);border-color:var(--rule-strong)}
+.theo-grid tr.open>*{border-bottom-color:transparent}
+.theo-side-row>td{padding:0 6px 12px!important;background:var(--surface)}
+.theo-side{border:1px solid var(--rule-strong);border-radius:10px;background:var(--raised);overflow:hidden}
+.theo-side-scroll{overflow-x:auto;scrollbar-width:thin}
+.ts-table{display:grid;grid-template-columns:104px repeat(var(--n),minmax(190px,1fr));min-width:calc(104px + var(--n)*190px)}
+.ts-row{display:contents}
+.ts-row>*{padding:8px 10px;border-top:1px solid var(--rule);font-size:11px;line-height:1.5}
+.ts-row:first-child>*{border-top:0}
+.ts-label{position:sticky;left:0;z-index:1;background:var(--sunken);font-size:9px!important;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--rule)}
+.ts-corner{display:flex;align-items:flex-end}
+.ts-cell{border-left:1px solid var(--rule)}
+.ts-head{background:var(--tv);color:var(--tv-ink);display:flex;flex-direction:column;align-items:flex-start;gap:5px;border-left:1px solid var(--rule)}
+.ts-name{border:0;background:none;padding:0;color:inherit;font:700 14px/1.25 var(--font-title);text-align:left;cursor:pointer}
+.ts-name:hover{text-decoration:underline}
+.ts-head small{font-size:10.5px;line-height:1.4;opacity:.85}
+.ts-cell.mine{background:color-mix(in srgb,var(--tv) 35%,var(--raised))}
+.ts-head.mine{box-shadow:inset 0 3px var(--tv-ink)}
+.ts-cell .refs a{font-size:10.5px}
+.ts-foot{display:flex;justify-content:flex-end;padding:8px 10px;border-top:1px solid var(--rule);background:var(--surface)}
+
+/* My positions */
+.theo-mine{margin-left:auto;border:1px dashed var(--rule-strong);border-radius:12px;background:var(--surface);color:var(--ink);padding:2px 9px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ts-head .theo-mine{margin:auto 0 0}
+.theo-mine:hover{border-style:solid}
+.theo-mine[aria-pressed="true"]{border:1px solid var(--tv-ink,var(--thread));background:var(--tv-ink,var(--thread));color:var(--tv,var(--surface))}
+.theo-view-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theo-grid thead th.theo-you button{border:0;background:none;padding:0;font:inherit;color:var(--thread);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.theo-grid td.theo-you{background:var(--thread-soft)}
+.theo-grid thead th.theo-you{width:110px}
+.theo-choose{width:100%;border:1px dashed var(--rule-strong);border-radius:6px;background:none;color:var(--muted);padding:4px 6px;font-size:10px;font-weight:600;text-align:left;cursor:pointer}
+.theo-choose:hover{color:var(--thread);border-style:solid}
+.theo-near{display:grid;gap:6px}
+.theo-near>div{display:grid;grid-template-columns:170px 1fr 140px;gap:10px;align-items:center}
+.theo-near b{font-size:12px}
+.theo-near small{font-size:10.5px;color:var(--muted)}
+.theo-bar{height:8px;border-radius:4px;background:var(--sunken);overflow:hidden}
+.theo-bar span{display:block;height:100%;background:var(--thread);border-radius:4px}
+.theo-who{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.theo-who ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.theo-who li{font-size:12px;line-height:1.5}
+.theo-who li small{display:block;font-size:10px;color:var(--muted)}
+.theo-who li span{display:block;font-size:11px;color:var(--muted)}
+.theo-who li i{font-style:normal;font-weight:700;color:var(--ink)}
+.theo-who .theo-person{font-weight:700}
+.theo-tlink{border:0;background:none;padding:0;font:inherit;color:var(--link);cursor:pointer}
+.theo-tlink:hover{text-decoration:underline}
+.theo-pos-area{margin:16px 0 4px;font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--thread)}
+.theo-pos-row{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--rule);align-items:start}
+.theo-pos-opts{display:flex;flex-wrap:wrap;gap:5px}
+.theo-pos-opts button{border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);padding:4px 10px;font-size:10.5px;font-weight:600;cursor:pointer}
+.theo-pos-opts button:hover{border-color:var(--tv-ink)}
+.theo-pos-opts button[aria-pressed="true"]{background:var(--tv);color:var(--tv-ink);border-color:var(--tv-ink);box-shadow:inset 0 0 0 1px var(--tv-ink)}
+.theo-pos-opts button[aria-pressed="true"]::before{content:"✓ "}
+@media(max-width:700px){
+ .theo-grid:not(.paired) tr.theo-side-row:not([hidden]){display:block;padding:0;margin:-6px 0 10px;border:0;background:none}
+ .theo-side-row>td{padding:0!important}
+ .theo-grid:not(.paired) tr.open:not([hidden]){border-bottom-left-radius:0;border-bottom-right-radius:0}
+ .ts-table{grid-template-columns:78px repeat(var(--n),minmax(170px,1fr));min-width:calc(78px + var(--n)*170px)}
+ .ts-row>*{padding:7px 8px}
+ .theo-near>div{grid-template-columns:1fr auto;gap:2px 10px}.theo-near .theo-bar{grid-column:1/-1;grid-row:2}
+ .theo-who{grid-template-columns:1fr;gap:0}
+ .theo-pos-row{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:1100px){.theo-grid-wrap{overflow-x:auto}.theo-grid:not(.paired){min-width:1040px}.theo-grid thead th{position:static}
+ .theo-grid:not(.paired) tbody th,.theo-grid:not(.paired) thead th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 var(--rule)}
+ .theo-grid:not(.paired) thead th:first-child{background:var(--sunken)}.theo-grid thead th:first-child{width:170px}}
+@media(max-width:700px){
+ .theo-wrap{padding:16px 11px 24px}.theo-head{flex-direction:column;align-items:flex-start;gap:10px}.theo-page h2{font-size:28px}
+ .theo-controls{gap:8px}#theo-filter{width:100%}
+ .theo-grid:not(.paired) thead th:first-child{width:130px}.theo-topic small{display:none}
+ .theo-grid.paired thead th:first-child{width:36%}
+ .theo-read{padding:14px 13px 24px}
+ .theo-stands>div{grid-template-columns:1fr;gap:3px}
+ .theo-argue{grid-template-columns:1fr}
+ .theo-view summary b{font-size:15px}
+ .theo-question{font-size:15px}
+ /* The full grid becomes one card per topic, so the page never scrolls sideways; a chosen pair stays a table. */
+ .theo-grid-wrap:has(.theo-grid:not(.paired)){overflow:visible;border:0;background:none}
+ .theo-grid:not(.paired),.theo-grid:not(.paired) tbody:not([hidden]){display:block;min-width:0}
+ .theo-grid:not(.paired) thead{display:none}
+ .theo-grid:not(.paired) tr:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px 6px;margin-bottom:8px;padding:11px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+ .theo-grid:not(.paired) tr.theo-area:not([hidden]){display:block;margin:16px 0 6px;padding:0;border:0;background:none}
+ .theo-grid:not(.paired) tbody th,.theo-grid:not(.paired) td{display:block;width:auto;padding:0;border:0;position:static;box-shadow:none;background:none!important}
+ .theo-grid:not(.paired) .theo-area th{padding:0!important}
+ .theo-grid:not(.paired) tbody th[scope=row]{grid-column:1/-1}
+ .theo-grid:not(.paired) .theo-topic b{font-size:16px}
+ .theo-grid:not(.paired) td .visually-hidden{position:static;display:block;width:auto;height:auto;margin:0 0 3px;overflow:visible;clip:auto;white-space:normal;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+}
+@media(prefers-reduced-motion:reduce){.theo-glossary .flash{animation:none}}

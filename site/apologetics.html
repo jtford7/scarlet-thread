@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Apologetics · Scarlet Thread</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1D2230">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scarlet Thread">
+<meta property="og:title" content="Apologetics · Scarlet Thread">
+<meta property="og:description" content="A Christian apologetic response to each of the world's major religions and worldviews: what they believe in their own words, common ground, a side-by-side comparison, the case for the biblical gospel, questions to ask, and where Christ meets their deepest longing.">
+<meta property="og:url" content="https://scarlet-thread.jtford727.workers.dev/apologetics">
+<meta property="og:image" content="https://scarlet-thread.jtford727.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scarlet Thread: a scarlet thread wound around a cross">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://scarlet-thread.jtford727.workers.dev/og-image.png">
+<meta name="description" content="A Christian apologetic response to each of the world's major religions and worldviews: what they believe in their own words, common ground, a side-by-side comparison, the case for the biblical gospel, questions to ask, and where Christ meets their deepest longing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 29px; align-items: start; margin-top: 6px; }
+.rail { position: sticky; top: 14px; display: grid; gap: 2px; max-height: calc(100vh - 28px); overflow: auto; padding: 2px 3px 10px 2px; scrollbar-width: thin; }
+.rail .fam { font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); margin: 11px 0 2px 8px; }
+.rail .fam:first-child { margin-top: 0; }
+.rail button { display: flex; align-items: center; gap: 8px; border: 0; background: none; text-align: left; padding: 5px 8px; border-radius: 6px; color: var(--ink); font-size: 12.5px; line-height: 1.3; }
+.rail button i { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--title); font-style: normal; background: var(--raised); border: 1px solid var(--rule-strong); color: var(--muted); }
+.rail button:hover { color: var(--thread); }
+.rail button:hover i { border-color: var(--thread); color: var(--thread); }
+.rail button[aria-current="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); color: var(--thread); font-weight: 700; }
+.rail button[aria-current="true"] i { background: var(--thread-soft); border-color: var(--thread); color: var(--thread-deep); }
+.rail .top-link i { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+
+article { min-width: 0; }
+article > section { padding-top: 27px; }
+article > section > h3 { display: flex; align-items: baseline; gap: 8px; font-size: 22px; }
+article > section > h3 small { font: 500 9px var(--mono); letter-spacing: 1px; color: var(--muted); }
+.intro-sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; max-width: 70ch; }
+
+/* The method: six steps strung on the scarlet thread */
+.method { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 14px 0 5px; list-style: none; padding: 0; counter-reset: m; }
+.method::before { content: ""; position: absolute; top: 17px; left: 8%; right: 8%; height: 3px; background: var(--thread); border-radius: 2px; }
+.method li { position: relative; counter-increment: m; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.method li::before { content: counter(m); display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 6px; border-radius: 50%; background: var(--raised); border: 2px solid var(--thread); color: var(--thread); font: 700 12px var(--body); box-shadow: 0 0 0 5px var(--paper); position: relative; }
+.method b { display: block; color: var(--ink); font: 600 14px var(--title); margin-bottom: 2px; }
+
+.fam-block { padding-top: 24px; }
+.fam-block h3 { margin: 0; }
+.fam-block .sub { font-size: 12.5px; margin: 2px 0 0; }
+.rcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 11px; }
+.rcard { display: grid; gap: 5px; align-content: start; text-align: left; border: 1px solid var(--rule); border-top: 3px solid var(--thread); border-radius: 4px 4px 6px 6px; background: var(--raised); padding: 11px 13px 13px; color: var(--ink); font: inherit; }
+.rcard:hover { border-color: var(--thread); }
+.rcard small { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.rcard strong { font: 600 19px/1.2 var(--title); }
+.rcard span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.rcard em { font: italic 13px/1.45 var(--title); color: var(--ink); border-top: 1px solid var(--rule); padding-top: 6px; margin-top: 2px; }
+.rcard .pill { justify-self: start; background: var(--gold-soft); color: var(--gold); }
+
+/* A religion */
+.r-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.seal { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; color: var(--thread); background: var(--surface); border: 1px solid var(--thread); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--rule-strong); font: 600 32px var(--title); }
+.r-head h2 { font-size: clamp(24px, 4vw, 36px); margin: 3px 0 0; }
+.r-head h2 span { display: block; font: italic 400 clamp(14px, 2vw, 17px)/1.3 var(--title); color: var(--muted); margin-bottom: 2px; }
+.glance { display: flex; flex-wrap: wrap; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 14px 0 0; }
+.glance div { flex: 1 1 170px; background: var(--raised); padding: 8px 11px; }
+.glance dt { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.glance dd { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; }
+.thesis { margin: 16px 0 0; font: clamp(16px, 2.2vw, 19px)/1.55 var(--title); max-width: 66ch; }
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+.byline .pill { background: var(--gold-soft); color: var(--gold); }
+.byline button { border: 0; background: none; padding: 0; color: var(--thread); font-weight: 700; font-size: 11.5px; text-decoration: underline; text-underline-offset: 3px; }
+.toc { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+.toc button { border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 11px; color: var(--muted); }
+.toc button:hover { border-color: var(--thread); color: var(--thread); }
+
+.prose p { max-width: 70ch; }
+.terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.terms button { border: 1px dashed var(--rule-strong); background: var(--surface); border-radius: 4px; padding: 3px 8px; font-size: 11.5px; }
+.terms button:hover, .terms button.is-active { border-style: solid; border-color: var(--thread); color: var(--thread); outline: none; }
+
+.common { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 18px; list-style: none; padding: 0; margin: 3px 0 0; }
+.common li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; font-size: 13px; }
+.common li::before { content: ""; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--ev-safe-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%233F6B4A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+[data-theme="dark"] .common li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%238CC79A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+.side { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 12.5px; line-height: 1.5; }
+.side th, .side td { text-align: left; vertical-align: top; padding: 10px 11px; border-bottom: 1px solid var(--rule); }
+.side thead th { font-size: 9px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); padding-block: 6px; border-bottom: 2px solid var(--rule-strong); }
+.side thead th:last-child { color: var(--thread); }
+.side tbody th { font: 600 14px/1.3 var(--title); width: 17%; }
+.side td:last-child { background: var(--thread-soft); background: color-mix(in srgb, var(--thread-soft) 55%, transparent); }
+.side .refs { margin-top: 5px; }
+
+.cases { display: grid; gap: 8px; counter-reset: c; }
+.case { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); counter-increment: c; }
+.case summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 10px; align-items: start; padding: 11px 13px; }
+.case summary::-webkit-details-marker { display: none; }
+.case summary::before { content: counter(c); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--thread); box-shadow: inset 0 0 0 2px var(--thread); font: 700 12px var(--body); }
+.case summary::after { content: ""; width: 9px; height: 9px; margin-top: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+.case[open] summary::after { transform: rotate(225deg); margin-top: 11px; }
+.case summary b { display: block; font: 600 16px/1.3 var(--title); }
+.case summary span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.case summary:hover b { color: var(--thread); }
+.case .body { padding: 0 14px 13px 62px; }
+.case .body p { font-size: 13.5px; max-width: 68ch; }
+/* Each case: their own text, then Scripture's answer, then the defense */
+.cites .cite { font: 400 10.5px var(--mono); color: var(--ev-tradition); text-decoration: none; border-bottom: 1px dotted var(--ev-tradition); white-space: normal; }
+.cites a.cite:hover { border-bottom-style: solid; }
+.side .cites { margin-top: 5px; }
+.verdict { display: grid; gap: 6px; margin: 2px 0 13px; max-width: 70ch; }
+.verdict > div { border-left: 3px solid var(--c); background: var(--cs); border-radius: 0 6px 6px 0; padding: 8px 11px; }
+.verdict .lab, .defense-lab { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--c); margin-bottom: 3px; }
+.verdict p { font-size: 13px; margin: 0 0 5px; }
+.verdict .theirs { --c: var(--ev-tradition); --cs: var(--ev-tradition-soft); }
+.verdict .bible { --c: var(--ev-scripture); --cs: var(--ev-scripture-soft); }
+.verdict .bible p { font-weight: 700; }
+.defense-lab { --c: var(--thread); margin-bottom: 5px; }
+.exchange { display: grid; gap: 6px; margin: 11px 0 3px; max-width: 68ch; }
+.exchange div { padding: 8px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; }
+.exchange .lab { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 2px; }
+.exchange .obj { background: var(--sunken); border-top-left-radius: 2px; margin-right: 12%; }
+.exchange .obj .lab { color: var(--muted); }
+.exchange .rep { background: var(--surface); border: 1px solid var(--thread); border-top-right-radius: 2px; margin-left: 12%; }
+.exchange .rep .lab { color: var(--thread); }
+.allopen { border: 0; background: none; padding: 0; color: var(--thread); font-size: 11.5px; font-weight: 700; margin-left: auto; }
+
+/* The dilemma: one question, two roads, one destination */
+.fork { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 8px; }
+.fork .q { grid-column: 1 / -1; justify-self: center; text-align: center; max-width: 560px; padding: 11px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--raised); font: 600 16px/1.4 var(--title); }
+.fork .q small { display: block; font: 700 9px var(--body); letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.fork .stems { grid-column: 1 / -1; height: 34px; position: relative; }
+.fork .stems::before { content: ""; position: absolute; left: 25%; right: 25%; top: 16px; height: 18px; border: 2px solid var(--rule-strong); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.fork .stems::after { content: ""; position: absolute; left: 50%; top: 0; height: 16px; border-left: 2px solid var(--rule-strong); }
+.fork .road { border: 1px solid var(--rule); border-radius: 8px; background: var(--raised); padding: 10px 13px; font-size: 12.5px; line-height: 1.5; }
+.fork .road b { display: block; font: 600 15px var(--title); margin-bottom: 3px; color: var(--thread); }
+.fork .join { grid-column: 1 / -1; height: 30px; position: relative; }
+.fork .join::before { content: ""; position: absolute; left: 25%; right: 25%; top: 0; height: 14px; border: 2px solid var(--thread); border-top: 0; border-radius: 0 0 8px 8px; }
+.fork .join::after { content: ""; position: absolute; left: 50%; top: 14px; height: 16px; border-left: 2px solid var(--thread); }
+.fork .end { grid-column: 1 / -1; padding: 10px 14px; border-radius: 8px; background: var(--thread-soft); border-left: 3px solid var(--thread); color: var(--ink); font-size: 13px; line-height: 1.5; text-align: center; }
+.fork .end b { font: 600 15px var(--title); }
+
+.asks { list-style: none; padding: 0; margin: 3px 0 0; display: grid; gap: 6px; counter-reset: q; }
+.asks li { counter-increment: q; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; font: 15px/1.45 var(--title); max-width: 70ch; }
+.asks li::before { content: "?"; width: 26px; height: 26px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font: 700 12px var(--body); display: grid; place-items: center; margin-top: 1px; }
+
+.gospel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); border: 1px solid var(--thread); border-radius: 8px; overflow: hidden; margin-top: 5px; }
+.gospel > div { padding: 13px 14px; }
+.gospel .lab { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 5px; }
+.gospel .longing { background: var(--surface); font: italic 16px/1.5 var(--title); }
+.gospel .longing .lab { color: var(--muted); font-style: normal; font-family: var(--body); }
+.gospel .answer { background: var(--thread-soft); font-size: 13.5px; }
+.gospel .answer .lab { color: var(--thread); }
+.gospel .answer p { margin: 0 0 6px; }
+
+.avoid { list-style: none; padding: 0; margin: 3px 0 0; display: grid; gap: 6px; }
+.avoid li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; font-size: 13px; max-width: 72ch; }
+.avoid li::before { content: "×"; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; display: grid; place-items: center; background: var(--thread-soft); color: var(--thread); font: 700 12px/1 var(--body); }
+.reading { margin: 3px 0 0; padding-left: 14px; font-size: 12.5px; color: var(--muted); }
+.reading li { margin-bottom: 3px; }
+
+.paper { margin-top: 24px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.paper > summary { cursor: pointer; padding: 13px 14px; font: 600 16px var(--title); list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.paper > summary::-webkit-details-marker { display: none; }
+.paper > summary::before { content: "▸"; color: var(--thread); }
+.paper[open] > summary::before { content: "▾"; }
+.paper .doc { padding: 5px clamp(14px, 5vw, 56px) 24px; background: var(--raised); border-top: 1px solid var(--rule); border-radius: 0 0 8px 8px; }
+.paper .doc h4 { font: 600 20px var(--title); margin: 22px 0 6px; }
+.paper .doc h5 { font: 700 11px var(--body); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 21px 0 6px; }
+.paper .doc p { font: 15px/1.7 var(--title); max-width: 68ch; text-indent: 1.5em; }
+.paper .doc .title { text-align: center; font: 600 22px/1.3 var(--title); margin: 19px auto 14px; max-width: 30ch; }
+.paper .doc ol, .paper .doc ul { font-size: 12px; color: var(--muted); max-width: 72ch; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+.pager button { border: 1px solid var(--rule); background: var(--raised); border-radius: 6px; padding: 10px 11px; text-align: left; display: grid; gap: 2px; }
+.pager button:last-child { text-align: right; }
+.pager button:hover { border-color: var(--thread); }
+.pager small { font-size: 10px; color: var(--muted); }
+.pager strong { font: 600 15px var(--title); color: var(--thread); }
+
+/* Compare all */
+.layout.wide { grid-template-columns: minmax(0, 1fr); }
+.layout.wide .rail { display: none; }
+.mx-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; margin-top: 11px; background: var(--raised); }
+.mx { border-collapse: separate; border-spacing: 0; font-size: 11.5px; line-height: 1.45; min-width: 980px; }
+.mx th, .mx td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.mx thead th { position: sticky; top: 0; background: var(--surface); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); z-index: 2; }
+.mx tbody th { position: sticky; left: 0; background: var(--raised); z-index: 1; min-width: 150px; max-width: 170px; }
+.mx thead th:first-child { left: 0; z-index: 3; }
+.mx tbody th button { border: 0; background: none; padding: 0; text-align: left; font: 600 14px/1.25 var(--title); color: var(--ink); }
+.mx tbody th button:hover { color: var(--thread); }
+.mx tbody th small { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+.mx td { min-width: 150px; cursor: pointer; }
+.mx td:hover { background: var(--surface); }
+.mx tr.anchor th, .mx tr.anchor td { background: var(--thread-soft); }
+.mx tr.anchor th button { color: var(--thread); }
+.mx tr.anchor td { cursor: default; }
+/* With every religion shown, the chart shows the biblical row and four religions, scrolls for the rest, and keeps the biblical row pinned under the header (height set in pinHead) */
+.mx-wrap.pinned { overflow: auto; max-height: calc(100vh - 140px); overscroll-behavior: contain; }
+.pinned .mx tr.anchor th, .pinned .mx tr.anchor td { position: sticky; top: var(--mx-head, 38px); z-index: 2; border-bottom: 2px solid var(--thread); }
+.pinned .mx tr.anchor th { left: 0; z-index: 3; }
+.mx tr.anchor td:hover { background: var(--thread-soft); }
+.mx tr[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 14px; }
+  .rail { position: static; max-height: none; display: flex; overflow-x: auto; gap: 5px; padding-bottom: 6px; }
+  .rail .fam { display: none; }
+  .rail button { flex-shrink: 0; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px 3px 3px; white-space: nowrap; }
+  .method { grid-template-columns: 1fr; gap: 11px; }
+  .method::before { top: 8px; bottom: 8px; left: 16px; right: auto; width: 3px; height: auto; }
+  .method li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 11px; text-align: left; }
+  .method li::before { grid-row: span 2; margin: 0; }
+  .side thead { display: none; }
+  .side, .side tbody, .side tr, .side th, .side td { display: block; width: auto; }
+  .side tr { border-bottom: 2px solid var(--rule-strong); padding: 6px 0; }
+  .side tbody th { width: auto; border: 0; padding: 3px 0; }
+  .side td { border: 0; padding: 6px 10px; }
+  .side td::before { content: attr(data-l); display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  .side td:last-child::before { color: var(--thread); }
+  .case .body { padding-left: 14px; }
+  .gospel { grid-template-columns: 1fr; }
+  .fork { grid-template-columns: 1fr; gap: 8px; }
+  .fork .stems, .fork .join { display: none; }
+  .fork .road.b::before { content: "or"; display: block; font: italic 12px var(--title); color: var(--muted); margin: -4px 0 3px; }
+  .r-head { grid-template-columns: 1fr; gap: 10px; }
+  .seal { width: 60px; height: 60px; font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Theology · Apologetics</div>
+    <h1>A reason for the hope</h1>
+    <p class="lede">A Christian apologetic response to each of the world’s major religions and worldviews. Each one starts by listening, names the common ground honestly, compares the two side by side, makes the case for the biblical gospel, and ends where every conversation should: at Christ.</p>
+  </div>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Religions"></nav>
+    <article id="view" aria-live="polite"></article>
+  </div>
+  <p class="foot">Each religion is first described as its own followers would put it. Follower counts are rounded estimates (mostly Pew Research Center, 2020–2025, and the groups’ own reports). The three marked “Full paper” are adapted from papers that can be read in full on their pages. Scripture links open the CSB.</p>
+</main>
+<script src="nav.js"></script><script src="kit.js"></script>
+<script src="reftagger.js"></script>
+<script src="wordlink.js"></script>
+<script src="apologetics-data.js"></script>
+<script src="apologetics-texts.js"></script>
+<script src="apologetics-papers.js"></script>
+<script>
+kitHeader('apologetics.html');
+const byId = Object.fromEntries(REL.map(r => [r.id, r]));
+const famOf = id => FAMS.find(f => f[0] === id);
+const order = FAMS.flatMap(f => REL.filter(r => r.fam === f[0]));
+const AXES = [['god', 'God'], ['jesus', 'Jesus'], ['problem', 'The human problem'], ['remedy', 'The remedy'], ['authority', 'Final authority'], ['end', 'After death']];
+const para = xs => xs.map(p => `<p>${p}</p>`).join('');
+// Citations of a religion's own texts, styled apart from Scripture links.
+const citeLinks = cs => cs && cs.length ? `<div class="refs cites">${cs.map(([l, u]) => u ? `<a class="cite" href="${u}" target="_blank" rel="noopener">${l}</a>` : `<span class="cite">${l}</span>`).join('')}</div>` : '';
+
+function rail(cur) {
+  const b = (id, name, mark, cls = '') => `<button class="${cls}" data-go="${id}" aria-current="${id === cur}"><i>${mark}</i>${name}</button>`;
+  return b('', 'All responses', '✦', 'top-link') + b('compare', 'Compare them all', '⇆', 'top-link') +
+    FAMS.map(([f, label]) => `<div class="fam">${label}</div>` + REL.filter(r => r.fam === f).map(r => b(r.id, r.name, r.mark || r.name[0])).join('')).join('');
+}
+
+function home() {
+  return `<section style="padding-top:0"><h3>How each response is built</h3><p class="intro-sub">Apologetics serves the Great Commission: it clears away objections so the gospel can be heard (Matthew 28:19–20; 1 Peter 3:15). Every page below follows the same six steps.</p>
+    <ol class="method">${METHOD.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>
+    <section><div class="btl word"><span class="lab">Why bother?</span><p>${WHY}</p></div></section>
+    ${FAMS.map(([f, label, blurb]) => `<div class="fam-block"><h3>${label}</h3><p class="sub">${blurb}</p><div class="rcards">${REL.filter(r => r.fam === f).map(r =>
+      `<button class="rcard" data-go="${r.id}"><small>${r.followers}</small><strong>${r.name}</strong><span>${r.short}</span><em>${r.crux}</em>${r.paper ? '<span class="pill">Full paper</span>' : ''}</button>`).join('')}</div></div>`).join('')}
+    <section><button class="rcard" data-go="compare" style="width:100%"><small>Side by side</small><strong>Compare them all</strong><span>Every religion on one chart: who God is, who Jesus is, what is wrong with us, how it is fixed, who has the final word, and what happens after death.</span></button></section>`;
+}
+
+function compare() {
+  AXES.forEach(([a, label]) => REL.forEach(r => { const c = r.cmp[a]; POP[`${r.id}-${a}`] = { k: `${r.name} · ${label}`, t: c[0], html: `${citeLinks(TEXTS[r.id].cmp[a])}<p style="margin-top:8px"><b style="color:var(--thread)">Scripture:</b> ${c[1]}</p>`, refs: c[2], go: [['#' + r.id, 'Read the full response']] }; }));
+  const rows = [['bible', BIBLE.name, BIBLE.sub, AXES.map(([a]) => BIBLE.cmp[a])], ...order.map(r => [r.id, r.name, famOf(r.fam)[1], AXES.map(([a]) => r.cmp[a][0])])];
+  return `<button class="back-ico" data-go="" style="margin:0 0 11px -10px" title="All responses" aria-label="All responses">&lt;</button><div class="panel-head" style="padding-top:0"><div class="eyebrow">Side by side</div><h2>Compare them all</h2><p>The first row is the biblical answer to each question. With all religions shown it stays pinned while you scroll the chart. Tap any cell to see the Scripture response; tap a name to read its full response.</p></div>
+    <div class="chips" role="group" aria-label="Filter by family"><button class="chip" data-fam="" aria-pressed="true">All</button>${FAMS.map(([f, l]) => `<button class="chip" data-fam="${f}" aria-pressed="false">${l}</button>`).join('')}</div>
+    <div class="mx-wrap pinned"><table class="mx"><thead><tr><th>Religion</th>${AXES.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.map(([id, name, sub, cells]) =>
+      `<tr class="${id === 'bible' ? 'anchor' : ''}" data-fam="${id === 'bible' ? '' : byId[id].fam}"><th><button ${id === 'bible' ? 'disabled' : `data-go="${id}"`}>${name}</button><small>${sub}</small></th>${cells.map((c, i) =>
+        `<td${id === 'bible' ? '' : ` data-pop="${id}-${AXES[i][0]}"`}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function paperHTML(p) {
+  return `<details class="paper" id="paper"><summary>Read the full paper</summary><div class="doc"><div class="title">${p.title}</div>
+    ${p.blocks.map(([t, x]) => t === 'h' ? `<h4>${x}</h4>` : `<p>${x}</p>`).join('')}
+    <h5>Selected works and Scriptures</h5><ul>${p.works.map(w => `<li>${w}</li>`).join('')}</ul>${p.notes.length ? `<h5>Notes</h5><ol>${p.notes.map(n => `<li>${n}</li>`).join('')}</ol>` : ''}</div></details>`;
+}
+
+function religion(r) {
+  const i = order.indexOf(r), prev = order[i - 1], next = order[i + 1], f = famOf(r.fam);
+  r.terms.forEach(([t, d], j) => POP[`${r.id}-t${j}`] = { k: r.name, t, d });
+  const secs = [['believe', 'Understand it first'], ['common', 'Common ground'], ['side', 'Side by side'], ['case', 'The case'], ['dilemma', 'The dilemma'], ['ask', 'Questions to ask'], ['gospel', 'Where the gospel meets them'], ['avoid', 'Mistakes to avoid']];
+  const n = k => String(secs.findIndex(s => s[0] === k) + 1).padStart(2, '0');
+  return `<div class="r-head"><div class="seal">${r.mark || r.name[0]}</div><div><div class="eyebrow">${f[1]}</div><h2><span>A Christian Apologetic Response to</span>${r.name}</h2></div></div>
+    <dl class="glance">${r.glance.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <p class="thesis">${r.thesis}</p>
+    ${r.paper ? `<div class="byline"><span class="pill">Full paper</span>Adapted from a full paper. <button data-paper>Read the full paper ↓</button></div>` : ''}
+    ${r.note ? `<div class="btl trad"><span class="lab">A note on this one</span><p>${r.note}</p></div>` : ''}
+    <div class="toc">${secs.map(([k, l]) => `<button data-jump="${k}">${l}</button>`).join('')}</div>
+
+    <section id="s-believe"><h3><small>${n('believe')}</small>Understand it first</h3><p class="intro-sub">In terms a follower would recognize. Tap a term for its meaning.</p><div class="prose">${para(r.believe)}</div>
+      <div class="terms">${r.terms.map(([t], j) => `<button data-pop="${r.id}-t${j}">${t}</button>`).join('')}</div></section>
+
+    <section id="s-common"><h3><small>${n('common')}</small>Common ground</h3><p class="intro-sub">Places to agree honestly before disagreeing. Paul started here in Athens (Acts 17:22–28).</p><ul class="common">${r.common.map(c => `<li><span>${c}</span></li>`).join('')}</ul></section>
+
+    <section id="s-side"><h3><small>${n('side')}</small>Side by side</h3><table class="side"><thead><tr><th>Question</th><th>${r.name}</th><th>Scripture</th></tr></thead><tbody>${AXES.map(([a, l]) => { const c = r.cmp[a];
+      return `<tr><th>${l}</th><td data-l="${r.name}">${c[0]}${citeLinks(TEXTS[r.id].cmp[a])}</td><td data-l="Scripture">${c[1]}${refLinks(c[2])}</td></tr>`; }).join('')}</tbody></table></section>
+
+    <section id="s-case"><h3><small>${n('case')}</small>The case<button class="allopen" data-allopen>Open all</button></h3><p class="intro-sub">Each case starts with what their own texts teach, then lets Scripture answer it, then gives the defense, with the reply a thoughtful ${r.who || 'follower'} might give.</p>
+      <div class="cases">${r.cases.map(([t, s, body, refs, obj, rep], j) => `<details class="case"${j === 0 ? ' open' : ''}><summary><div><b>${t}</b><span>${s}</span></div></summary><div class="body">${(tx => tx ? `<div class="verdict"><div class="theirs"><span class="lab">Their texts say</span><p>${tx.s}</p>${citeLinks(tx.cite)}</div><div class="bible"><span class="lab">Scripture answers</span><p>${tx.ans}</p>${refLinks(refs)}</div></div><span class="defense-lab">The defense</span>${para(body)}` : para(body) + refLinks(refs))(TEXTS[r.id] && TEXTS[r.id].cases[j])}
+        ${obj ? `<div class="exchange"><div class="obj"><span class="lab">They may answer</span>${obj}</div><div class="rep"><span class="lab">A response</span>${rep}</div></div>` : ''}</div></details>`).join('')}</div></section>
+
+    <section id="s-dilemma"><h3><small>${n('dilemma')}</small>${r.dilemma.t}</h3><p class="intro-sub">${r.dilemma.intro}</p>
+      <div class="fork"><div class="q"><small>The question</small>${r.dilemma.q}</div><div class="stems"></div>
+        ${[r.dilemma.a, r.dilemma.b].map(([l, x], j) => `<div class="road${j ? ' b' : ''}"><b>${l}</b>${x}</div>`).join('')}<div class="join"></div><div class="end"><b>Either way: </b>${r.dilemma.end}</div></div></section>
+
+    <section id="s-ask"><h3><small>${n('ask')}</small>Questions to ask</h3><p class="intro-sub">Ask, then listen. Good questions do more than good speeches.</p><ol class="asks">${r.ask.map(q => `<li><span>${q}</span></li>`).join('')}</ol></section>
+
+    <section id="s-gospel"><h3><small>${n('gospel')}</small>Where the gospel meets them</h3><div class="gospel"><div class="longing"><span class="lab">The longing</span>${r.gospel[0]}</div><div class="answer"><span class="lab">Christ’s answer</span>${para(r.gospel[1])}${refLinks(r.gospel[2])}</div></div></section>
+
+    <section id="s-avoid"><h3><small>${n('avoid')}</small>Mistakes to avoid</h3><p class="intro-sub">Ways Christians misrepresent this faith, or undercut their own witness.</p><ul class="avoid">${r.avoid.map(a => `<li><span>${a}</span></li>`).join('')}</ul></section>
+
+    <section><h3>Further reading</h3><ul class="reading">${r.read.map(x => `<li>${x}</li>`).join('')}</ul></section>
+    ${r.paper ? paperHTML(APOLOGETICS_PAPERS[r.id]) : ''}
+    <div class="pager">${prev ? `<button data-go="${prev.id}"><small>← Previous</small><strong>${prev.name}</strong></button>` : `<button data-go=""><small>← Back</small><strong>All responses</strong></button>`}${next ? `<button data-go="${next.id}"><small>Next →</small><strong>${next.name}</strong></button>` : `<button data-go="compare"><small>Next →</small><strong>Compare them all</strong></button>`}</div>`;
+}
+
+function render() {
+  const id = location.hash.slice(1), r = byId[id], key = r ? id : id === 'compare' ? 'compare' : '';
+  document.getElementById('rail').innerHTML = rail(key);
+  document.querySelector('.layout').classList.toggle('wide', key === 'compare');
+  const v = document.getElementById('view');
+  v.innerHTML = r ? religion(r) : key === 'compare' ? compare() : home();
+  document.title = (r ? 'Response to ' + r.name : key === 'compare' ? 'Compare religions' : 'Apologetics') + ' · Scarlet Thread';
+  v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+  document.getElementById('rail').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+  v.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => document.getElementById('s-' + b.dataset.jump).scrollIntoView({ behavior: 'smooth' }));
+  const all = v.querySelector('[data-allopen]');
+  if (all) all.onclick = () => { const cs = [...v.querySelectorAll('.case')], open = !cs.every(c => c.open); cs.forEach(c => c.open = open); all.textContent = open ? 'Close all' : 'Open all'; };
+  const pb = v.querySelector('[data-paper]');
+  if (pb) pb.onclick = () => { const p = document.getElementById('paper'); p.open = true; p.scrollIntoView({ behavior: 'smooth' }); };
+  v.querySelectorAll('[data-fam]').forEach(b => { if (b.tagName === 'BUTTON') b.onclick = () => {
+    v.querySelectorAll('button[data-fam]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    v.querySelectorAll('tbody tr').forEach(tr => tr.hidden = !!b.dataset.fam && !!tr.dataset.fam && tr.dataset.fam !== b.dataset.fam);
+    v.querySelector('.mx-wrap').classList.toggle('pinned', !b.dataset.fam);
+    pinHead();
+  }; });
+  const cur = document.querySelector('#rail [aria-current="true"]'), rl = document.getElementById('rail');
+  if (cur && rl.scrollWidth > rl.clientWidth) rl.scrollLeft += cur.getBoundingClientRect().left - rl.getBoundingClientRect().left - (rl.clientWidth - cur.offsetWidth) / 2;
+  pinHead();
+  kitPopsReady();
+}
+// The pinned biblical row sits just under the header row, whose height depends on wrapping.
+// On All, the box is cut after the fifth row (the biblical row and four religions); the rest scroll.
+function pinHead() {
+  const mx = document.querySelector('.mx'), wrap = mx && mx.parentElement;
+  if (!mx) return;
+  mx.style.setProperty('--mx-head', mx.tHead.offsetHeight + 'px');
+  const rows = [...mx.tBodies[0].rows].filter(r => !r.hidden), fifth = rows[4];
+  wrap.style.maxHeight = wrap.classList.contains('pinned') && fifth ? (fifth.offsetTop + fifth.offsetHeight + 2) + 'px' : '';
+}
+addEventListener('resize', pinHead);
+if (document.fonts) document.fonts.ready.then(pinHead);
+window.addEventListener('hashchange', () => { hidePop(true); render(); const v = document.getElementById('view'); if (v.getBoundingClientRect().top < 0) v.scrollIntoView(); });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>The “-ologies” of Christianity · Scarlet Thread</title>
+<meta name="description" content="The major areas of systematic theology, from theology proper to missiology and eschatology, each with key questions, key texts, where Christians differ, and interactive studies of the Trinity and Romans 8's golden chain.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D2230'/%3E%3Crect x='29' y='6' width='6' height='52' rx='1.5' fill='%23E8E8E3'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%231D2230' stroke-width='8.5' stroke-linecap='round'/%3E%3Cpath d='M6 27C14 19 22 33 32 25S48 18 55 26C58 30 56 36 52 38' fill='none' stroke='%23D4707E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 29px; align-items: start; margin-top: 6px; }
+/* The list scrolls on its own when it is taller than the window. The connecting line is a background that scrolls with it. */
+.ladder { position: sticky; top: 14px; display: grid; gap: 2px; padding: 3px 3px 3px 0; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: linear-gradient(var(--thread), var(--thread-soft)) 25px 30px / 2px calc(100% - 60px) no-repeat local; }
+.rung { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px; border: 0; padding: 5px 8px 5px 0; background: none; text-align: left; border-radius: 8px; color: var(--ink); }
+.rung .em { width: 52px; height: 52px; display: grid; place-items: center; position: relative; }
+.rung .em::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--raised); border: 1px solid var(--rule-strong); box-shadow: 0 0 0 4px var(--paper); transition: background .15s, border-color .15s; }
+.rung .em svg { position: relative; width: 22px; height: 22px; color: var(--muted); transition: color .15s; }
+.rung .nm { font: 600 15px/1.15 var(--title); display: grid; gap: 1px; }
+.rung .nm i { font: 500 9px var(--mono); font-style: normal; letter-spacing: 1px; color: var(--muted); }
+.rung .nm small { font: 10.5px/1.3 var(--body); color: var(--muted); }
+.rung:hover .em::before { border-color: var(--thread); }
+.rung:hover .em svg, .rung:hover .nm { color: var(--thread); }
+.rung[aria-current="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); }
+.rung[aria-current="true"] .em::before { background: var(--thread); border-color: var(--thread); }
+.rung[aria-current="true"] .em svg { color: var(--on-thread); }
+.rung[aria-current="true"] .nm, .rung[aria-current="true"] .nm i { color: var(--thread); }
+.emb { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.ology { min-width: 0; }
+.ology-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.seal { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; position: relative; color: var(--thread); background: var(--surface); border: 1px solid var(--thread); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--rule-strong); }
+.seal svg { width: 40px; height: 40px; }
+.seal .emb { stroke-width: 1.4; }
+.seal b { position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 10px; background: var(--thread); color: var(--on-thread); font: 500 9px var(--mono); letter-spacing: 1px; }
+.ology-head .eyebrow i { font: 500 9px var(--mono); font-style: normal; color: var(--muted); margin-right: 6px; letter-spacing: 1px; }
+.ology-head h2 { font-size: clamp(28px, 4.6vw, 40px); margin: 2px 0 2px; }
+.ology-head .root { font: italic 14px var(--title); color: var(--muted); }
+.ology-head .root b { font-style: normal; color: var(--ink); }
+.q-list { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: q; }
+.q-list li { counter-increment: q; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; font-size: 13.5px; }
+.q-list li::before { content: counter(q); width: 24px; height: 24px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font: 700 10px var(--body); display: grid; place-items: center; margin-top: 1px; }
+.terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.terms button { border: 1px dashed var(--rule-strong); background: var(--surface); border-radius: 4px; padding: 3px 8px; font-size: 11.5px; }
+.terms button:hover, .terms button.is-active { border-style: solid; border-color: var(--thread); color: var(--thread); outline: none; }
+.views { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+.view { border: 1px solid var(--rule); border-left: 3px solid var(--ev-tradition); border-radius: 0 6px 6px 0; background: var(--raised); padding: 10px 11px; text-align: left; }
+.view b { display: block; font: 600 15px var(--title); }
+.view span { font-size: 11.5px; color: var(--muted); }
+.view:hover, .view.is-active { border-color: var(--ev-tradition); outline: none; }
+.go-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+.go-list a { display: grid; gap: 2px; padding: 10px 11px; border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); text-decoration: none; color: var(--ink); }
+.go-list a:hover { border-color: var(--thread); }
+.go-list small { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.go-list strong { font: 600 14.5px/1.3 var(--title); }
+.go-list em { font-style: normal; font-size: 10.5px; color: var(--thread); font-weight: 700; }
+.ology section { padding-top: 22px; }
+.ology h3 { font-size: 20px; }
+.pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.pager button { border: 0; background: none; text-align: left; display: grid; gap: 2px; padding: 0; max-width: 48%; }
+.pager button:last-child { text-align: right; margin-left: auto; }
+.pager small { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.pager strong { font: 600 16px var(--title); color: var(--thread); }
+
+/* Trinity */
+.special { margin-top: 22px; padding: 18px; border: 1px solid var(--gold-line); border-radius: 10px; background: var(--surface); }
+.special > .eyebrow { margin-bottom: 3px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 11px; }
+.step { border: 1px solid var(--rule); border-radius: 8px; background: var(--raised); padding: 11px; text-align: left; display: grid; gap: 3px; align-content: start; }
+.step small { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
+.step b { font: 600 18px var(--title); }
+.step span { font-size: 11.5px; color: var(--muted); }
+.step:hover, .step.is-active { border-color: var(--thread); outline: none; }
+.trin { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 14px; }
+.shield svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+.shield .pnode circle { fill: var(--raised); stroke: var(--thread); stroke-width: 3; }
+.shield .gnode circle { fill: var(--thread); stroke: var(--raised); stroke-width: 3; }
+.shield text { font-family: var(--title); font-weight: 600; font-size: 19px; fill: var(--ink); text-anchor: middle; }
+.shield .gnode text { fill: var(--on-thread); }
+.shield .edge line { stroke: var(--rule-strong); stroke-width: 3; }
+.shield .edge.in line { stroke: var(--thread); stroke-opacity: .55; }
+.shield .edge text { font: italic 16px var(--title); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.shield .edge .hit { stroke: transparent; stroke-width: 22; }
+.shield .edge:hover line, .shield .edge.is-active line { stroke: var(--thread); stroke-opacity: 1; }
+.hands { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 12px; }
+.hands th { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 3px; text-align: center; }
+.hands th.l { text-align: left; }
+.hands th.l b { font: 600 22px var(--title); color: var(--thread); margin-right: 5px; letter-spacing: 0; }
+.hands th.l span { text-transform: none; font-size: 12px; letter-spacing: 0; color: var(--ink); }
+.hands td button { width: 100%; border: 1px solid var(--rule); background: var(--raised); border-radius: 6px; padding: 6px 5px; font-size: 10.5px; line-height: 1.3; min-height: 48px; }
+.hands td button:hover, .hands td button.is-active { border-color: var(--thread); outline: none; background: var(--thread-soft); }
+.hands td button.weak { border-style: dashed; color: var(--muted); }
+.love { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; counter-reset: lv; }
+.love div { counter-increment: lv; background: var(--raised); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 11px; font-size: 12.5px; }
+.love div::before { content: counter(lv); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--raised); color: var(--thread); box-shadow: inset 0 0 0 1.5px var(--thread); font-size: 10px; font-weight: 700; margin-right: 6px; }
+.books-rec { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; font-size: 12px; }
+.books-rec div { border-top: 3px solid var(--gold-line); background: var(--raised); padding: 8px 10px; border-radius: 0 0 6px 6px; }
+.books-rec b { display: block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+
+/* Golden chain */
+.chain svg { width: 100%; display: block; min-width: 600px; }
+.chain .link rect { fill: none; stroke: var(--gold-line); stroke-width: 16; }
+.chain .link .inner { fill: transparent; }
+.chain .link text { font: 700 13px var(--body); fill: var(--ink); text-anchor: middle; letter-spacing: 1px; }
+.chain .link .gk { font: italic 14px var(--title); fill: var(--gold); letter-spacing: 0; }
+.chain .link:hover rect, .chain .link.is-active rect { stroke: var(--thread); }
+.chain-verse { font: italic clamp(15px, 2vw, 18px)/1.55 var(--title); color: var(--ink); max-width: 70ch; margin: 8px 0 0; }
+.chain-verse mark { background: none; color: var(--thread); font-weight: 600; font-style: normal; cursor: pointer; border-bottom: 2px dotted var(--thread); }
+
+/* Millennial views */
+.mill { display: grid; gap: 8px; margin-top: 10px; }
+.mill button { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 11px; align-items: center; border: 1px solid var(--rule); background: var(--raised); border-radius: 8px; padding: 8px 11px; text-align: left; }
+.mill button:hover, .mill button.is-active { border-color: var(--thread); outline: none; }
+.mill b { font: 600 15px var(--title); }
+.mill svg { width: 100%; height: 34px; display: block; }
+.mill svg text { font: 9px var(--body); fill: var(--muted); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .ladder { position: static; grid-auto-flow: column; grid-auto-columns: max-content; gap: 5px; overflow-x: auto; overflow-y: hidden; max-height: none; padding-bottom: 5px; background: none; }
+  .rung { grid-template-columns: 40px auto; gap: 5px; padding-right: 10px; }
+  .rung .em { width: 40px; height: 40px; }
+  .rung .em::before { inset: 3px; box-shadow: none; }
+  .rung .em svg { width: 18px; height: 18px; }
+  .rung .nm small { display: none; }
+  .seal { width: 72px; height: 72px; }
+  .seal svg { width: 32px; height: 32px; }
+  .trin, .steps, .love { grid-template-columns: 1fr; }
+  .mill button { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Resources · Systematic theology</div>
+    <h1>The “-ologies” of Christianity</h1>
+    <p class="lede">Systematic theology gathers what the whole Bible says on one subject at a time. These are its major areas. Pick one to see its key questions, its key texts, where Christians agree, where they differ, and where to go next on this site.</p>
+  </div>
+  <div class="layout">
+    <nav class="ladder" id="ladder" aria-label="The -ologies"></nav>
+    <article class="ology" id="ology" aria-live="polite"></article>
+  </div>
+  <p class="foot">Where Christians differ, each view is stated as its own holders would put it, without a verdict. Scripture links open the CSB.</p>
+</main>
+<script src="nav.js"></script><script src="kit.js"></script>
+<script src="reftagger.js"></script>
+<script src="wordlink.js"></script>
+<script>
+kitHeader('ologies.html');
+const DD = 'deep-dives.html#', CH = 'church-history.html#', BIB = 'about-the-bible.html#';
+
+// [id, name, short description, Greek root, overview, key questions, key texts, terms [[term, definition]], views [[name, summary, detail]], links [[href, kicker, title]]]
+const OL = [
+  ['theology-proper', 'Theology Proper', 'God’s existence, attributes, and the Trinity', '<b>theos</b> “God” + <b>logos</b> “word, study”',
+   'The study of God Himself: that He is, what He is like, and how the one God exists as Father, Son, and Holy Spirit. Every other area of theology depends on this one.',
+   ['Can we know that God exists, and how?', 'What are God’s attributes, such as holiness, love, eternity, and sovereignty?', 'How can God be one and also three?', 'Can God be known fully, or only truly?'],
+   ['Deuteronomy 6:4', 'Exodus 34:6–7', 'Isaiah 6:1–5', 'Psalm 90:2', 'John 4:24', 'Matthew 28:19'],
+   [['Aseity', 'God exists of Himself and depends on nothing (Acts 17:24–25).'], ['Immutability', 'God does not change in His being, character, or purposes (Malachi 3:6; James 1:17).'], ['Omniscience', 'God knows all things, actual and possible (Psalm 139:1–6).'], ['Communicable attributes', 'Attributes God shares with us in part, such as love, wisdom, and justice.'], ['Incommunicable attributes', 'Attributes God alone has, such as eternity, omnipresence, and self-existence.'], ['Homoousios', '“Of the same substance.” Nicaea’s word for the Son’s full deity with the Father.']],
+   [['Classical theism', 'God is simple, unchanging, and without passions; the historic view of the fathers, Aquinas, and the Reformers.', 'Holds that God is not made of parts, does not change, and is not acted on by creatures, so that His love is perfect and constant rather than a reaction. Texts: Malachi 3:6; James 1:17; Exodus 3:14.'], ['Theistic personalism', 'Stresses God’s real give-and-take relationship with creatures.', 'Many modern evangelicals hold that God genuinely responds in time while remaining unchanging in character. Texts: Genesis 6:6; Exodus 32:14; Jeremiah 18:7–10.'], ['Open theism', 'God does not exhaustively know the free future. Rejected by most traditions.', 'A minority evangelical view (Boyd, Pinnock) that God takes risks and learns as free creatures decide. Most traditions judge it incompatible with Isaiah 46:9–10 and with predictive prophecy.']],
+   [[DD + 'baptism', 'Deep dive', 'Father, Son, and Spirit at the Jordan'], [CH + 'councils', 'Church councils', 'Nicaea and Constantinople on the Trinity'], [BIB + 'story', 'About the Bible', 'The story that begins with “In the beginning God”']]],
+  ['christology', 'Christology', 'Jesus Christ’s person, natures, and redemptive work', '<b>Christos</b> “anointed one, Messiah”',
+   'The study of who Jesus is and what He did. The church confesses one person, fully God and fully man, who lived, died, rose, ascended, and will return.',
+   ['Is Jesus truly God, and truly human?', 'How do His two natures relate in one person?', 'What did His death accomplish?', 'What is He doing now?'],
+   ['John 1:1–14', 'Philippians 2:5–11', 'Colossians 1:15–20', 'Hebrews 1:1–4', 'Hebrews 4:15', 'John 20:28'],
+   [['Incarnation', 'The eternal Son took on a full human nature (John 1:14).'], ['Hypostatic union', 'Two complete natures, divine and human, united in one person without mixture or division (Chalcedon, 451).'], ['Kenosis', 'From Philippians 2:7, “He emptied Himself.” Most read it as taking on humility, not giving up deity.'], ['Offices of Christ', 'Prophet, priest, and king.'], ['Atonement', 'Christ’s work reconciling sinners to God.']],
+   [['Penal substitution', 'Christ bore the penalty of sin in our place.', 'Emphasized by Reformed, Lutheran, and most evangelical traditions. Texts: Isaiah 53:5–6; 2 Corinthians 5:21; Galatians 3:13.'], ['Christus Victor', 'Christ defeated sin, death, and the devil.', 'Prominent in the early fathers and Eastern Orthodoxy, and affirmed alongside others by many Protestants. Texts: Colossians 2:15; Hebrews 2:14–15.'], ['Satisfaction', 'Christ’s obedience and death restored the honor owed to God.', 'From Anselm (1098), developed in Catholic theology, where Christ’s merits are applied through the sacraments. Texts: Romans 5:19; Hebrews 10:10.']],
+   [[DD + 'cross', 'Deep dive', 'Jesus on the cross'], [DD + 'emmaus', 'Deep dive', 'The first Easter'], [CH + 'councils', 'Church councils', 'Nicaea, Ephesus, and Chalcedon on Christ'], [DD + 'parallel', 'Resource', 'The Gospels in parallel'], [BIB + 'gospels', 'About the Bible', 'Canonical vs. apocryphal gospels']]],
+  ['pneumatology', 'Pneumatology', 'The Holy Spirit’s person and ministry', '<b>pneuma</b> “breath, wind, spirit”',
+   'The study of the Holy Spirit: a divine person, not a force, who gives life, inspired Scripture, unites believers to Christ, and gives gifts to the church.',
+   ['Is the Spirit a person or a power?', 'What does it mean to be born of the Spirit and filled with the Spirit?', 'Which spiritual gifts continue today?', 'How does the Spirit relate to the Father and the Son?'],
+   ['Genesis 1:2', 'John 14:16–17', 'John 16:7–15', 'Acts 2:1–4', 'Romans 8:9–16', '1 Corinthians 12:4–11'],
+   [['Paraclete', 'From John 14:16, “Counselor, Advocate, Helper”: one called alongside.'], ['Regeneration', 'The new birth the Spirit gives (John 3:5–8; Titus 3:5).'], ['Indwelling', 'The Spirit living in every believer (Romans 8:9).'], ['Filioque', 'Latin, “and the Son.” Whether the Spirit proceeds from the Father and the Son (West) or from the Father (East).'], ['Charismata', 'Gifts of grace given by the Spirit (1 Corinthians 12).']],
+   [['Continuationist', 'All the gifts, including tongues and prophecy, continue today.', 'Held by Pentecostals, charismatics, and many others. Texts: 1 Corinthians 14:1, 39; Acts 2:17–18.'], ['Cessationist', 'The sign gifts ended with the apostles.', 'Held by many Reformed and Baptist teachers; the gifts authenticated the apostles and the forming of Scripture. Texts: Ephesians 2:20; Hebrews 2:3–4.'], ['Open but cautious', 'The gifts may continue, but claims should be weighed carefully.', 'A common middle position. Texts: 1 Thessalonians 5:19–21; 1 Corinthians 14:29.']],
+   [[DD + 'pentecost', 'Deep dive', 'The day of Pentecost'], [DD + 'baptism', 'Deep dive', 'The Spirit descends at Jesus’ baptism'], [CH + 'councils', 'Church councils', 'Constantinople, 381: the Spirit’s deity']]],
+  ['bibliology', 'Bibliology', 'The Bible’s inspiration, inerrancy, and canon', '<b>biblion</b> “book, scroll”',
+   'The study of Scripture itself: how God spoke through human writers, whether what they wrote is true and reliable, which books belong, and how the text has come down to us.',
+   ['What does it mean that Scripture is “God-breathed”?', 'Is the Bible without error, and in what sense?', 'Who decided which books belong in the Bible?', 'Can we trust the copies and translations we have?'],
+   ['2 Timothy 3:16–17', '2 Peter 1:20–21', 'Psalm 19:7–11', 'Matthew 5:17–18', 'John 10:35', 'Hebrews 4:12'],
+   [['Inspiration', 'God so guided the human authors that what they wrote is His word (2 Timothy 3:16).'], ['Inerrancy', 'Scripture, in its original manuscripts, affirms nothing contrary to fact.'], ['Canon', 'From a Greek word for a measuring rod: the list of books recognized as Scripture.'], ['Apocrypha', 'Books in the Catholic and Orthodox Old Testaments but not the Jewish or Protestant ones.'], ['Textual criticism', 'Comparing manuscripts to recover the original wording.']],
+   [['Protestant canon', '66 books: the Hebrew Bible’s 39 plus the 27 of the New Testament.', 'Follows the Jewish canon for the Old Testament, as Jerome did. Scripture alone is the final authority. Text: Romans 3:2.'], ['Catholic canon', '73 books, adding Tobit, Judith, 1–2 Maccabees, Wisdom, Sirach, Baruch, and parts of Esther and Daniel.', 'Affirmed at Rome (382), Carthage (397), and Trent (1546). Scripture and Tradition together, interpreted by the Magisterium.'], ['Orthodox canon', 'The Catholic books plus some others, such as 1 Esdras and 3 Maccabees.', 'Scripture is received within the church’s Holy Tradition.']],
+   [[BIB + 'ot', 'About the Bible', 'When the Old Testament was written'], [BIB + 'nt', 'About the Bible', 'When the New Testament was written'], [BIB + 'scrolls', 'About the Bible', 'The Dead Sea Scrolls'], ['bible-translations.html', 'Resource', 'Bible translation philosophies'], [BIB + 'read', 'About the Bible', 'The 7 Arrows of Bible reading']]],
+  ['angelology', 'Angelology', 'Angels, including demons and Satan', '<b>angelos</b> “messenger”',
+   'The study of the spiritual beings God created: the holy angels who serve Him, and the fallen angels, led by Satan, who oppose Him and are already defeated by Christ.',
+   ['What are angels, and what do they do?', 'Where did Satan and demons come from?', 'What power do evil spirits have over believers?', 'How should Christians think about spiritual warfare?'],
+   ['Hebrews 1:14', 'Psalm 103:20–21', 'Isaiah 6:1–3', 'Job 1:6–12', 'Ephesians 6:10–12', 'Revelation 12:7–9'],
+   [['Cherubim and seraphim', 'Orders of angels around God’s throne (Genesis 3:24; Isaiah 6:2).'], ['Archangel', 'A chief angel; Michael is named one (Jude 9).'], ['Satan', 'Hebrew for “adversary.” The devil, “the accuser” (Revelation 12:10).'], ['Divine council', 'The “sons of God” who stand before the Lord (Job 1:6; Psalm 82:1).'], ['Guardian angels', 'The idea that angels watch over individuals (Matthew 18:10).']],
+   [['Fall before creation’s completion', 'Satan fell in pride sometime before Genesis 3.', 'The most common view, often reading Isaiah 14 and Ezekiel 28 as describing Satan behind earthly kings. Texts: 1 Timothy 3:6; John 8:44.'], ['Divine council reading', 'The Old Testament pictures a heavenly council, some of whose members rebelled.', 'Popularized by Michael Heiser; reads Genesis 6, Psalm 82, and Deuteronomy 32:8 together. Texts: Psalm 82; Deuteronomy 32:8–9.'], ['Restrained speculation', 'Scripture says little about origins, so say little.', 'Focuses on what is clear: Christ has disarmed the powers. Texts: Colossians 2:15; 1 John 3:8.']],
+   [[DD + 'birth', 'Deep dive', 'Angels announce the birth of Jesus'], [DD + 'gethsemane', 'Deep dive', 'An angel strengthens Jesus in the garden'], [DD + 'emmaus', 'Deep dive', 'Angels at the empty tomb']]],
+  ['anthropology', 'Anthropology', 'Human nature, creation, and the image of God', '<b>anthrōpos</b> “human being”',
+   'The study of humanity as God made us: created in His image, male and female, body and soul, called to rule the earth under Him and to know Him.',
+   ['What is the image of God?', 'Are we body and soul, or a unity?', 'What does it mean that God made us male and female?', 'What gives every human life its dignity?'],
+   ['Genesis 1:26–28', 'Genesis 2:7', 'Psalm 8:3–8', 'Psalm 139:13–16', 'James 3:9', '2 Corinthians 3:18'],
+   [['Imago Dei', 'Latin, “image of God” (Genesis 1:27).'], ['Dichotomy', 'Humans are body and soul (spirit), two parts.'], ['Trichotomy', 'Humans are body, soul, and spirit, three parts (1 Thessalonians 5:23).'], ['Traducianism', 'The soul is passed down from parents with the body.'], ['Creationism (of the soul)', 'God creates each soul directly.']],
+   [['Substantive view', 'The image is something in us: reason, will, moral nature.', 'Common in the fathers and medieval theology. Text: Colossians 3:10.'], ['Functional view', 'The image is our royal task of ruling creation for God.', 'Draws on the ancient custom of kings setting up images to show their rule. Texts: Genesis 1:26–28; Psalm 8:6.'], ['Relational view', 'The image is our capacity for relationship with God and each other.', 'Associated with Karl Barth; ties the image to “male and female” in Genesis 1:27.']],
+   [[BIB + 'story', 'About the Bible', 'Creation and Fall in the story of the Bible'], ['Scarlet-Thread.html#view=people', 'Main app', 'People of the Bible']]],
+  ['hamartiology', 'Hamartiology', 'Sin’s origin, nature, and consequences', '<b>hamartia</b> “sin, missing the mark”',
+   'The study of sin: where it came from, what it is, how it spread to the whole human race, and what it does to us and to our relationship with God.',
+   ['What is sin: an act, a condition, or both?', 'How did Adam’s sin affect his descendants?', 'Are humans born guilty, or only damaged?', 'Is any sin unforgivable?'],
+   ['Genesis 3:1–19', 'Psalm 51:5', 'Romans 3:23', 'Romans 5:12–19', 'James 1:14–15', '1 John 1:8–9'],
+   [['Original sin', 'The sinful condition inherited from Adam.'], ['Total depravity', 'Sin affects every part of a person, not that people are as bad as possible.'], ['Concupiscence', 'The inclination to sin that remains even after baptism.'], ['Transgression', 'Crossing a line God has drawn (1 John 3:4).'], ['Pelagianism', 'The 5th-century teaching, condemned at Carthage (418), that people can obey God without grace.']],
+   [['Augustinian', 'All humans inherit both guilt and corruption from Adam.', 'Held in Western theology, Catholic and Protestant, with differences. Texts: Romans 5:12, 18–19; Psalm 51:5.'], ['Eastern Orthodox', 'Humans inherit mortality and a tendency to sin, but not Adam’s guilt.', 'Often called “ancestral sin.” Text: Ezekiel 18:20.'], ['Arminian / Wesleyan', 'All inherit corruption, but prevenient grace frees the will to respond to God.', 'Text: John 1:9; Titus 2:11.']],
+   [[BIB + 'story', 'About the Bible', 'The Fall in the story of the Bible'], [CH + 'councils', 'Church councils', 'Carthage and the Pelagian controversy']]],
+  ['soteriology', 'Soteriology', 'Salvation, atonement, justification, and sanctification', '<b>sōtēria</b> “salvation, deliverance”',
+   'The study of salvation: how God rescues sinners through Christ, from election before time to final glory, and how a person comes to share in it.',
+   ['What is God’s role and what is ours in salvation?', 'What does it mean to be justified?', 'How are we made holy?', 'Can a true believer lose salvation?'],
+   ['Ephesians 2:8–10', 'Romans 3:21–26', 'Romans 8:29–30', 'Titus 3:4–7', 'Philippians 2:12–13', 'John 3:16'],
+   [['Election', 'God’s choosing of people for salvation (Ephesians 1:4).'], ['Justification', 'God’s declaring a sinner righteous (Romans 5:1).'], ['Sanctification', 'Being made holy, in status and in life (1 Thessalonians 4:3).'], ['Glorification', 'Final resurrection and perfection (Romans 8:30).'], ['Ordo salutis', 'Latin, “order of salvation”: the logical sequence of salvation’s parts.']],
+   [['Reformed (Calvinist)', 'God unconditionally elects and effectually calls those He saves; they will persevere.', 'Texts: Ephesians 1:4–5; John 6:37, 44; Romans 8:29–30.'], ['Arminian / Wesleyan', 'Grace enables all to believe; election is based on foreseen faith.', 'Texts: 1 Timothy 2:4; 2 Peter 3:9; John 3:16.'], ['Lutheran', 'Grace alone saves, yet those who fall away are responsible.', 'Election to salvation is unconditional, but there is no election to damnation. Text: 1 Timothy 2:4.'], ['Catholic / Orthodox', 'Justification and sanctification belong together; grace is received through faith and the sacraments.', 'Orthodoxy speaks of theosis, union with God. Texts: James 2:24; 2 Peter 1:4.']],
+   [[CH + 'reformation', 'Church history', 'The Reformation and the five solas'], [DD + 'cross', 'Deep dive', 'Jesus on the cross'], [DD + 'damascus', 'Deep dive', 'Paul on the Damascus road']]],
+  ['ecclesiology', 'Ecclesiology', 'The church’s nature, function, and ordinances', '<b>ekklēsia</b> “assembly, those called out”',
+   'The study of the church: the people God has called together in Christ, how they are to be led, what they do when they gather, and what they are sent to do.',
+   ['What is the church: a building, an institution, or a people?', 'How should a church be governed?', 'What are baptism and the Lord’s Supper?', 'What is the church’s mission?'],
+   ['Matthew 16:18', 'Matthew 28:18–20', 'Acts 2:42–47', '1 Corinthians 11:23–26', '1 Corinthians 12:12–27', 'Ephesians 4:11–16'],
+   [['Sacrament', 'A means of grace instituted by Christ (Catholic, Orthodox, Lutheran, Anglican, Reformed).'], ['Ordinance', 'A practice Christ commanded, chiefly as an act of obedience (Baptist and others).'], ['Elder', 'Greek presbyteros; a leader who shepherds the church (Titus 1:5–9).'], ['Deacon', 'Greek diakonos, “servant” (1 Timothy 3:8–13).'], ['Marks of the church', 'One, holy, catholic, and apostolic (Nicene Creed).']],
+   [['Episcopal', 'Bishops oversee churches in apostolic succession.', 'Catholic, Orthodox, Anglican, and Methodist. Texts: Titus 1:5; 1 Timothy 3:1.'], ['Presbyterian', 'Churches are led by elders in connected courts.', 'Reformed and Presbyterian. Texts: Acts 15:6; 1 Timothy 4:14.'], ['Congregational', 'Each local church governs itself under Christ.', 'Baptist and many free churches. Texts: Matthew 18:17; Acts 6:3–5.']],
+   [[CH + 'church', 'Church history', 'Timeline of the early church'], [CH + 'councils', 'Church history', 'The church councils'], [CH + 'reformation', 'Church history', 'The Reformation'], [DD + 'pentecost', 'Deep dive', 'The day of Pentecost']]],
+  ['missiology', 'Missiology', 'The church’s mission to the nations', '<b>missio</b> (Latin) “a sending”',
+   'The study of mission: God’s purpose to bless every nation, His sending of the Son and the Spirit, and the church’s calling to make disciples across every boundary of language and culture.',
+   ['What is the mission of God, and how does the church share in it?', 'Are evangelism and works of mercy both part of the mission?', 'What happens to those who never hear the gospel?', 'How should the gospel take root in another culture?'],
+   ['Genesis 12:1–3', 'Psalm 67', 'Isaiah 49:6', 'Matthew 28:18–20', 'Acts 1:8', 'Romans 10:13–15', 'Revelation 7:9–10'],
+   [['Missio Dei', 'Latin, “the mission of God”: mission begins with the Father sending the Son and the Spirit (John 20:21).'], ['Great Commission', 'Jesus’ command to make disciples of all nations (Matthew 28:18–20).'], ['Unreached people group', 'An ethnic group with no church yet able to evangelize its own people.'], ['Contextualization', 'Expressing the unchanging gospel in the language and forms of a particular culture (1 Corinthians 9:19–23).'], ['Evangelism', 'Proclaiming the good news of Jesus with a call to repent and believe.']],
+   [['Priority of evangelism', 'Mission is centrally proclaiming the gospel and making disciples; works of mercy flow from it and serve it.', 'Many evangelicals and Baptists; the Lausanne Covenant (1974) calls evangelism primary. Texts: Matthew 28:19–20; Romans 10:14–15.'], ['Holistic mission', 'Word and deed belong together as equal parts of one witness to Christ’s kingdom.', 'Many evangelicals in the Majority World and Wesleyans; the Micah Declaration (2001). Texts: Luke 4:18–19; James 2:15–17.'], ['Missio Dei and the kingdom', 'Mission is first God’s own work in the world; the church joins it through witness, justice, and reconciliation.', 'Common in mainline and ecumenical Protestant theology since Willingen (1952) and David Bosch. Texts: John 20:21; 2 Corinthians 5:18–20.'], ['Mission as the church’s life', 'The church draws the nations chiefly by being the church: its worship, sacraments, and holy lives.', 'Orthodox (“the liturgy after the liturgy”) and Catholic (Ad Gentes, 1965) emphases. Texts: Acts 2:42–47; 1 Peter 2:9–12.']],
+   [[DD + 'pentecost', 'Deep dive', 'The day of Pentecost'], [DD + 'damascus', 'Deep dive', 'Paul on the Damascus road'], [CH + 'paul', 'Church history', 'Timeline of Paul’s ministry'], [DD + 'shipwreck', 'Deep dive', 'Paul’s voyage to Rome']]],
+  ['eschatology', 'Eschatology', 'End times, death, judgment, heaven, and hell', '<b>eschatos</b> “last”',
+   'The study of last things: what happens at death, Christ’s return, the resurrection of the body, the final judgment, and the new heavens and new earth.',
+   ['What happens when we die?', 'How should we read the “thousand years” of Revelation 20?', 'Will believers be raptured before a tribulation?', 'What will the new creation be like?'],
+   ['1 Thessalonians 4:13–18', '1 Corinthians 15:50–57', 'Matthew 24:30–31', 'Revelation 20:1–6', 'Revelation 21:1–5', '2 Peter 3:10–13'],
+   [['Parousia', 'Greek, “presence, arrival”: Christ’s return (1 Thessalonians 4:15).'], ['Intermediate state', 'The condition of the dead between death and resurrection (Philippians 1:23).'], ['Millennium', 'The thousand years of Revelation 20.'], ['Rapture', 'Believers “caught up” to meet the Lord (1 Thessalonians 4:17).'], ['Preterism', 'Many prophecies were fulfilled in AD 70.']],
+   [['Amillennial', 'The thousand years is the present church age; Christ returns once to judge and renew.', 'Catholic, Orthodox, Lutheran, and many Reformed. Text: Revelation 20:4 read with John 5:24–25.'], ['Postmillennial', 'The gospel will bring a long era of Christian influence before Christ returns.', 'Puritans, Jonathan Edwards. Texts: Matthew 13:31–33; Psalm 2:8.'], ['Historic premillennial', 'Christ returns before a literal thousand-year reign; the church goes through the tribulation.', 'Papias, Justin Martyr, Irenaeus, George Ladd. Text: Revelation 20:4–6.'], ['Dispensational premillennial', 'The church is raptured before a seven-year tribulation, then Christ reigns from Jerusalem.', 'Darby, Scofield, many American evangelicals. Texts: 1 Thessalonians 4:17; Daniel 9:27.']],
+   [[DD + 'emmaus', 'Deep dive', 'The first Easter: the resurrection begins'], [CH + 'church', 'Church history', 'Revelation and the early church'], [BIB + 'story', 'About the Bible', 'The story that ends in a new creation']]],
+];
+
+// Line emblems (24-unit grid), one per ology, drawn from its subject or its Greek root
+const EMB = {
+  'theology-proper': '<path d="M12 3 21 19H3z"/>',
+  christology: '<path d="M12 2.5v19M6.5 8h11"/>',
+  pneumatology: '<path d="M12 21.5c-3.9 0-6.5-2.7-6.5-6.3 0-3.2 2.3-5 3.6-7.4.4 1.8 1.4 2.9 2.5 3.3-.3-3 1.1-5.8 3.4-7.6.3 3.2 3.5 5.6 3.5 10.2 0 4.2-2.6 7.8-6.5 7.8z"/><path d="M12 21.5c-1.6 0-2.7-1.2-2.7-2.8 0-1.8 1.6-2.7 2.7-4.4 1.1 1.7 2.7 2.6 2.7 4.4 0 1.6-1.1 2.8-2.7 2.8z"/>',
+  bibliology: '<path d="M12 6.5C10 5 7 4.5 3 5v13.5c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/>',
+  angelology: '<ellipse cx="12" cy="4.5" rx="2.6" ry="1.1"/><path d="M11 9.5C8 6.5 5 5 2 5c0 3 .8 5.3 2.2 7-.8.2-1.5.2-2.2 0 1.3 2 3 3 5 3.3-.5.5-1 .8-1.7 1 2 .8 4.2.5 5.7-1zM13 9.5C16 6.5 19 5 22 5c0 3-.8 5.3-2.2 7 .8.2 1.5.2 2.2 0-1.3 2-3 3-5 3.3.5.5 1 .8 1.7 1-2 .8-4.2.5-5.7-1zM12 9v10"/>',
+  anthropology: '<circle cx="12" cy="7" r="3.5"/><path d="M4.5 21c.6-4.3 3.5-7 7.5-7s6.9 2.7 7.5 7"/>',
+  hamartiology: '<circle cx="10.5" cy="13.5" r="7.5"/><circle cx="10.5" cy="13.5" r="3.2"/><path d="M21.5 2.5 15.8 8.2M15.8 5.2v3h3M19.5 2.5h2v2"/>',
+  soteriology: '<circle cx="12" cy="4.8" r="2.2"/><path d="M12 7v14M8 10.5h8M4.5 13.5c0 4.2 3.4 7.5 7.5 7.5s7.5-3.3 7.5-7.5M3 15.5l1.5-2 2 1.5M21 15.5l-1.5-2-2 1.5"/>',
+  missiology: '<circle cx="11" cy="13" r="8"/><path d="M3 13h16M11 5c2.4 2.2 3.6 4.9 3.6 8s-1.2 5.8-3.6 8c-2.4-2.2-3.6-4.9-3.6-8S8.6 7.2 11 5z"/><path d="M16 3.5h4.5V8M20.5 3.5 15.5 8.5"/>',
+  ecclesiology: '<path d="M12 2.5v4.5M10.2 4.3h3.6M7 21v-9.5L12 7l5 4.5V21M3.5 21v-6.5L7 12.5M20.5 21v-6.5L17 12.5M2.5 21h19M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21"/>',
+  eschatology: '<path d="M2.5 17.5h19M6.5 17.5a5.5 5.5 0 0 1 11 0M12 4.5v3M5.6 8.1l2 2M18.4 8.1l-2 2M2.5 13.5h2M19.5 13.5h2M7.5 21h9"/>',
+};
+const emb = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="emb">${EMB[id]}</g></svg>`;
+const two = n => String(n).padStart(2, '0');
+
+const byId = Object.fromEntries(OL.map(o => [o[0], o]));
+OL.forEach(([id, name, , , , , , terms, views]) => {
+  terms.forEach(([t, d], i) => POP[`${id}-t${i}`] = { k: name, t, d });
+  views.forEach(([v, s, d], i) => POP[`${id}-v${i}`] = { k: 'A view held by Christians', t: v, d: `${s} ${d}` });
+});
+
+/* Theology proper: the Trinity */
+const HANDS = [
+  ['H', 'Honors', 'They receive the honor and worship due to God alone.', [['John 5:23', 'All should honor the Son just as they honor the Father.'], ['Hebrews 1:6', 'All God’s angels are told to worship the Son.'], ['Acts 5:3–4', 'Lying to the Holy Spirit is lying to God.']]],
+  ['A', 'Attributes', 'They have the attributes only God has.', [['Psalm 90:2', 'The Father is from everlasting to everlasting.'], ['Colossians 2:9', 'The entire fullness of God’s nature dwells bodily in Christ.'], ['Psalm 139:7–8', 'The Spirit is present everywhere.']]],
+  ['N', 'Names', 'They bear the names and titles of God.', [['1 Corinthians 8:6', 'There is one God, the Father.'], ['John 20:28', 'Thomas calls Jesus “My Lord and my God.”'], ['2 Corinthians 3:17', '“The Lord is the Spirit.”']]],
+  ['D', 'Deeds', 'They do what only God does, such as creating and raising the dead.', [['Acts 4:24', 'The Father made heaven and earth.'], ['Colossians 1:16', 'All things were created through the Son.'], ['Job 33:4', 'The Spirit of God made me.']]],
+  ['S', 'Seat', 'They share God’s throne.', [['Revelation 4:2', 'One is seated on the throne in heaven.'], ['Revelation 22:1', 'The throne of God and of the Lamb.'], ['Revelation 22:1', 'Indirect: the river of life flows from the throne, an image Jesus uses for the Spirit (John 7:38–39).', true]]],
+];
+HANDS.forEach(([l, name, d, cells]) => cells.forEach(([ref, txt, weak], i) => POP[`hd-${l}${i}`] = { k: `${name} · ${['Father', 'Son', 'Holy Spirit'][i]}`, t: ref, d: txt + (weak ? ' The New Testament speaks directly of the Son sharing God’s throne; for the Spirit the case rests on imagery.' : ''), refs: weak ? [ref, 'John 7:38–39', 'Revelation 4:5'] : [ref] }));
+Object.assign(POP, {
+  'tr-one': { k: 'First truth', t: 'One God', d: 'Absolute monotheism. Israel confessed it daily, and the New Testament never retreats from it.', refs: ['Deuteronomy 6:4', 'Isaiah 43:10', '1 Corinthians 8:4–6'] },
+  'tr-three': { k: 'Second truth', t: 'Three persons', d: 'Within the one God are three persons who are distinct from one another: the Father is not the Son, the Son is not the Spirit, the Spirit is not the Father. In John 17:5 the Son speaks to the Father about the glory they shared “before the world existed.” In Matthew 28:19, believers are baptized into one name (Greek <i>onoma</i>, singular) shared by Father, Son, and Spirit.', refs: ['John 17:5', 'Matthew 28:19', 'Matthew 3:16–17'], go: [[DD + 'baptism', 'Deep dive: all three present at Jesus’ baptism']] },
+  'tr-equal': { k: 'Third truth', t: 'Equality of the persons', d: 'Equality does not mean sameness. The Father, Son, and Spirit do different things, yet each is called God. <b>Being</b> is <i>what</i> something is; <b>person</b> is <i>who</i> someone is. God is one “what” and three “whos.”', html: '<p style="font-style:italic;color:var(--muted)">“We worship one God in Trinity, and Trinity in Unity; neither confounding the Persons, nor dividing the Substance.” Athanasian Creed</p>' },
+  'sh-F': { k: 'Person', t: 'The Father', d: 'Unbegotten. The Father sends the Son and, with the Son, sends the Spirit.', refs: ['John 3:16', 'Galatians 4:4–6'] },
+  'sh-S': { k: 'Person', t: 'The Son', d: 'Eternally begotten of the Father, the Word made flesh.', refs: ['John 1:1, 14', 'Hebrews 1:3'] },
+  'sh-H': { k: 'Person', t: 'The Holy Spirit', d: 'Proceeds from the Father (and, the Western church adds, the Son). He is a “He,” not an “it”: He teaches, speaks, and can be grieved.', refs: ['John 15:26', 'Ephesians 4:30'] },
+  'sh-G': { k: 'The one being', t: 'God', d: 'Not a fourth person but the one divine nature that each person fully is.', refs: ['Deuteronomy 6:4', 'James 2:19'] },
+  'sh-FS': { k: 'Is not', t: 'The Father is not the Son', d: 'The Son prays to the Father and is sent by Him. Saying they are one person in two modes is the ancient error called modalism.', refs: ['John 17:1–5'] },
+  'sh-SH': { k: 'Is not', t: 'The Son is not the Spirit', d: 'Jesus promises “another Counselor,” one like Himself but distinct from Him.', refs: ['John 14:16–17'] },
+  'sh-HF': { k: 'Is not', t: 'The Spirit is not the Father', d: 'The Spirit is sent from the Father and testifies about the Son.', refs: ['John 15:26'] },
+  'sh-FG': { k: 'Is', t: 'The Father is God', refs: ['1 Corinthians 8:6'] },
+  'sh-SG': { k: 'Is', t: 'The Son is God', refs: ['John 1:1', 'Titus 2:13'] },
+  'sh-HG': { k: 'Is', t: 'The Spirit is God', refs: ['Acts 5:3–4'] },
+  'love': { k: 'God is love', t: 'The problem of love', d: 'Love needs a lover and a beloved. A God who was one person alone would have to create in order to love, and so would depend on creation. The Trinity means God has always been love: Father, Son, and Spirit in eternal relationship. He did not need to create; creation overflows from love He already had.', refs: ['1 John 4:8', 'John 17:24'] },
+});
+function trinity() {
+  const P = { F: [70, 60, 'Father'], S: [350, 60, 'Son'], H: [210, 330, 'Spirit'], G: [210, 160, 'God'] };
+  const edge = (a, b, inner) => { const [x1, y1] = P[a], [x2, y2] = P[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2; return `<g class="edge${inner ? ' in' : ''}" data-pop="sh-${a}${b}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${mx}" y="${my + 5}" text-anchor="middle">${inner ? 'is' : 'is not'}</text></g>`; };
+  const node = k => { const [x, y, l] = P[k]; return `<g class="${k === 'G' ? 'gnode' : 'pnode'}" data-pop="sh-${k}"><circle cx="${x}" cy="${y}" r="${k === 'G' ? 40 : 44}"/><text x="${x}" y="${y + 6}">${l}</text></g>`; };
+  return `<div class="special" id="trinity"><div class="eyebrow">Study · The doctrine of the Trinity</div><h3>One God in three persons</h3>
+    <p class="sub" style="font-size:13px">Three truths, held together. Tap each one.</p>
+    <div class="steps"><button class="step" data-pop="tr-one"><small>First</small><b>One God</b><span>Absolute monotheism</span></button><button class="step" data-pop="tr-three"><small>Second</small><b>Three persons</b><span>Father, Son, and Spirit are distinct</span></button><button class="step" data-pop="tr-equal"><small>Third</small><b>Equal persons</b><span>Equality, not sameness</span></button></div>
+    <div class="trin"><div class="shield">${svgShield(edge, node)}</div>
+      <div><h3 style="font-size:17px">The shield of the Trinity</h3><p style="font-size:13px">A diagram used since the Middle Ages. Each outer line reads “is not,” each inner line reads “is.” Tap any line or circle.</p>
+      <aside class="btl hist" style="margin:0"><span class="lab">Historical background</span><p>The early church named two errors to avoid: <b>modalism</b>, which makes Father, Son, and Spirit three masks of one person, and <b>tritheism</b>, which makes them three gods. The shield guards against both.</p></aside></div></div>
+    <h3 style="margin-top:19px;font-size:17px">HANDS: how Scripture shows each person is God</h3><p style="font-size:13px;color:var(--muted)">Each person receives the Honors, Attributes, Names, Deeds, and Seat of God. Tap a cell for the verse.</p>
+    <div class="scroll-x"><table class="hands"><thead><tr><th></th><th>Father</th><th>Son</th><th>Holy Spirit</th></tr></thead><tbody>
+      ${HANDS.map(([l, name, d, cells]) => `<tr><th class="l" title="${d}"><b>${l}</b><span>${name}</span></th>${cells.map(([ref, , weak], i) => `<td><button class="${weak ? 'weak' : ''}" data-pop="hd-${l}${i}">${ref}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:19px;font-size:17px">Why it matters: God is love</h3>
+    <div class="love"><div>Love needs someone to love.</div><div>A God who was one person alone would need to create in order to love.</div><div>The Trinity: God has always loved, and creates out of that overflow.</div></div>
+    <p style="margin-top:8px"><button class="chip" data-pop="love">Read the full argument</button></p>
+    <h3 style="margin-top:19px;font-size:17px">Keep studying</h3>
+    <div class="books-rec"><div><b>Lay level</b><i>Shared Life</i> (Donald Macleod) · <i>The Forgotten Trinity</i> (James R. White) · <i>The Deep Things of God</i> (Fred Sanders)</div><div><b>Intermediate</b><i>Putting Jesus in His Place</i> (Robert Bowman and J. Ed Komoszewski)</div><div><b>Advanced</b><i>The Essential Trinity</i> (Brandon Crowe and Carl Trueman, eds.)</div><div><b>Video</b><a href="https://www.youtube.com/watch?v=_ptwb4L_Sb4" target="_blank" rel="noopener">Long teaching ↗</a><br><a href="https://www.youtube.com/watch?v=v-JmA0rIX5A" target="_blank" rel="noopener">Short teaching ↗</a></div></div>
+    ${credit('Adapted from a <b>Trinity study handout</b> (author not named on the handout). The HANDS outline is from Robert Bowman and J. Ed Komoszewski, <i>Putting Jesus in His Place</i> (Kregel, 2007); verses for each cell are ours.')}</div>`;
+}
+function svgShield(edge, node) {
+  return `<svg viewBox="0 0 420 390" role="group" aria-label="Shield of the Trinity">${edge('F', 'S')}${edge('S', 'H')}${edge('H', 'F')}${edge('F', 'G', 1)}${edge('S', 'G', 1)}${edge('H', 'G', 1)}${node('F')}${node('S')}${node('H')}${node('G')}</svg>`;
+}
+
+/* Soteriology: the golden chain */
+const CHAIN = [
+  ['FOREKNEW', 'προέγνω', 'proegnō', 'Isaiah 46:10', 'God “knew beforehand.” In Scripture, to “know” often means to set one’s love on someone (Amos 3:2; Jeremiah 1:5).', 'Reformed readers take it as God’s prior love for persons; Arminian and Wesleyan readers as God’s foresight of who would believe.'],
+  ['PREDESTINED', 'προώρισεν', 'proōrisen', 'Ephesians 1:11–12', 'God “marked out beforehand” a destination: to be conformed to the image of His Son.', 'All traditions affirm predestination, since the word is in the text; they differ on whether it rests on God’s will alone or on foreseen faith.'],
+  ['CALLED', 'ἐκάλεσεν', 'ekalesen', 'Ephesians 1:5', 'God summons through the gospel. Here the call is one that results in justification, not only an invitation.', 'Reformed readers call this the “effectual call”; others see a call that grace enables people to answer or refuse.'],
+  ['JUSTIFIED', 'ἐδικαίωσεν', 'edikaiōsen', 'Romans 5:1', 'God declares righteous, acquitting the guilty because of Christ.', 'Protestants see a legal declaration received by faith; Catholics see God making the sinner righteous, including inner renewal.'],
+  ['GLORIFIED', 'ἐδόξασεν', 'edoxasen', 'Colossians 3:4', 'God brings His people to final glory. Paul uses the past tense for something still future, as if it were already done.', 'Many read the past tense as a sign of certainty; others see a promise for the church as a whole that individuals must hold on to.'],
+];
+CHAIN.forEach(([en, gk, tr, ref, d, debate], i) => POP['ch' + i] = { k: `${gk} · ${tr}`, t: en.charAt(0) + en.slice(1).toLowerCase(), d, html: `<p style="font-size:11.5px;color:var(--muted)"><b style="color:var(--ink)">Where Christians differ:</b> ${debate}</p>`, refs: ['Romans 8:29–30', ref] });
+function goldenChain() {
+  const links = CHAIN.map(([en, gk], i) => { const x = 14 + i * 172, up = i % 2; return `<g class="link" data-pop="ch${i}"><rect class="inner" x="${x}" y="${up ? 58 : 34}" width="200" height="${up ? 76 : 124}" rx="34"/><rect x="${x}" y="${up ? 58 : 34}" width="200" height="${up ? 76 : 124}" rx="34"/><text x="${x + 100}" y="${up ? 92 : 90}">${en}</text><text class="gk" x="${x + 100}" y="${up ? 116 : 114}">${gk}</text></g>`; }).join('');
+  const verse = 'For those He <mark data-pop="ch0">foreknew</mark> He also <mark data-pop="ch1">predestined</mark> to be conformed to the image of His Son, so that He would be the firstborn among many brothers and sisters. And those He predestined, He also <mark data-pop="ch2">called</mark>; and those He called, He also <mark data-pop="ch3">justified</mark>; and those He justified, He also <mark data-pop="ch4">glorified</mark>.';
+  return `<div class="special" id="golden-chain"><div class="eyebrow">Study · Romans 8:29–30</div><h3>The golden chain of redemption</h3>
+    <p class="chain-verse">“${verse}” <span style="font:600 10px var(--body);color:var(--muted);letter-spacing:1px">ROMANS 8:29–30 (CSB)</span></p>
+    <div class="figure chain scroll-x" style="margin-top:13px">${`<svg viewBox="0 0 916 190" role="group">${links}</svg>`}</div>
+    <p class="hint">Tap a link or a highlighted word for the Greek, a cross-reference, and how traditions read it.</p>
+    <aside class="btl safe"><span class="lab">Between the lines · Safe to assume</span><p>Notice that no one drops out between the links: the same “those” who are foreknown are glorified. Whatever else Christians conclude, Paul wrote this to assure struggling believers that God finishes what He starts (Romans 8:31–39).</p></aside>
+    ${huffCredit('“The Golden Chain of Redemption” (Doctrines of Grace series)', 'His graphic presents the Reformed reading; the notes on other traditions are ours.')}</div>`;
+}
+
+/* Eschatology: millennial views at a glance */
+function millennial() {
+  const bar = segs => `<svg viewBox="0 0 400 34" preserveAspectRatio="none">${segs.map(([x, w, c, l]) => `<rect x="${x}" y="8" width="${w}" height="12" rx="3" fill="${c}"/><text x="${x + 2}" y="32">${l}</text>`).join('')}</svg>`;
+  const rows = [
+    [0, bar([[0, 300, 'var(--ev-scripture)', 'Church age = the millennium'], [300, 8, 'var(--thread)', ''], [312, 88, 'var(--gold-line)', 'New creation']])],
+    [1, bar([[0, 160, 'var(--ev-scripture)', 'Church age'], [160, 140, 'var(--ev-safe)', 'Golden age'], [300, 8, 'var(--thread)', ''], [312, 88, 'var(--gold-line)', 'New creation']])],
+    [2, bar([[0, 170, 'var(--ev-scripture)', 'Church age'], [170, 50, 'var(--ev-guess)', 'Tribulation'], [220, 8, 'var(--thread)', ''], [232, 90, 'var(--ev-safe)', '1,000 years'], [326, 74, 'var(--gold-line)', 'New creation']])],
+    [3, bar([[0, 150, 'var(--ev-scripture)', 'Church age'], [150, 6, 'var(--thread)', ''], [160, 60, 'var(--ev-guess)', '7 years'], [222, 8, 'var(--thread)', ''], [234, 90, 'var(--ev-safe)', '1,000 years'], [328, 72, 'var(--gold-line)', 'New creation']])],
+  ];
+  return `<div class="special"><div class="eyebrow">Study · Revelation 20</div><h3>Four views of the millennium</h3><p class="sub" style="font-size:13px">Red marks show Christ’s return (in the dispensational view, the rapture and then the return). Tap a view.</p>
+    <div class="mill">${rows.map(([i, svg]) => `<button data-pop="eschatology-v${i}"><b>${byId.eschatology[8][i][0]}</b>${svg}</button>`).join('')}</div></div>`;
+}
+
+const EXTRA = { 'theology-proper': trinity, soteriology: goldenChain, eschatology: millennial };
+function render() {
+  const id = byId[location.hash.slice(1)] ? location.hash.slice(1) : OL[0][0];
+  const i = OL.findIndex(o => o[0] === id), [, name, short, root, over, qs, refs, terms, views, links] = OL[i];
+  document.getElementById('ladder').innerHTML = OL.map(([oid, n, s], j) => `<button class="rung" data-id="${oid}" aria-current="${oid === id}"><span class="em">${emb(oid)}</span><span class="nm"><i>${two(j + 1)}</i>${n}<small>${s}</small></span></button>`).join('');
+  const lad = document.getElementById('ladder'), cur = lad.querySelector('[aria-current="true"]');
+  if (lad.scrollWidth > lad.clientWidth) lad.scrollLeft += cur.getBoundingClientRect().left - lad.getBoundingClientRect().left - (lad.clientWidth - cur.offsetWidth) / 2;
+  else if (lad.scrollHeight > lad.clientHeight) lad.scrollTop += cur.getBoundingClientRect().top - lad.getBoundingClientRect().top - (lad.clientHeight - cur.offsetHeight) / 2;
+  const prev = OL[i - 1], next = OL[i + 1];
+  document.getElementById('ology').innerHTML = `<div class="ology-head"><div class="seal">${emb(id)}<b>${two(i + 1)}</b></div><div><div class="eyebrow"><i>${two(i + 1)} / ${OL.length}</i>${short}</div><h2>${name}</h2><div class="root">${root}</div></div></div>
+    <p class="lede" style="margin-top:14px;font-size:17px">${over}</p>
+    <section><h3>Key questions</h3><ol class="q-list">${qs.map(q => `<li>${q}</li>`).join('')}</ol></section>
+    <section><h3>Key texts</h3>${refLinks(refs)}</section>
+    <section><h3>Terms to know</h3><div class="terms">${terms.map(([t], j) => `<button data-pop="${id}-t${j}">${t}</button>`).join('')}</div></section>
+    ${EXTRA[id] ? EXTRA[id]() : ''}
+    <section><h3>Where Christians differ</h3><p class="sub" style="font-size:13px;margin:0">Views held within historic Christianity, stated as their holders would. Tap one for its key texts.</p><div class="views">${views.map(([v, s], j) => `<button class="view" data-pop="${id}-v${j}"><b>${v}</b><span>${s}</span></button>`).join('')}</div></section>
+    <section><h3>Go deeper on this site</h3><div class="go-list">${links.map(([h, k, t]) => `<a href="${h}"><small>${k}</small><strong>${t}</strong><em>Open →</em></a>`).join('')}</div></section>
+    <div class="pager">${prev ? `<button data-id="${prev[0]}"><small>← Previous</small><strong>${prev[1]}</strong></button>` : '<span></span>'}${next ? `<button data-id="${next[0]}"><small>Next →</small><strong>${next[1]}</strong></button>` : ''}</div>`;
+  document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { location.hash = b.dataset.id; });
+  document.title = name + ' · The -ologies';
+  kitPopsReady();
+}
+window.addEventListener('hashchange', () => { hidePop(true); render(); const o = document.getElementById('ology'); if (o.getBoundingClientRect().top < 0) o.scrollIntoView(); });
+render();
+</script>
+</body>
+</html>

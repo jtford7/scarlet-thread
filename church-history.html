@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Church History · Scarlet Thread</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1D2230">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scarlet Thread">
+<meta property="og:title" content="Church History · Scarlet Thread">
+<meta property="og:description" content="Timelines of Paul's ministry, the early church, the Roman emperors, the deaths of the apostles, the great church councils, and the Reformation, with every entry labeled by source.">
+<meta property="og:url" content="https://scarlet-thread.jtford727.workers.dev/church-history">
+<meta property="og:image" content="https://scarlet-thread.jtford727.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scarlet Thread: a scarlet thread wound around a cross">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://scarlet-thread.jtford727.workers.dev/og-image.png">
+<meta name="description" content="Timelines of Paul's ministry, the early church, the Roman emperors, the deaths of the apostles, the great church councils, and the Reformation, with every entry labeled by source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Scarlet Thread resource page: six timelines on tabs. Every entry carries its source type. */
+:root {
+  --paper: #E8E8E3; --surface: #F4F4F0; --raised: #FAFAF8; --sunken: #E4E4DE;
+  --ink: #1D2230; --muted: #5E6270; --rule: #D3D1C8; --rule-strong: #B5B3AA;
+  --thread: #B3203A; --thread-deep: #8E1A2F; --thread-soft: #F2D9DD; --on-thread: #FFFFFF;
+  --link: #2E5E8E; --gold: #A07A2C; --gold-line: #C9A04A;
+  --ev-scripture: #2E5E8E; --ev-scripture-soft: #DCE6F0;
+  --ev-history: #8A6420; --ev-history-soft: #ECE3CC;
+  --ev-tradition: #6E5A86; --ev-tradition-soft: #E6E1EA;
+  --ev-guess: #6E7350; --ev-guess-soft: #E3E5DA;
+  --title: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #17142A; --surface: #1F1B33; --raised: #262140; --sunken: #2C2647;
+    --ink: #EEE7D6; --muted: #ADA6BE; --rule: #3A3352; --rule-strong: #554C74;
+    --thread: #E25A6E; --thread-deep: #F07A8C; --thread-soft: #3E1E35; --on-thread: #17142A;
+    --link: #8FB0E8; --gold: #C89B3C; --gold-line: #C9A04A;
+    --ev-scripture: #8FB0E8; --ev-scripture-soft: #22325A;
+    --ev-history: #C89B3C; --ev-history-soft: #33291A;
+    --ev-tradition: #C39BD0; --ev-tradition-soft: #3A2140;
+    --ev-guess: #C3C79A; --ev-guess-soft: #2C2E22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #17142A; --surface: #1F1B33; --raised: #262140; --sunken: #2C2647;
+  --ink: #EEE7D6; --muted: #ADA6BE; --rule: #3A3352; --rule-strong: #554C74;
+  --thread: #E25A6E; --thread-deep: #F07A8C; --thread-soft: #3E1E35; --on-thread: #17142A;
+  --link: #8FB0E8; --gold: #C89B3C; --gold-line: #C9A04A;
+  --ev-scripture: #8FB0E8; --ev-scripture-soft: #22325A;
+  --ev-history: #C89B3C; --ev-history-soft: #33291A;
+  --ev-tradition: #C39BD0; --ev-tradition-soft: #3A2140;
+  --ev-guess: #C3C79A; --ev-guess-soft: #2C2E22;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.65 var(--body); }
+a { color: var(--thread); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--thread); outline-offset: 3px; }
+
+.embedded .top { display: none; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 32px 13px 72px; }
+.eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+h1 { font: 600 clamp(34px, 6vw, 54px)/1.08 var(--title); margin: 8px 0 11px; letter-spacing: -.5px; text-wrap: balance; }
+h2 { font: 600 clamp(22px, 3.4vw, 28px)/1.2 var(--title); margin: 0 0 8px; text-wrap: balance; }
+h3 { font: 600 17px/1.3 var(--title); margin: 0 0 3px; text-wrap: balance; }
+p { margin: 0 0 11px; }
+.lede { font: clamp(16px, 2.2vw, 19px)/1.55 var(--title); color: var(--muted); max-width: 64ch; margin: 0; }
+.page-head { padding-bottom: 19px; }
+
+.tabs { display: flex; gap: 3px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; background: var(--paper); z-index: 5; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { flex-shrink: 0; padding: 10px 11px; font-size: 12px; color: var(--muted); text-decoration: none; box-shadow: inset 0 -3px transparent; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--thread); box-shadow: inset 0 -3px var(--thread); font-weight: 700; }
+
+.panel-head { padding: 26px 0 6px; display: grid; gap: 5px; max-width: 72ch; }
+.panel-head p { color: var(--muted); margin: 0; }
+.key { display: flex; flex-wrap: wrap; gap: 5px 13px; margin: 11px 0 3px; font-size: 11px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 5px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Timeline */
+.era { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 18px; padding: 22px 0 8px; }
+.era h3 { grid-column: 2; font-size: 11px; font-family: var(--body); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); margin: 0; }
+.item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 18px; }
+.when { text-align: right; padding-top: 2px; font: 500 11px/1.35 var(--mono); font-variant-numeric: tabular-nums; }
+.body { position: relative; border-left: 2px solid var(--rule-strong); padding: 0 0 18px 18px; min-width: 0; }
+.body::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2.5px solid var(--c); }
+.body h4 { margin: 0 0 3px; font: 600 16px/1.3 var(--title); }
+.body p { margin: 0 0 5px; max-width: 66ch; color: var(--ink); font-size: 13px; }
+.body .src { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--c); }
+.k-s { --c: var(--ev-scripture); } .k-h { --c: var(--ev-history); } .k-t { --c: var(--ev-tradition); } .k-g { --c: var(--ev-guess); }
+.refs { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 3px 0 0; }
+.ref { font: 400 10.5px var(--mono); color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--link); white-space: nowrap; }
+.ref:hover { border-bottom-style: solid; }
+.more { font-size: 11px; font-weight: 700; }
+
+.note { margin: 19px 0 0; padding: 11px 13px 2px; border-left: 3px solid var(--c); background: var(--cs); border-radius: 0 6px 6px 0; max-width: 72ch; }
+.note .lab { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--c); margin-bottom: 3px; }
+.note p { font-size: 13px; }
+.note.g { --c: var(--ev-guess); --cs: var(--ev-guess-soft); }
+.note.h { --c: var(--ev-history); --cs: var(--ev-history-soft); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 14px; }
+.card { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); padding: 13px 14px; display: grid; gap: 5px; align-content: start; border-top: 3px solid var(--c); }
+.card h3 { font-size: 20px; margin: 0; }
+.card .meta { font: 500 10.5px var(--mono); color: var(--muted); }
+.card p { margin: 0; font-size: 12.5px; }
+.card dl { margin: 3px 0 0; display: grid; gap: 5px; font-size: 12px; }
+.card dt { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.card dd { margin: 0; }
+.pill { justify-self: start; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+
+/* Councils */
+.councils { display: grid; gap: 8px; margin-top: 14px; }
+details.council { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); }
+details.council[open] { border-color: var(--rule-strong); }
+details.council summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 3px 16px; padding: 11px 14px; align-items: baseline; }
+details.council summary::-webkit-details-marker { display: none; }
+details.council summary .yr { font: 500 12px var(--mono); text-align: right; }
+details.council summary strong { font: 600 19px/1.25 var(--title); display: block; }
+details.council summary span.q { color: var(--muted); font-size: 12px; display: block; }
+details.council summary .chev { color: var(--thread); font-size: 11px; font-weight: 700; white-space: nowrap; }
+details.council[open] summary .chev::after { content: " ▴"; }
+details.council:not([open]) summary .chev::after { content: " ▾"; }
+.council-body { padding: 0 14px 14px calc(112px + 30px); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px 19px; }
+.council-body div { font-size: 12.5px; }
+.council-body dt { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.council-body dd { margin: 0; }
+.council-body .wide { grid-column: 1 / -1; }
+.badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; background: var(--sunken); color: var(--muted); margin-right: 5px; vertical-align: 2px; }
+.badge.eco { background: var(--thread-soft); color: var(--thread); }
+
+.table-wrap { overflow-x: auto; margin: 13px 0; border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; font-size: 12px; background: var(--raised); }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--rule); }
+th { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--surface); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.y { color: var(--thread); font-weight: 700; }
+td.n { color: var(--muted); }
+
+.solas { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 13px; }
+.solas div { background: var(--raised); padding: 11px 13px; }
+.solas b { display: block; font: italic 600 18px var(--title); color: var(--thread); }
+.solas span { font-size: 12px; color: var(--muted); }
+section.sub { padding-top: 32px; }
+.foot { margin-top: 32px; font-size: 11px; color: var(--muted); max-width: 72ch; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 620px) {
+  main { padding-top: 22px; }
+  .era, .item { grid-template-columns: 1fr; }
+  .era h3 { grid-column: 1; }
+  .when { text-align: left; padding: 0 0 3px 19px; border-left: 2px solid var(--rule-strong); }
+  details.council summary { grid-template-columns: 1fr auto; }
+  details.council summary .yr { text-align: left; grid-column: 1 / -1; }
+  .council-body { padding: 0 14px 14px; }
+}
+/* Under the Caesars */
+.caesars svg { min-width: 860px; }
+.caesars text { font-family: var(--body); }
+.emp rect { fill: var(--ec); }
+.emp text { font-size: 9px; font-weight: 700; fill: #fff; letter-spacing: .5px; }
+.e-jc { --ec: #4FA3D9; } .e-fl { --ec: #2E5E8E; } .e-na { --ec: #3A3F4E; }
+.emp:hover rect, .emp.is-active rect { fill: var(--thread); }
+.tick { font: 9px var(--mono); fill: var(--muted); }
+.rev line { stroke: var(--c); stroke-width: 1.2; opacity: .6; }
+.rev circle { fill: var(--c); }
+.rev text { font-size: 9px; font-weight: 700; fill: var(--c); letter-spacing: .4px; paint-order: stroke; stroke: var(--raised); stroke-width: 3px; stroke-linejoin: round; }
+.rev text.yl { font: 9px var(--mono); fill: var(--muted); letter-spacing: 0; }
+.rev:hover line, .rev.is-active line { opacity: 1; stroke-width: 2; }
+.k-major { --c: var(--ink); } .k-rel { --c: var(--ev-scripture); } .k-minor { --c: var(--gold); }
+</style>
+</head>
+<body>
+<script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
+<header class="top" id="top"></header>
+
+<main>
+  <div class="page-head">
+    <div class="eyebrow">Church history</div>
+    <h1>From Pentecost to the Reformation</h1>
+    <p class="lede">Six timelines that pick up where the Gospels leave off. Each entry is labeled by where it comes from: Scripture, the historical record, church tradition, or reasonable inference. That way you always know how firm the ground is.</p>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Timelines"></nav>
+  <div id="panel"></div>
+  <p class="foot">Dates for Jesus and the apostles follow the study’s chronology: crucifixion and Pentecost in AD 33, Paul’s conversion around AD 35. Many first-century dates are approximate within a year or two, and some are anchored by outside evidence, such as Gallio’s term in Corinth (AD 51–52), which is dated by an inscription found at Delphi. Scripture links open the CSB.</p>
+</main>
+
+<script src="nav.js"></script><script src="kit.js"></script>
+<script>kitHeader('church-history.html');</script>
+<script src="reftagger.js"></script>
+<script src="wordlink.js"></script>
+<script>
+const K = { s: 'Scripture', h: 'History', t: 'Tradition', g: 'Inference' };
+const KEY = `<div class="key">${Object.entries(K).map(([k, l]) => `<span class="k-${k}"><i style="background:var(--c)"></i>${l}</span>`).join('')}</div>`;
+
+// Timeline rows: era headings are strings; items are [year, title, text, kind, refs, deep-dive link]
+const PAUL = [
+  'Before Christ',
+  ['c. AD 5–10', 'Born in Tarsus', 'Born in Tarsus of Cilicia, a Roman citizen from birth, of the tribe of Benjamin. He was raised a Pharisee and learned the family trade of tentmaking.', 's', ['Acts 22:3', 'Acts 22:28', 'Philippians 3:5', 'Acts 18:3']],
+  ['AD 20s', 'Educated under Gamaliel', 'Trained in Jerusalem “at the feet of Gamaliel,” the most respected rabbi of the day, and became zealous for the law beyond his peers.', 's', ['Acts 22:3', 'Galatians 1:14']],
+  ['AD 33–34', 'Persecutor', 'He approves of Stephen’s death, then goes house to house dragging believers to prison.', 's', ['Acts 7:58–8:3', 'Acts 26:9–11']],
+  'Conversion and the quiet years',
+  ['c. AD 35', 'The Damascus road', 'The risen Jesus stops him near Damascus. He is blind for three days, then baptized by Ananias.', 's', ['Acts 9:1–19'], 'damascus'],
+  ['AD 35–37', 'Arabia and Damascus', 'He spends time in Arabia (the Nabataean kingdom), returns to Damascus, and escapes a plot by being lowered over the wall in a basket.', 's', ['Galatians 1:17', '2 Corinthians 11:32–33']],
+  ['c. AD 37', 'First visit to Jerusalem as a believer', 'Three years after his conversion he spends fifteen days with Peter and meets James, the Lord’s brother. Barnabas vouches for him when the others are afraid.', 's', ['Galatians 1:18–19', 'Acts 9:26–30']],
+  ['AD 37–45', 'The silent years in Syria and Cilicia', 'He goes home to Tarsus, and Acts goes quiet about him for close to a decade. Some of the beatings and shipwrecks he lists in 2 Corinthians 11 probably happened here, since Acts never records them.', 'g', ['Galatians 1:21', 'Acts 9:30', '2 Corinthians 11:24–25']],
+  ['c. AD 45–46', 'Barnabas brings him to Antioch', 'Barnabas tracks him down in Tarsus. They teach in Antioch for a year, and there the disciples are first called Christians.', 's', ['Acts 11:25–26']],
+  ['c. AD 46–47', 'Famine relief to Jerusalem', 'He and Barnabas carry Antioch’s gift to Judea during the famine under Claudius, which Josephus also describes.', 's', ['Acts 11:27–30', 'Galatians 2:1–10']],
+  'The missionary journeys',
+  ['AD 47–48', 'First journey', 'Cyprus, Pisidian Antioch, Iconium, Lystra, and Derbe. At Lystra he is stoned and left for dead, then goes back into the city.', 's', ['Acts 13–14']],
+  ['AD 48–49', 'Galatians, and Peter confronted', 'Paul opposes Peter to his face at Antioch over eating with Gentiles. Many date Galatians here, before the council. Others date it later.', 'g', ['Galatians 2:11–14']],
+  ['AD 49', 'The Jerusalem Council', 'The apostles and elders agree that Gentiles are saved by grace without circumcision.', 's', ['Acts 15:1–35'], '#councils'],
+  ['AD 49–52', 'Second journey', 'With Silas, and later Timothy and Luke: Philippi, Thessalonica, Berea, Athens, then eighteen months in Corinth with Priscilla and Aquila.', 's', ['Acts 15:36–18:22']],
+  ['AD 50', 'Jailed in Philippi', 'Beaten, put in the stocks, singing at midnight. An earthquake frees them, and the jailer believes.', 's', ['Acts 16:16–40'], 'prison'],
+  ['AD 50–51', '1 and 2 Thessalonians', 'Written from Corinth to a church he had been forced to leave after only a few weeks.', 'g', ['1 Thessalonians 3:1–6']],
+  ['AD 51–52', 'Before Gallio', 'The proconsul throws the case out of court. An inscription at Delphi dates Gallio’s term, which makes this the anchor point for Paul’s whole chronology.', 'h', ['Acts 18:12–17']],
+  ['AD 53–57', 'Third journey: three years in Ephesus', 'Daily teaching in the hall of Tyrannus, so that “all who lived in Asia” heard. The silversmiths riot over the goddess Artemis.', 's', ['Acts 18:23–20:38', 'Acts 20:31']],
+  ['c. AD 55', '1 Corinthians', 'Written from Ephesus to sort out divisions, immorality, lawsuits, worship, and doubts about the resurrection.', 's', ['1 Corinthians 16:8']],
+  ['c. AD 56', '2 Corinthians', 'Written from Macedonia after a painful visit and a tearful letter. It’s his most personal letter.', 's', ['2 Corinthians 2:12–13', '2 Corinthians 7:5']],
+  ['AD 57', 'Romans', 'Written from Corinth during a three-month stay, before he carries the collection to Jerusalem. He plans to visit Rome on the way to Spain.', 's', ['Romans 15:22–28', 'Acts 20:2–3']],
+  ['AD 57', 'Farewell at Miletus', 'He tells the Ephesian elders they will never see his face again. They weep and walk him to the ship.', 's', ['Acts 20:17–38']],
+  'Chains',
+  ['AD 57', 'Arrested in Jerusalem', 'A mob seizes him in the temple at Pentecost. The Romans rescue him, and a plot to kill him sends him to Caesarea under heavy guard.', 's', ['Acts 21:17–23:35'], 'prison'],
+  ['AD 57–59', 'Two years in Caesarea', 'He testifies before Felix, Festus, and King Agrippa II, then appeals to Caesar. Festus’ arrival around AD 59 fits the record of Roman governors.', 's', ['Acts 24–26']],
+  ['AD 59–60', 'Voyage and shipwreck', 'They sail late in the season, after “the Fast” (the Day of Atonement). A storm drives them for two weeks, they wreck on Malta, and they winter there.', 's', ['Acts 27:1–28:15']],
+  ['AD 60–62', 'House arrest in Rome', 'Two years in rented quarters, chained to a guard and preaching freely. This is most likely when Ephesians, Philippians, Colossians, and Philemon were written.', 's', ['Acts 28:16–31', 'Philippians 1:12–14']],
+  ['AD 62–64', 'Release and travels', 'The Pastoral Letters assume new travels to Crete, Ephesus, and Macedonia. Clement of Rome says he reached “the limits of the west,” which may mean Spain. 1 Timothy and Titus probably date from here.', 'g', ['Titus 1:5', '1 Timothy 1:3']],
+  ['AD 64', 'The Great Fire of Rome', 'Nero blames the Christians. Tacitus describes believers burned as torches in Nero’s gardens.', 'h', []],
+  ['c. AD 66–67', '2 Timothy and martyrdom', 'He is in chains again, nearly alone, and asks for his cloak, his scrolls, and Mark. Tradition says he was beheaded on the Ostian Way under Nero.', 't', ['2 Timothy 4:6–22'], 'prison'],
+];
+
+const CHURCH = [
+  'Jerusalem',
+  ['AD 33', 'Pentecost', 'The Spirit is poured out fifty days after the resurrection. Peter preaches, and about 3,000 are baptized in a day.', 's', ['Acts 2']],
+  ['AD 33–34', 'Growth under pressure', 'A lame man is healed at the temple gate, and the apostles are arrested twice. Ananias and Sapphira die after lying about their gift. Seven are chosen to serve the widows.', 's', ['Acts 3–6']],
+  ['AD 34', 'Stephen martyred, the church scattered', 'The first Christian martyr. Persecution scatters believers through Judea and Samaria. Philip preaches in Samaria and baptizes an Ethiopian official.', 's', ['Acts 7–8']],
+  ['c. AD 35', 'Saul converted', 'The persecutor becomes the apostle to the Gentiles.', 's', ['Acts 9'], 'damascus'],
+  'To the Gentiles',
+  ['c. AD 37–40', 'Cornelius', 'Peter’s vision of the sheet. A Roman centurion’s household receives the Spirit and is baptized.', 's', ['Acts 10:1–11:18']],
+  ['c. AD 40–45', 'Antioch', 'Believers preach to Greeks, and a mixed Jewish and Gentile church grows in the empire’s third-largest city. They are first called “Christians” here.', 's', ['Acts 11:19–26']],
+  ['AD 44', 'James executed, Peter freed', 'Herod Agrippa I kills James, the brother of John, with the sword. An angel frees Peter, and Herod dies suddenly at Caesarea. Josephus records the death too.', 's', ['Acts 12']],
+  ['AD 47–48', 'The first mission journey', 'Antioch sends Barnabas and Saul to Cyprus and Galatia.', 's', ['Acts 13–14']],
+  ['AD 49', 'The Jerusalem Council', 'Gentiles are welcomed without circumcision. In the same year Claudius expels Jews from Rome over disturbances “at the instigation of Chrestus,” as Suetonius puts it. That’s probably a garbled reference to Christ.', 's', ['Acts 15', 'Acts 18:2'], '#councils'],
+  ['AD 49–57', 'The Aegean churches', 'Philippi, Thessalonica, Corinth, and Ephesus are planted, and most of Paul’s letters are written.', 's', ['Acts 16–20']],
+  ['AD 62', 'James, the Lord’s brother, stoned', 'Josephus records that the high priest Ananus had “James, the brother of Jesus who was called Christ” stoned while Rome was between governors.', 'h', ['Galatians 1:19', 'Acts 15:13']],
+  ['AD 64–67', 'Nero’s persecution', 'After the Great Fire, Christians are arrested in Rome and executed for entertainment. Peter and Paul die in Rome during these years.', 'h', ['1 Peter 4:12–16']],
+  'After the apostles',
+  ['AD 66–70', 'The Jewish revolt', 'Eusebius reports that the Jerusalem church, warned by a prophecy, fled across the Jordan to Pella before the siege.', 't', ['Luke 21:20–22']],
+  ['AD 70', 'The temple destroyed', 'Titus burns Jerusalem and the temple, as Jesus had foretold: “not one stone will be left on another.”', 'h', ['Mark 13:1–2', 'Luke 19:41–44']],
+  ['c. AD 95', 'Revelation', 'John, exiled on Patmos under Domitian, receives the Revelation. Irenaeus dates it to the end of Domitian’s reign.', 't', ['Revelation 1:9']],
+  ['c. AD 96', '1 Clement', 'The church in Rome writes to Corinth, which is still quarreling. It’s the earliest Christian writing outside the New Testament, and it mentions the deaths of Peter and Paul.', 'h', []],
+  ['c. AD 100', 'John dies at Ephesus', 'Irenaeus says John lived into the reign of Trajan. He was the last of the Twelve.', 't', ['John 21:20–23']],
+  ['c. AD 110', 'Ignatius of Antioch', 'On his way to the lions in Rome, the bishop of Antioch writes seven letters to the churches, urging unity and warning against denying Christ’s real body.', 'h', []],
+  ['c. AD 112', 'Pliny writes to Trajan', 'A Roman governor reports that Christians meet before dawn and sing hymns “to Christ as to a god.” He asks the emperor whether he should keep executing them.', 'h', []],
+  ['c. AD 155', 'Polycarp martyred', 'The bishop of Smyrna, a disciple of John, is burned at 86: “Eighty-six years I have served Him, and He has done me no wrong.”', 'h', []],
+  ['c. AD 155', 'Justin’s First Apology', 'Justin describes Sunday worship: readings from “the memoirs of the apostles” and the prophets, a sermon, prayers, and the Lord’s Supper. He is martyred about ten years later.', 'h', []],
+  ['c. AD 180', 'Irenaeus, Against Heresies', 'The bishop of Lyon answers the Gnostics and defends four Gospels, no more and no fewer.', 'h', []],
+  ['c. AD 197', '“The blood of the martyrs is seed”', 'Tertullian tells Rome that persecution only makes the church grow.', 'h', []],
+  'Persecution to toleration',
+  ['AD 203', 'Perpetua and Felicity', 'A young noblewoman and her slave die together in the arena at Carthage. Perpetua’s own prison diary survives.', 'h', []],
+  ['AD 250–251', 'Decius', 'The first empire-wide persecution. Everyone must sacrifice to the gods and obtain a certificate. Many lapse, and the church argues for years over whether to take them back.', 'h', []],
+  ['AD 303–311', 'The Great Persecution', 'Diocletian orders churches destroyed and Scriptures burned. It’s the last and worst of the Roman persecutions.', 'h', []],
+  ['AD 312–313', 'Constantine and the Edict of Milan', 'Constantine wins at the Milvian Bridge under a Christian sign. The next year the Edict of Milan grants Christians legal toleration.', 'h', []],
+  ['AD 325', 'The Council of Nicaea', 'The first empire-wide council of bishops confesses the Son as fully God.', 'h', [], '#councils'],
+];
+
+const COUNCILS = [
+  { y: 'c. AD 49', n: 'Council of Jerusalem', badge: 'Apostolic', q: 'Must Gentile believers be circumcised and keep the law of Moses to be saved?',
+    who: 'The apostles and elders, led by James. Peter, Paul, and Barnabas testified.', a: 'No. “We are saved through the grace of the Lord Jesus in the same way they are” (Acts 15:11). Gentiles were asked to avoid four practices that would offend Jewish believers.',
+    why: 'This is the pattern every later council claimed to follow: Scripture, the apostles’ testimony, and the Spirit, weighed together by the church. It’s also why the gospel spread across the empire without converts first having to become Jews.', refs: ['Acts 15:1–35', 'Galatians 2:1–10'] },
+  { y: 'AD 325', n: 'Nicaea I', badge: 'Ecumenical 1', q: 'Is the Son fully God, or the first and greatest created being?',
+    who: 'Called by Constantine at Nicaea (İznik, Turkey). About 300 bishops. Arius versus Alexander of Alexandria and his young deacon Athanasius.', a: 'The Son is “true God from true God… of one substance (homoousios) with the Father.” Arius’ slogan, “there was a time when He was not,” was condemned. The council also set how the date of Easter would be calculated.',
+    why: 'It drew the line on who Jesus is. Athanasius spent the next 45 years and five exiles defending it.', myth: 'Nicaea did <b>not</b> choose the books of the Bible. The canon never came up there.', refs: ['John 1:1–3', 'Colossians 1:15–20'] },
+  { y: 'AD 381', n: 'Constantinople I', badge: 'Ecumenical 2', q: 'Is the Holy Spirit fully God? And did Christ have a real human mind?',
+    who: 'Called by Theodosius I. About 150 eastern bishops. The Cappadocians (Gregory of Nazianzus and Gregory of Nyssa) were leading voices.', a: 'The Spirit is “the Lord, the giver of life… who with the Father and the Son is worshiped and glorified.” Apollinarius, who taught that Christ had no human mind, was condemned.',
+    why: 'This expanded creed is the Nicene Creed churches recite today. With it, the doctrine of the Trinity took its settled form.', refs: ['Acts 5:3–4', 'Matthew 28:19'] },
+  { y: 'AD 431', n: 'Ephesus', badge: 'Ecumenical 3', q: 'Is Christ one person, or a man joined to God? Can Mary be called “God-bearer”?',
+    who: 'Called by Theodosius II. Cyril of Alexandria against Nestorius, the archbishop of Constantinople.', a: 'Christ is one person. So Mary is rightly called Theotokos, “God-bearer,” because the one she bore is God the Son. Pelagianism was also condemned.',
+    why: 'The title is about Jesus more than Mary. The one born in Bethlehem and nailed to the cross is not a man God lived in. He is God the Son. The Church of the East later separated over this council.', refs: ['Luke 1:35', 'Galatians 4:4'] },
+  { y: 'AD 451', n: 'Chalcedon', badge: 'Ecumenical 4', q: 'After the incarnation, does Christ have one nature or two?',
+    who: 'Called by Emperor Marcian. About 520 bishops, the largest early council. Pope Leo I’s “Tome” was read and acclaimed: “Peter has spoken through Leo!”', a: 'One person in two natures, fully God and fully man, “without confusion, without change, without division, without separation.”',
+    why: 'This became the standard definition of who Christ is for Catholic, Orthodox, and Protestant churches. The Coptic, Armenian, Ethiopian, and Syriac churches rejected its wording, and that split remains.', refs: ['Philippians 2:5–11', 'Hebrews 2:14–18'] },
+  { y: 'AD 553', n: 'Constantinople II', badge: 'Ecumenical 5', q: 'Can the churches that rejected Chalcedon be won back?',
+    who: 'Called by Justinian. Pope Vigilius was pressured into agreeing.', a: 'It condemned the “Three Chapters,” writings sympathetic to Nestorius, and reaffirmed Chalcedon in terms meant to reassure its critics.',
+    why: 'It shows emperors pushing hard on doctrine for the sake of unity in the empire. The reunion it was meant to achieve never happened.', refs: [] },
+  { y: 'AD 680–681', n: 'Constantinople III', badge: 'Ecumenical 6', q: 'Does Christ have one will or two?',
+    who: 'Called by Constantine IV. It vindicated Maximus the Confessor, who had his tongue and right hand cut off for this teaching and died in exile in 662.', a: 'Two wills, divine and human, with the human will freely obeying the divine.',
+    why: 'This is Gethsemane. “Not my will, but yours” only makes sense if Jesus had a real human will to surrender. A fully human Savior needed a human will to obey where Adam disobeyed.', link: 'gethsemane', refs: ['Luke 22:42', 'Hebrews 5:7–9'] },
+  { y: 'AD 787', n: 'Nicaea II', badge: 'Ecumenical 7', q: 'Are icons idolatry?',
+    who: 'Called by Empress Irene after decades of icon-smashing (iconoclasm).', a: 'Images of Christ and the saints may be honored (veneration) but not worshiped (latria), and the honor passes to the one pictured.',
+    why: 'It’s the last council both East and West accept. Most Protestants reject its ruling on images.', refs: ['Exodus 20:4–6'] },
+  'Regional and later councils',
+  { y: 'AD 393 · 397', n: 'Hippo and Carthage', badge: 'Regional', q: 'Which books belong in the Bible?',
+    who: 'North African synods, with Augustine taking part.', a: 'They listed the 27 books of the New Testament that churches already read. Athanasius had given the same 27 in his Easter letter of 367.',
+    why: 'The councils recognized a canon that already existed in practice. They didn’t create it. The Old Testament list included books Protestants later set apart as Apocrypha.', refs: [] },
+  { y: 'AD 529', n: 'Orange', badge: 'Regional', q: 'Does faith start with us, or with God’s grace?',
+    who: 'A synod in southern France led by Caesarius of Arles.', a: 'Grace comes first. Even the beginning of faith is God’s gift, against the semi-Pelagian view.',
+    why: 'Both Luther and Calvin appealed to Augustine and this teaching a thousand years later.', refs: ['Ephesians 2:8–9', 'John 6:44'] },
+  { y: 'AD 1054', n: 'The Great Schism', badge: 'Not a council', q: 'Who has authority, and what about “and the Son”?',
+    who: 'Papal legates and Patriarch Michael Cerularius excommunicate each other in Constantinople.', a: 'The break between the Latin West and the Greek East became formal. The disputes were papal authority and the West’s addition of filioque (“and the Son”) to the Nicene Creed.',
+    why: 'The mutual excommunications were lifted in 1965, but Catholic and Orthodox churches remain separate.', refs: [] },
+  { y: 'AD 1215', n: 'Fourth Lateran', badge: 'Western', q: 'Reforming the medieval church.',
+    who: 'Called by Pope Innocent III. More than 400 bishops.', a: 'It defined transubstantiation for the Lord’s Supper and required yearly confession and communion.',
+    why: 'These were the doctrines and practices the Reformers would challenge three centuries later.', refs: [] },
+  { y: 'AD 1414–1418', n: 'Constance', badge: 'Western', q: 'Three rival popes, and the teachings of Wycliffe and Hus.',
+    who: 'Called with Emperor Sigismund’s backing.', a: 'It ended the Western Schism by deposing or accepting the resignation of all three popes and electing one. It condemned Wycliffe and burned Jan Hus in 1415, even though he had been promised safe-conduct.',
+    why: 'A council deposing popes raised the question of whether councils are above popes. Hus’s death made him a martyr to the Reformers. Luther was called “the Saxon Hus.”', link: '#reformation', refs: [] },
+  { y: 'AD 1545–1563', n: 'Trent', badge: 'Catholic', q: 'How should Rome answer the Reformation?',
+    who: 'Called by Pope Paul III. It met in three periods over eighteen years.', a: 'Scripture and tradition together are authorities, and the Vulgate is authoritative. Justification includes inner renewal and isn’t by faith alone. There are seven sacraments. The deuterocanonical books are canon. It also cracked down on abuses and founded seminaries to train priests.',
+    why: 'It defined Roman Catholicism over against Protestantism for the next 400 years.', link: '#reformation', refs: [] },
+  { y: 'AD 1618–1619', n: 'Synod of Dort', badge: 'Reformed', q: 'Answering the Remonstrants (followers of Arminius).',
+    who: 'The Dutch Reformed Church, with delegates from across Reformed Europe.', a: 'The Canons of Dort set out five points on human inability, election, atonement, grace, and perseverance.',
+    why: 'These are the “five points of Calvinism.” The TULIP acronym came much later.', refs: ['Romans 8:28–30', 'John 10:27–29'] },
+  { y: 'AD 1643–1653', n: 'Westminster Assembly', badge: 'Reformed', q: 'A common faith for the churches of England and Scotland.',
+    who: 'Called by the English Parliament during the Civil War. 121 ministers met in Westminster Abbey.', a: 'The Westminster Confession (1646) and the Larger and Shorter Catechisms. The Shorter begins, “What is the chief end of man? To glorify God and enjoy Him forever.”',
+    why: 'Presbyterian churches worldwide still use it, and Baptist and Congregational confessions adapted it.', refs: ['1 Corinthians 10:31'] },
+  { y: 'AD 1869–1870', n: 'Vatican I', badge: 'Catholic', q: 'The authority of the pope.',
+    who: 'Called by Pius IX.', a: 'It defined papal infallibility for teaching ex cathedra on faith and morals.',
+    why: 'This sharpened the divide with both Orthodox and Protestant churches.', refs: [] },
+  { y: 'AD 1962–1965', n: 'Vatican II', badge: 'Catholic', q: 'The church in the modern world.',
+    who: 'Called by John XXIII and finished under Paul VI.', a: 'It allowed the Mass in local languages, encouraged Bible reading by lay people, and opened dialogue with other Christians, whom it called “separated brethren.”',
+    why: 'It brought the biggest change in Catholic worship in centuries.', refs: [] },
+];
+
+const APOSTLES = [
+  ['Judas Iscariot', 'AD 33 · Jerusalem', 'Hanged himself after the betrayal. The priests bought a potter’s field with the silver, and it became the Field of Blood.', 's', 'Matthew and Acts', ['Matthew 27:3–10', 'Acts 1:18–19']],
+  ['James, son of Zebedee', 'AD 44 · Jerusalem', 'Killed with the sword by Herod Agrippa I. He was the first of the Twelve to die for Christ, which fulfilled Jesus’ words that he would drink the same cup.', 's', 'Acts', ['Acts 12:1–2', 'Mark 10:38–39']],
+  ['James, the Lord’s brother', 'AD 62 · Jerusalem', 'Not one of the Twelve, but called an apostle by Paul. Stoned on the high priest Ananus’ orders. Josephus records it, and Hegesippus later adds that he was thrown from the temple first.', 'h', 'Josephus, Antiquities 20.200', ['Galatians 1:19']],
+  ['Peter', 'c. AD 64–67 · Rome', 'Crucified under Nero. Jesus hinted at it: “someone else will… carry you where you don’t want to go.” Clement of Rome (c. 96) mentions his martyrdom, and Tertullian (c. 200) says he was crucified. The detail that he was crucified upside down comes from the later Acts of Peter.', 'h', '1 Clement 5; Tertullian; Eusebius', ['John 21:18–19', '2 Peter 1:14']],
+  ['Paul', 'c. AD 64–67 · Rome', 'Beheaded under Nero, the death of a Roman citizen. Around 200, a Roman named Gaius pointed to Paul’s “trophy” (memorial) on the Ostian Way.', 'h', '1 Clement 5; Eusebius 2.25', ['2 Timothy 4:6–8']],
+  ['John, son of Zebedee', 'c. AD 100 · Ephesus', 'The only one of the Twelve whom tradition says died of old age. He lived at Ephesus into Trajan’s reign. He had been exiled to Patmos earlier.', 't', 'Irenaeus; Polycrates of Ephesus', ['John 21:20–23', 'Revelation 1:9']],
+  ['Andrew', 'Patras, Greece', 'Crucified in Achaia, by tradition bound rather than nailed so he would suffer longer. The X-shaped cross, now Scotland’s flag, is a medieval addition.', 't', 'Acts of Andrew (late 2nd–3rd c.)', ['John 1:40–42']],
+  ['Thomas', 'c. AD 72 · India', 'Preached in Parthia and then India, and was killed with spears near modern Chennai. The Saint Thomas Christians of Kerala have kept this tradition for well over a thousand years.', 't', 'Acts of Thomas (3rd c.); Indian church tradition', ['John 20:24–29']],
+  ['Philip', 'Hierapolis, Asia Minor', 'Polycrates of Ephesus (c. 190) says Philip “one of the twelve” is buried at Hierapolis with his daughters. That may confuse him with Philip the evangelist, who had four prophesying daughters.', 't', 'Polycrates, in Eusebius 3.31', ['John 1:43–46', 'Acts 21:8–9']],
+  ['Bartholomew', 'Armenia or India', 'Traditions place him in India (Eusebius) or Armenia, where later accounts say he was flayed alive. Often identified with Nathanael.', 't', 'Eusebius 5.10; later legends', ['John 1:45–51']],
+  ['Matthew', 'Ethiopia or Persia', 'Accounts vary on both place and manner. One early writer, Heracleon, as quoted by Clement of Alexandria, says he died naturally.', 't', 'Various, 2nd–4th c.', ['Matthew 9:9']],
+  ['James, son of Alphaeus', 'Uncertain', 'Very little is known. Traditions are often confused with James the Lord’s brother.', 't', 'Late tradition', ['Mark 3:18']],
+  ['Jude (Thaddaeus)', 'Persia or Edessa', 'Linked with missions to Edessa and Persia, sometimes alongside Simon.', 't', 'Late tradition', ['John 14:22']],
+  ['Simon the Zealot', 'Persia', 'Most often said to have died in Persia with Jude. Some later accounts say he was sawn in two.', 't', 'Late tradition', ['Luke 6:15']],
+  ['Matthias', 'Uncertain', 'Chosen by lot to replace Judas. Traditions place his death in Jerusalem (by stoning) or in Colchis by the Black Sea.', 't', 'Late tradition', ['Acts 1:21–26']],
+];
+
+const REFORMATION = [
+  'Before Luther',
+  ['c. 1173', 'Peter Waldo', 'A merchant of Lyon gives away his wealth, has the Gospels translated into French, and sends lay preachers out two by two. The Waldensians survive persecution and later join the Reformation.', 'h', []],
+  ['1382', 'Wycliffe’s English Bible', 'John Wycliffe of Oxford calls Scripture the church’s highest authority and oversees the first complete English Bible, translated from Latin. His followers are called Lollards. In 1428 his bones are dug up and burned.', 'h', []],
+  ['1415', 'Jan Hus burned', 'The Prague preacher, influenced by Wycliffe, is burned at the Council of Constance despite a promise of safe passage.', 'h', [], '#councils'],
+  ['c. 1455', 'The Gutenberg Bible', 'Movable type makes books cheap. Within decades, a pamphlet could reach all of Germany in weeks.', 'h', []],
+  ['1516', 'Erasmus’ Greek New Testament', 'The first published Greek New Testament. Luther and Tyndale both translate from it.', 'h', []],
+  'Luther and Germany',
+  ['1517', 'The Ninety-Five Theses', '31 October. Luther, a monk and professor at Wittenberg, posts theses for debate against the sale of indulgences. They are printed and spread across Germany within weeks.', 'h', ['Romans 1:17']],
+  ['1519', 'The Leipzig Debate', 'Pushed by Johann Eck, Luther says that popes and councils can err and that Hus was right on some points.', 'h', []],
+  ['1520', 'Three treatises and a burned bull', 'Luther writes to the German nobility, on the “Babylonian captivity” of the sacraments, and on Christian freedom. On 10 December he burns the papal bull threatening him with excommunication.', 'h', ['Galatians 5:1']],
+  ['1521', 'The Diet of Worms', 'Before Emperor Charles V, Luther refuses to recant unless convinced “by Scripture and plain reason.” The famous line “Here I stand” may have been added by early printers. He is declared an outlaw and hidden in the Wartburg castle, where he translates the New Testament.', 'h', []],
+  ['1522', 'The September Testament', 'Luther’s German New Testament, translated from Greek in about eleven weeks. Thousands of copies sell within months.', 'h', []],
+  ['1525', 'Marriage, war, and the will', 'Luther marries Katharina von Bora, a former nun. The Peasants’ War ends in slaughter. He writes The Bondage of the Will against Erasmus.', 'h', []],
+  ['1529', '“Protestants,” and Marburg', 'Lutheran princes formally protest at the Diet of Speyer, which is where the name comes from. At Marburg, Luther and Zwingli agree on fourteen of fifteen points but split over the Lord’s Supper.', 'h', ['1 Corinthians 11:23–26']],
+  ['1530', 'The Augsburg Confession', 'Melanchthon’s statement of Lutheran faith is read before the emperor. It is still the Lutheran church’s main confession.', 'h', []],
+  ['1546', 'Luther dies', '18 February, at Eisleben, the town where he was born. A note in his pocket reads, “We are beggars. This is true.”', 'h', []],
+  'Switzerland and the radicals',
+  ['1519', 'Zwingli in Zurich', 'On 1 January Ulrich Zwingli begins preaching straight through Matthew, chapter by chapter. Zurich follows him into reform, guided by its city council.', 'h', []],
+  ['1525', 'The first believer’s baptisms', 'On 21 January Conrad Grebel baptizes George Blaurock in a Zurich home. The Anabaptists insist on believer’s baptism and a free church. In 1527 Felix Manz is drowned by Protestant Zurich.', 'h', ['Acts 2:38–41']],
+  ['1531', 'Zwingli killed at Kappel', 'He dies as a chaplain in battle against the Catholic cantons. Heinrich Bullinger leads Zurich for the next 44 years.', 'h', []],
+  ['1536', 'Calvin’s Institutes', 'John Calvin, a 26-year-old French exile, publishes the first edition in Basel. That summer, passing through Geneva, he is talked into staying.', 'h', []],
+  ['1541', 'Calvin returns to Geneva', 'After being expelled in 1538, he returns and builds the Genevan church order. John Knox later calls Geneva “the most perfect school of Christ.”', 'h', []],
+  ['1563', 'The Heidelberg Catechism', '“What is your only comfort in life and in death? That I am not my own, but belong… to my faithful Savior Jesus Christ.”', 'h', ['Romans 14:7–9']],
+  ['1564', 'Calvin dies', 'He is buried in an unmarked grave at his own request.', 'h', []],
+  'England and Scotland',
+  ['1526', 'Tyndale’s New Testament', 'William Tyndale translates from Greek and prints in Germany, and copies are smuggled into England in bales of cloth. Much of his wording survives in the King James Version.', 'h', []],
+  ['1534', 'The Act of Supremacy', 'Henry VIII declares himself head of the Church of England. His motives were mostly political, but the break with Rome gave reformers room to work.', 'h', []],
+  ['1536', 'Tyndale executed', 'He is strangled and burned near Brussels on 6 October. His last prayer: “Lord, open the King of England’s eyes.” Three years later Henry authorizes an English Bible largely built on Tyndale’s work.', 'h', []],
+  ['1549', 'The Book of Common Prayer', 'Thomas Cranmer gives England worship in English.', 'h', []],
+  ['1553–1558', 'Mary I', 'Nearly 300 Protestants are burned. As Latimer and Ridley die together in Oxford in 1555, Latimer tells Ridley they will “light such a candle… as I trust shall never be put out.” Cranmer follows in 1556.', 'h', []],
+  ['1560', 'Scotland, and the Geneva Bible', 'Under John Knox, the Scottish Parliament adopts the Scots Confession. English exiles in Geneva publish the Geneva Bible, the first English Bible with verse numbers and study notes. It’s the Bible of Shakespeare and the Pilgrims.', 'h', []],
+  ['1611', 'The King James Version', 'Commissioned by James I. It becomes the English Bible for 350 years.', 'h', []],
+  'The Catholic response',
+  ['1540', 'The Jesuits', 'Ignatius of Loyola’s Society of Jesus is approved. Its missionaries go to Asia and the Americas and win back much of central Europe for Rome.', 'h', []],
+  ['1545–1563', 'The Council of Trent', 'Rome defines its doctrine over against the Reformers and reforms its own clergy.', 'h', [], '#councils'],
+  'Wars and settlements',
+  ['1555', 'The Peace of Augsburg', 'Cuius regio, eius religio: each German prince chooses Lutheran or Catholic for his own territory. Reformed and Anabaptist believers are left out.', 'h', []],
+  ['1572', 'The St. Bartholomew’s Day massacre', 'Thousands of French Protestants (Huguenots) are killed in Paris and across France.', 'h', []],
+  ['1598', 'The Edict of Nantes', 'Henry IV grants the Huguenots limited toleration. Louis XIV revokes it in 1685.', 'h', []],
+  ['1618–1619', 'The Synod of Dort', 'The Reformed churches answer the Arminians.', 'h', [], '#councils'],
+  ['1618–1648', 'The Thirty Years’ War', 'A religious and political war devastates Germany. Some regions lose a third or more of their population.', 'h', []],
+  ['1646', 'The Westminster Confession', 'The confession of faith for English and Scottish Presbyterians.', 'h', [], '#councils'],
+  ['1648', 'The Peace of Westphalia', 'The wars of religion end. Reformed churches are recognized alongside Lutheran and Catholic ones, and the map of Christian Europe settles for centuries.', 'h', []],
+];
+
+// Under the Caesars: emperors as a band, events above it. [name, from, to, era, note, refs]
+const EMPERORS = [
+  ['Augustus', -5, 14, 'jc', 'Reigned 27 BC–AD 14. His census decree brings Joseph and Mary to Bethlehem.', ['Luke 2:1–5']],
+  ['Tiberius', 14, 37, 'jc', 'Jesus’ whole ministry and crucifixion fall in his reign. John the Baptist begins preaching “in the fifteenth year of Tiberius.” His face was on the denarius in Mark 12.', ['Luke 3:1', 'Mark 12:15–17']],
+  ['Caligula', 37, 41, 'jc', 'Ordered his statue set up in the Jerusalem temple, nearly sparking a revolt, but he was assassinated first. He gave Herod Agrippa I his kingdom.', []],
+  ['Claudius', 41, 54, 'jc', 'A famine in his reign brings relief from Antioch to Jerusalem, and he expels the Jews from Rome, which is how Priscilla and Aquila came to Corinth.', ['Acts 11:28', 'Acts 18:2']],
+  ['Nero', 54, 68, 'jc', 'The “Caesar” Paul appeals to. After the Great Fire of 64 he blamed Christians and executed many; Peter and Paul died in Rome under him.', ['Acts 25:11', '2 Timothy 4:6–8']],
+  ['Galba · Otho · Vitellius', 68, 69, 'fl', 'The Year of the Four Emperors: civil war after Nero’s suicide, ending when Vespasian took power.', []],
+  ['Vespasian', 69, 79, 'fl', 'The general sent to crush the Jewish revolt in 67. He left the siege to his son Titus when he became emperor.', []],
+  ['Titus', 79, 81, 'fl', 'As a general he destroyed Jerusalem and the temple in AD 70. The Arch of Titus in Rome still shows the temple menorah carried in triumph.', ['Luke 19:41–44']],
+  ['Domitian', 81, 96, 'fl', 'Demanded to be called “lord and god.” Irenaeus dates John’s exile on Patmos and the book of Revelation to the end of his reign.', ['Revelation 1:9']],
+  ['Nerva', 96, 98, 'na', 'A short reign that ended the persecution of Domitian’s last years.', []],
+  ['Trajan', 98, 117, 'na', 'Pliny the Younger wrote to him about how to try Christians (c. 112), the earliest Roman description of Christian worship. Ignatius was martyred in his reign.', []],
+  ['Hadrian', 117, 138, 'na', 'Planned a pagan city on Jerusalem’s ruins, which helped spark the Bar Kokhba revolt. Afterward Jews were barred from Jerusalem, renamed Aelia Capitolina.', []],
+  ['Antoninus Pius', 138, 161, 'na', 'Justin Martyr addressed his First Apology to him. Polycarp was burned at Smyrna in his reign.', []],
+  ['Marcus Aurelius', 161, 180, 'na', 'The philosopher-emperor. Justin was beheaded in Rome (c. 165), the Antonine Plague swept the empire, and believers were martyred at Lyon in 177.', []],
+];
+// [year label, x year, title, kind (major|rel|minor), note, refs, link]
+const ROME_EVENTS = [
+  ['4 BC', -4, 'Jesus born', 'major', 'Born in Bethlehem in the last months of Herod the Great.', ['Matthew 2:1'], 'deep-dives.html#birth'],
+  ['AD 6', 6, 'Revolt of Judas the Galilean', 'rel', 'He led a tax revolt against Rome’s census of Judea. Gamaliel mentions him in Acts.', ['Acts 5:37']],
+  ['AD 26', 26, 'Pilate’s standards', 'minor', 'Pilate brought army standards bearing Caesar’s image into Jerusalem by night. Crowds lay down and bared their necks rather than allow it, and Pilate backed down (Josephus).', []],
+  ['AD 33', 33, 'Jesus crucified', 'major', 'Friday 3 April AD 33, under Pontius Pilate.', ['Luke 23:1–25'], 'deep-dives.html#cross'],
+  ['c. AD 35', 35, 'Paul converted', 'rel', 'The persecutor meets the risen Jesus on the Damascus road.', ['Acts 9:1–19'], 'deep-dives.html#damascus'],
+  ['AD 40', 40, 'Caligula’s statue', 'minor', 'Caligula orders his statue placed in the temple. The governor Petronius stalls, and the emperor dies before it happens.', []],
+  ['c. AD 45', 45, 'Revolt of Theudas', 'rel', 'A man who promised to part the Jordan, killed by Roman cavalry. Gamaliel mentions a Theudas in Acts 5; whether Josephus means the same man is debated.', ['Acts 5:36']],
+  ['AD 49', 49, 'Jews expelled from Rome', 'rel', 'Suetonius says Claudius expelled the Jews over riots “at the instigation of Chrestus,” probably disputes about Christ.', ['Acts 18:2']],
+  ['c. AD 55', 55, 'Revolt of “the Egyptian”', 'rel', 'A false prophet who led followers to the Mount of Olives. The Roman commander mistakes Paul for him.', ['Acts 21:38']],
+  ['AD 62', 62, 'James stoned', 'rel', 'James, the Lord’s brother, is executed in Jerusalem on the high priest’s orders (Josephus).', [], 'church-history.html#apostles'],
+  ['AD 64', 64, 'Great Fire of Rome', 'rel', 'Most of Rome burns. Tacitus says Nero blamed the Christians and had them crucified, burned, and thrown to dogs.', []],
+  ['c. AD 64–67', 66, 'Peter and Paul die', 'rel', 'Both apostles are executed in Rome under Nero, Peter by crucifixion and Paul by the sword.', ['2 Peter 1:14', '2 Timothy 4:6'], 'church-history.html#apostles'],
+  ['AD 66–73', 66.5, 'First Jewish War', 'major', 'Judea revolts against Rome. Vespasian, then Titus, crushes it.', ['Luke 21:20–24']],
+  ['c. AD 69', 69, 'Polycarp born', 'minor', 'The future bishop of Smyrna, a disciple of the apostle John.', [], 'church-history.html#church'],
+  ['AD 70', 70, 'Jerusalem destroyed', 'major', 'Titus burns the city and the temple, as Jesus had foretold.', ['Mark 13:1–2'], 'church-history.html#church'],
+  ['AD 73/74', 73.5, 'Masada falls', 'rel', 'The last rebel fortress falls. Scrolls of Psalms, Leviticus, and Ezekiel were later found there.', [], 'about-the-bible.html#scrolls'],
+  ['c. AD 95', 95, 'Revelation written', 'rel', 'John, exiled on Patmos, writes to seven churches under pressure to honor Caesar as lord.', ['Revelation 1:9–11'], 'about-the-bible.html#nt'],
+  ['c. AD 100', 100, 'Justin Martyr born', 'minor', 'A philosopher who became Christianity’s great early defender.', []],
+  ['c. AD 110', 110, 'Ignatius martyred', 'minor', 'Bishop of Antioch, taken to Rome and thrown to beasts. On the way he wrote seven letters to churches.', []],
+  ['AD 115–117', 116, 'Kitos War', 'major', 'Jewish revolts across Egypt, Cyrene, Cyprus, and Mesopotamia, crushed under Trajan.', []],
+  ['AD 132–135', 133, 'Bar Kokhba revolt', 'major', 'The second Jewish war. Refugees hid in caves near the Dead Sea, leaving letters and scrolls.', [], 'about-the-bible.html#scrolls'],
+  ['AD 144', 144, 'Marcion rejected', 'rel', 'The church in Rome expels Marcion, who rejected the Old Testament and cut the New Testament down to one edited Gospel and ten letters.', [], 'about-the-bible.html#gospels'],
+  ['c. AD 155', 155, 'Polycarp martyred', 'minor', '“Eighty-six years I have served Him, and He has done me no wrong.”', [], 'church-history.html#church'],
+  ['c. AD 165', 165, 'Justin martyred', 'minor', 'Beheaded in Rome with six companions.', []],
+  ['AD 165–180', 170, 'Antonine Plague', 'rel', 'A pandemic kills millions. Christians become known for nursing the sick, their own and others.', []],
+];
+function caesars() {
+  const L = 30, W = 1050, X = y => L + (y + 5) / 187 * W, BAND = 380;
+  const EK = { major: 'Major events', rel: 'Relevant events', minor: 'Minor but relevant' };
+  EMPERORS.forEach(([n, f, t, , d, r]) => POP['emp-' + n] = { k: `${f < 0 ? '27 BC' : 'AD ' + f}–${t}`, t: n, d, refs: r });
+  ROME_EVENTS.forEach(([yl, , t, k, d, r, link]) => POP['rev-' + t] = { k: `${EK[k]} · ${yl}`, t, d, refs: r, go: link ? [[link, link.includes('deep-dives') ? 'Read the deep dive' : 'See it in context']] : [] });
+  let svg = EMPERORS.map(([n, f, t, era]) => { const x = X(f) + 1, w = X(t) - X(f) - 2, short = w < 46; return `<g class="emp e-${era}" data-pop="emp-${n}"><rect x="${x}" y="${BAND}" width="${w}" height="34" rx="2"/>${short ? '' : `<text x="${x + 6}" y="${BAND + 22}">${n.toUpperCase()}</text>`}</g>`; }).join('');
+  for (let y = 0; y <= 180; y += 10) svg += `<line x1="${X(y)}" x2="${X(y)}" y1="${BAND + 38}" y2="${BAND + 50}" stroke="var(--rule-strong)"/><text x="${X(y)}" y="${BAND + 66}" text-anchor="middle" class="tick">${y === 0 ? '1' : y}</text>`;
+  const lanes = [];
+  let stems = '', labels = '';
+  ROME_EVENTS.forEach(([yl, y, t, k]) => {
+    const x = X(y), w = Math.max(t.length * 6.6, yl.length * 6) + 12;
+    let lane = 0;
+    while ((lanes[lane] || []).some(([a, b]) => !(x > b + 4 || x + w < a - 4))) lane++;
+    (lanes[lane] = lanes[lane] || []).push([x, x + w]);
+    const ly = BAND - 24 - lane * 40;
+    stems += `<g class="rev k-${k}"><line x1="${x}" x2="${x}" y1="${ly + 4}" y2="${BAND}"/></g>`;
+    labels += `<g class="rev k-${k}" data-pop="rev-${t}"><rect class="hit" x="${x - 6}" y="${ly - 12}" width="${w}" height="30" fill="transparent"/><circle cx="${x}" cy="${ly + 4}" r="4"/><text x="${x + 7}" y="${ly}">${t.toUpperCase()}</text><text class="yl" x="${x + 7}" y="${ly + 13}">${yl}</text></g>`;
+  });
+  svg = stems + svg + labels;
+  const top = BAND - 40 - lanes.length * 40;
+  return `<div class="legend"><span style="--c:var(--ink)"><i></i>Major events</span><span style="--c:var(--ev-scripture)"><i></i>Relevant events</span><span style="--c:var(--gold)"><i></i>Minor but relevant</span><span style="--c:#4FA3D9"><i></i>Julio-Claudians</span><span style="--c:#2E5E8E"><i></i>Flavians</span><span style="--c:#3A3F4E"><i></i>Nerva–Antonines</span></div>
+    <div class="figure scroll-x caesars"><svg viewBox="0 ${top} 1100 ${BAND + 76 - top}" role="group">${svg}</svg></div>
+    <p class="hint">Hover an emperor or an event for details. Click to keep it open and follow the link.</p>
+    <aside class="note g"><span class="lab">Between the lines · Inference</span><p>Every emperor on this band was hailed as “lord,” “savior,” and “son of god” on coins and inscriptions. When the first Christians said “Jesus is Lord,” the people around them heard a claim about who really rules the world.</p></aside>
+    ${huffCredit('“Early Church Events Timeline”', 'Jesus’ birth, death, and Paul’s conversion are set to this study’s chronology, and a few events are added (Claudius’ expulsion, James, Revelation, Justin’s death).')}`;
+}
+
+const TABS = [
+  ['paul', 'Paul’s ministry', 'Paul’s ministry', 'c. AD 5–67', 'From a Pharisee in Tarsus to a prisoner in Rome. This combines Acts and Paul’s letters into one sequence, anchored by Gallio’s term in Corinth.', () => timeline(PAUL)],
+  ['church', 'The early church', 'The early church', 'AD 33–325', 'From Pentecost to Nicaea: three centuries of witness, persecution, and growth, from the upper room to the emperor’s court.', () => timeline(CHURCH)],
+  ['caesars', 'Under the Caesars', 'Under the Caesars', 'AD 1–180', 'The early church grew up under fourteen emperors. Here are the events that shaped its world, from Herod’s last year to the Antonine Plague.', caesars],
+  ['apostles', 'Deaths of the apostles', 'How the apostles died', 'AD 33–c. 100', 'Scripture records the deaths of only two of the Twelve, Judas and James. Beyond that we rely on early writers and later tradition, and the labels below show which is which.', apostles],
+  ['councils', 'Church councils', 'The church councils', 'AD 49–1965', 'When the church disagreed about something central, it met to decide. Open any council to see the question it faced, the answer it gave, and why it still matters.', councils],
+  ['reformation', 'The Reformation', 'The Reformation', '1170s–1648', 'Four centuries of reform, from Waldo’s lay preachers to the Peace of Westphalia. The movement turned on one question: what has final authority, Scripture or the church?', reformation],
+];
+
+const refs = rs => rs.length ? `<div class="refs">${rs.map(r => `<a class="ref" href="${bible(r)}">${r}</a>`).join('')}</div>` : '';
+const more = l => !l ? '' : l.startsWith('#') ? ` <a class="more" href="${l}">See ${TABS.find(t => '#' + t[0] === l)[1].toLowerCase()} →</a>` : ` <a class="more" href="deep-dives.html#${l}">Deep dive →</a>`;
+
+function timeline(rows) {
+  return rows.map(r => typeof r === 'string' ? `<div class="era"><h3>${r}</h3></div>` :
+    `<div class="item k-${r[3]}"><div class="when">${r[0]}</div><div class="body"><span class="src">${K[r[3]]}</span><h4>${r[1]}</h4><p>${r[2]}${more(r[5])}</p>${refs(r[4])}</div></div>`).join('');
+}
+
+function apostles() {
+  const count = k => APOSTLES.filter(a => a[3] === k).length;
+  return `<div class="cards">${APOSTLES.map(([n, when, d, k, src, rs]) => `<div class="card k-${k}">
+    <span class="pill">${K[k]}</span><h3>${n}</h3><div class="meta">${when}</div><p>${d}</p>
+    <dl><div><dt>Earliest source</dt><dd>${src}</dd></div></dl>${refs(rs)}</div>`).join('')}</div>
+    <aside class="note g"><span class="lab">Between the lines · Inference</span><p>Of these ${APOSTLES.length}, Scripture settles ${count('s')}, and the historical record adds ${count('h')} more. The others depend on tradition, some of it early and much of it late. What we can say firmly: every early source assumes the apostles died for what they said they had seen, and none says any of them took it back. People don’t usually die for something they know they made up.</p></aside>`;
+}
+
+function councils() {
+  let html = `<div class="councils">`;
+  for (const c of COUNCILS) {
+    if (typeof c === 'string') { html += `</div><div class="era" style="grid-template-columns:1fr;padding-left:0"><h3 style="grid-column:1">${c}</h3></div><div class="councils">`; continue; }
+    const eco = c.badge.startsWith('Ecumenical');
+    html += `<details class="council"><summary><span class="yr">${c.y}</span><span><span class="badge${eco ? ' eco' : ''}">${c.badge}</span><strong>${c.n}</strong><span class="q">${c.q}</span></span><span class="chev">Details</span></summary>
+      <dl class="council-body"><div><dt>Who and where</dt><dd>${c.who}</dd></div><div><dt>The answer</dt><dd>${c.a}</dd></div>
+      <div class="wide"><dt>Why it matters</dt><dd>${c.why}${more(c.link)}</dd></div>
+      ${c.myth ? `<div class="wide"><dt>A common myth</dt><dd>${c.myth}</dd></div>` : ''}${c.refs.length ? `<div class="wide">${refs(c.refs)}</div>` : ''}</dl></details>`;
+  }
+  html += `</div>
+  <section class="sub"><h2>Who accepts which councils?</h2>
+  <p style="color:var(--muted);max-width:68ch">The first seven are called “ecumenical,” meaning councils of the whole church. Not every tradition accepts all seven.</p>
+  <div class="table-wrap"><table><thead><tr><th>Tradition</th><th>Nicaea I–Constantinople I</th><th>Ephesus</th><th>Chalcedon</th><th>5th–6th</th><th>Nicaea II</th></tr></thead><tbody>
+    <tr><td>Roman Catholic</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+    <tr><td>Eastern Orthodox</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+    <tr><td>Most Protestants</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td>Generally</td><td class="n">No (on images)</td></tr>
+    <tr><td>Oriental Orthodox (Coptic, Armenian, Ethiopian)</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Church of the East (Assyrian)</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+  </tbody></table></div>
+  <aside class="note g"><span class="lab">Between the lines · Inference</span><p>Protestants accept the early creeds because they hold that those creeds faithfully summarize Scripture, not because a council said so. Luther made this exact argument at Leipzig in 1519: councils can err, Scripture can’t. That’s why Protestants keep Nicaea’s answer about Christ but test Nicaea II’s ruling on images against the Bible.</p></aside></section>`;
+  return html;
+}
+
+function reformation() {
+  return `<section class="sub" style="padding-top:16px"><h2>The five “solas”</h2>
+    <p style="color:var(--muted);max-width:68ch">Later summaries of what the Reformers agreed on. Each one answers the question “by what authority, and how are we saved?”</p>
+    <div class="solas">
+      <div><b>Sola Scriptura</b><span>Scripture alone is the final authority over the church.</span></div>
+      <div><b>Sola gratia</b><span>We are saved by grace alone, not by merit.</span></div>
+      <div><b>Sola fide</b><span>We are justified through faith alone, not through works.</span></div>
+      <div><b>Solus Christus</b><span>Christ alone is mediator, without saints or priests in between.</span></div>
+      <div><b>Soli Deo gloria</b><span>All of life is for the glory of God alone.</span></div>
+    </div></section>` + timeline(REFORMATION) +
+    `<aside class="note g"><span class="lab">Between the lines · Inference</span><p>Look at how often the story turns on a Bible in the common language: Waldo’s French Gospels, Wycliffe’s English, Luther’s German, Tyndale’s smuggled New Testaments, and the Geneva Bible. The printing press turned a quarrel among scholars into a movement of ordinary people who could now check the preacher against the text.</p></aside>`;
+}
+
+function render() {
+  const id = location.hash.slice(1);
+  const tab = TABS.find(t => t[0] === id) || TABS[0];
+  document.getElementById('tabs').innerHTML = TABS.map(t => `<a href="#${t[0]}"${t === tab ? ' aria-current="page"' : ''}>${t[1]}</a>`).join('');
+  document.getElementById('panel').innerHTML = `<div class="panel-head"><div class="eyebrow">${tab[3]}</div><h2>${tab[2]}</h2><p>${tab[4]}</p>${['councils', 'caesars'].includes(tab[0]) ? '' : KEY}</div>${tab[5]()}`;
+  kitPopsReady();
+  document.title = tab[2] + ' · Church History';
+  const cur = document.querySelector('.tabs [aria-current]');
+  if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { hidePop(true); render(); window.scrollTo(0, document.querySelector('.tabs').offsetTop); });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<title>Bible Study Brand Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* Layout: a long brand board. Diagnosis, then three direction plates (specimens in their own colors), then the recommended system. */
+:root{
+  --bg:#ECEBE6; --surface:#F6F5F1; --fg:#1D2230; --muted:#5E6270; --rule:#CFCDC4;
+  --accent:#B3203A; --link:#2E5E8E;
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13162A; --surface:#1B1F33; --fg:#E8E7E1; --muted:#A3A6B4; --rule:#2F3450;
+  --accent:#E8586E; --link:#86B2DE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13162A; --surface:#1B1F33; --fg:#E8E7E1; --muted:#A3A6B4; --rule:#2F3450;
+  --accent:#E8586E; --link:#86B2DE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:72px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0;max-width:66ch}
+a{color:var(--link)}
+.label{font:600 12px/1.4 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ref{font:500 13px var(--f-mono);color:var(--accent)}
+code,pre{font-family:var(--f-mono)}
+
+/* masthead */
+.mast{padding-top:56px;display:grid;gap:20px;border-bottom:1px solid var(--rule);padding-bottom:40px}
+.mast .lede{font-size:19px;color:var(--muted)}
+.mast .thread{display:block;width:100%;max-width:520px;height:28px}
+
+/* findings */
+.findings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.findings > div{display:grid;gap:16px;align-content:start;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:14px 8px 12px 0;display:grid;gap:2px}
+.facts b{font:400 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+ul.plain{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ul.plain li{padding-left:20px;position:relative;max-width:62ch}
+ul.plain li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--accent)}
+.old{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.old i{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);display:block}
+
+/* direction plates */
+.dirs{display:grid;gap:40px}
+.plate{border-radius:6px;overflow:hidden;background:var(--p-bg);color:var(--p-fg);
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.plate .info{padding:36px;display:grid;gap:22px;align-content:start;min-width:0}
+.plate .eyebrow{font:600 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--p-muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.plate .pick{background:var(--p-accent);color:var(--p-on-accent);padding:5px 9px;border-radius:2px;letter-spacing:.12em}
+.plate h2{font-family:var(--p-display);color:var(--p-fg)}
+.plate .thesis{font-size:18px;color:var(--p-fg)}
+.plate .why{font-size:15px;color:var(--p-muted)}
+.lockup{display:flex;align-items:center;gap:16px}
+.lockup svg{width:64px;height:64px;flex-shrink:0}
+.lockup .wm{font-family:var(--p-display);font-size:30px;line-height:1;color:var(--p-fg)}
+.lockup .wm small{display:block;font:600 10px/1 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--p-muted);margin-top:9px}
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw{display:grid;gap:6px;font-size:11px;line-height:1.25;color:var(--p-muted);min-width:0}
+.sw i{display:block;aspect-ratio:1/1.15;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25);max-width:100%}
+.sw b{display:block;color:var(--p-fg);font-weight:700}
+.sw code{font-size:10.5px}
+.typespec{display:grid;gap:4px;border-top:1px solid var(--p-rule);padding-top:16px}
+.typespec .big{font-family:var(--p-display);font-size:34px;line-height:1.1;color:var(--p-fg)}
+.typespec .small{font-size:13px;color:var(--p-muted)}
+
+/* app mockup inside each plate */
+.stage{background:var(--p-stage);padding:28px;display:grid;align-content:center;min-width:0}
+.app{background:var(--a-bg);color:var(--a-fg);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);font-size:13px}
+.app header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--a-rule);flex-wrap:wrap}
+.app header svg{width:26px;height:26px}
+.app header .nm{font-family:var(--p-display);font-size:17px;margin-right:auto}
+.app nav{display:flex;gap:14px;color:var(--a-muted);font-size:12px}
+.app nav .on{color:var(--a-fg);box-shadow:inset 0 -2px var(--a-accent);padding-bottom:2px}
+.app .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.app .map{background:var(--a-sea);min-height:220px;position:relative}
+.app .map svg{display:block;width:100%;height:100%}
+.app .panel{padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.app .kick{font:700 10px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--a-muted)}
+.app .who{font-family:var(--p-display);font-size:26px;line-height:1.05}
+.app .chip{justify-self:start;font-size:10.5px;padding:3px 8px;border-radius:2px;background:var(--a-chip);color:var(--a-chip-fg)}
+.app blockquote{margin:2px 0;padding-left:10px;border-left:2px solid var(--a-accent);font-family:var(--p-display);font-style:italic;font-size:16px;line-height:1.35}
+.app .r{font:500 11.5px var(--f-mono);color:var(--a-accent)}
+.app .btn{justify-self:start;margin-top:4px;font-size:11.5px;padding:6px 10px;border-radius:3px;background:var(--a-accent);color:var(--a-on-accent)}
+
+/* recommendation */
+.rec{display:grid;gap:36px}
+.rec-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.rec-grid > div{display:grid;gap:16px;align-content:start;min-width:0}
+.marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border-radius:4px;padding:26px 20px;display:flex;align-items:center;gap:14px;min-width:0}
+.tile svg{width:44px;height:44px;flex-shrink:0}
+.tile .wm{font:400 24px/1 var(--f-display)}
+.tile.light{background:#E8E8E3;color:#1D2230;border:1px solid var(--rule)}
+.tile.dark{background:#1D2230;color:#E8E8E3}
+.sizes{display:flex;align-items:end;gap:20px;padding:18px 20px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);flex-wrap:wrap}
+.sizes figure{margin:0;display:grid;gap:6px;justify-items:center;font-size:11px;color:var(--muted)}
+.evid{display:grid;gap:10px}
+.evid div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.evid span.c{font-size:12px;padding:4px 9px;border-radius:2px;justify-self:start}
+.evid p{font-size:14px;color:var(--muted)}
+pre{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.65}
+.copy{justify-self:start;font:600 13px var(--f-body);border:1px solid var(--rule);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:3px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:12px}
+ol.steps li{max-width:68ch;padding-left:4px}
+ol.steps li::marker{font:500 14px var(--f-mono);color:var(--accent)}
+.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule);padding-top:24px}
+.roadmap div{display:grid;gap:8px;align-content:start;min-width:0}
+.roadmap p{font-size:14.5px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  .findings,.rec-grid,.plate{grid-template-columns:minmax(0,1fr)}
+  .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .plate .info,.stage{padding:22px}
+  .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app .body{grid-template-columns:minmax(0,1fr)}
+  .roadmap,.marks{grid-template-columns:minmax(0,1fr)}
+  .evid div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .app nav{display:none}
+}
+</style>
+
+<div class="wrap">
+
+<section class="mast">
+  <div class="label">Brand direction · October 2026</div>
+  <h1>Bible Study, given a name and a thread to follow.</h1>
+  <p class="lede">You have a working atlas of Scripture with a map, a timeline, profiles, sources, and a teaching mode. Its look and name are still generic. Below are three directions, then the one I recommend, worked out far enough to apply to the app.</p>
+  <svg class="thread" viewBox="0 0 520 28" aria-hidden="true"><path d="M2 14 C 60 2, 90 26, 150 14 S 240 2, 300 14 S 400 26, 460 12 C 480 7, 500 10, 516 18" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="14" r="4.5" fill="var(--fg)"/><circle cx="300" cy="14" r="4.5" fill="var(--fg)"/><circle cx="460" cy="12" r="4.5" fill="var(--fg)"/></svg>
+</section>
+
+<section class="findings">
+  <div>
+    <div class="label">What's in the folder</div>
+    <h2>A study tool that already has a point of view.</h2>
+    <p>One HTML app with no dependencies that works offline. It covers Genesis through the early church in 10 eras. The New Testament has the deepest coverage. Every summary links to a CSB passage, and every claim is labeled as biblical account, historical report, or later tradition.</p>
+    <div class="facts">
+      <div><b>51</b><span>people</span></div>
+      <div><b>92</b><span>events</span></div>
+      <div><b>77</b><span>places</span></div>
+      <div><b>23</b><span>sources</span></div>
+      <div><b>10</b><span>eras</span></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">Views: Atlas (map with journeys, AD 30 regions, Herod's kingdom, AD 200 provinces), Timeline, People, Sources, and a Present mode for teaching.</p>
+  </div>
+  <div>
+    <div class="label">What holds it back</div>
+    <ul class="plain">
+      <li><b>The name is a category, not a brand.</b> "Bible Study" can't be searched for, remembered, or told apart from a thousand church pages.</li>
+      <li><b>The look is the default "heritage" style.</b> Cream paper, Georgia, forest green, gold, and rust read as old-fashioned rather than trustworthy. They also look like many AI-generated templates right now.</li>
+      <li><b>The "B" seal says nothing.</b> It's a letter in an arch with no link to maps, story, or Scripture.</li>
+      <li><b>The colors have no system.</b> There are 176 hard-coded hex values across <code>style.css</code> and <code>atlas.css</code>, and the source and built versions have drifted apart (green accents in source, rust in the build).</li>
+    </ul>
+    <div class="old" aria-label="Current palette">
+      <i style="background:#f5efdf"></i><i style="background:#302e23"></i><i style="background:#3d503e"></i><i style="background:#a28043"></i><i style="background:#934e3c"></i>
+      <span class="label" style="margin-left:4px">Current palette</span>
+    </div>
+  </div>
+</section>
+
+<section class="dirs" id="dirs" aria-label="Three directions"></section>
+
+<section class="rec" id="rec">
+  <div style="display:grid;gap:14px">
+    <div class="label">Recommendation</div>
+    <h2>Go with Scarlet Thread.</h2>
+    <p>Scarlet Thread is the only direction where the name, the mark, and the product say the same thing. The app's core move is connecting a person to places to events to sources, and the thread is that connection made visible. The idea is familiar to Bible teachers: Rahab's scarlet cord (<span class="ref">Joshua 2:18</span>) is the classic picture of redemption running through the whole story. It also builds on the tagline you already have, "One unfolding story."</p>
+  </div>
+
+  <div class="rec-grid">
+    <div>
+      <h3>The mark</h3>
+      <p style="font-size:15px;color:var(--muted)">A cross with a single thread woven through it, passing over the upright and under nothing else. It works as a one-color stamp and stays legible at favicon size.</p>
+      <div class="marks">
+        <div class="tile light"><svg viewBox="0 0 64 64" data-mark="thread-light"></svg><span class="wm">Scarlet Thread</span></div>
+        <div class="tile dark"><svg viewBox="0 0 64 64" data-mark="thread-dark"></svg><span class="wm">Scarlet Thread</span></div>
+      </div>
+      <div class="sizes" aria-label="Mark at small sizes">
+        <figure><svg width="64" height="64" viewBox="0 0 64 64" data-mark="thread-icon"></svg>64</figure>
+        <figure><svg width="32" height="32" viewBox="0 0 64 64" data-mark="thread-icon"></svg>32</figure>
+        <figure><svg width="16" height="16" viewBox="0 0 64 64" data-mark="thread-icon"></svg>16</figure>
+        <figure><svg width="48" height="48" viewBox="0 0 64 64" data-mark="thread-light"></svg>Line, no tile</figure>
+      </div>
+    </div>
+    <div>
+      <h3>Evidence colors</h3>
+      <p style="font-size:15px;color:var(--muted)">Your evidence labels are the most distinctive thing in the app, so they get their own colors and are never decoration. Scarlet stays reserved for the thread itself, which covers routes, selection, and the primary action.</p>
+      <div class="evid">
+        <div><span class="c" style="background:#DCE6F0;color:#1F4468">Biblical account</span><p>Tekhelet blue, the color of the tassels in Numbers 15:38. It marks Scripture as the anchor.</p></div>
+        <div><span class="c" style="background:#ECE3CC;color:#6B521C">Historical report</span><p>Ochre, like stone and clay. Josephus, Tacitus, inscriptions.</p></div>
+        <div><span class="c" style="background:#E6E1EA;color:#56456A">Later tradition</span><p>Muted purple, deliberately quieter, for traditions about apostles' deaths and burial sites.</p></div>
+        <div><span class="c" style="background:#E3E5DA;color:#4C5236">Commentary</span><p>Olive, for interpretation from teachers.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;gap:12px">
+    <h3>Tokens for the app</h3>
+    <p style="font-size:15px;color:var(--muted)">These replace the current <code>:root</code> block in <code>source/style.css</code>. Mapping the 176 loose hex values onto them is the first piece of implementation.</p>
+<pre id="tokens">:root{
+  /* surfaces */
+  --paper:#E8E8E3;      /* limestone: cool, not cream        */
+  --surface:#F4F4F0;    /* panels, cards                      */
+  --ink:#1D2230;        /* indigo night: text, mark upright   */
+  --muted:#5E6270;
+  --rule:#CFCDC4;
+  /* the thread */
+  --thread:#B3203A;     /* cochineal scarlet: routes, selection, primary */
+  --thread-soft:#F2D9DD;
+  /* the map */
+  --sea:#BFD0DD;   --land:#DCDCCF;   --land-line:#9A9C86;
+  /* evidence */
+  --ev-scripture:#2E5E8E;  --ev-history:#A07A2C;
+  --ev-tradition:#6E5A86;  --ev-commentary:#6E7350;
+  /* type */
+  --font-title:"Newsreader",Georgia,serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --font-ref:"IBM Plex Mono",ui-monospace,monospace;
+}
+/* Present mode and dark theme */
+[data-theme="dark"],.slides{
+  --paper:#13162A; --surface:#1B1F33; --ink:#E8E7E1; --muted:#A3A6B4;
+  --rule:#2F3450;  --thread:#E8586E;  --sea:#1E2C44; --land:#262B3F;
+}</pre>
+    <button class="copy" id="copy" type="button">Copy tokens</button>
+  </div>
+
+  <div style="display:grid;gap:14px">
+    <h3>Why these typefaces</h3>
+    <p style="font-size:15px;color:var(--muted)"><b style="color:var(--fg)">Newsreader</b> is a text serif with optical sizes. It has the gravity Georgia was standing in for, and its italic suits CSB quotations. <b style="color:var(--fg)">Atkinson Hyperlegible</b> was designed by the Braille Institute for low-vision readers, which matters for study notes and for slides projected in a church hall. <b style="color:var(--fg)">IBM Plex Mono</b> is used only for references like <span class="ref">Acts 17:16–34</span>, so chapter and verse read as precise data.</p>
+  </div>
+
+  <div style="display:grid;gap:14px">
+    <h3>Product direction</h3>
+    <p style="font-size:15px;color:var(--muted)">The positioning in one line: <b style="color:var(--fg)">a map-first study companion for people who teach the Bible.</b> It's for small-group leaders and Sunday school teachers who need to see where it happened, who was there, and what the evidence is, then stand up and teach it. The next four features follow the thread idea.</p>
+    <div class="roadmap">
+      <div><span class="ref">Next</span><h3>Threads</h3><p>Let a teacher pick events in order and save them as a named thread, such as "Paul in Philippi." That thread becomes a Present deck and a shareable link. Present mode already does half of this.</p></div>
+      <div><span class="ref">Next</span><h3>Evidence filter</h3><p>Make the four evidence colors a filter on the map and timeline, so you can show "only what Scripture says" and then "what history adds."</p></div>
+      <div><span class="ref">Then</span><h3>Old Testament depth</h3><p>Bring the patriarchs, the exodus, and the kingdom up to the depth of the NT profiles, with journeys and border layers. The thread metaphor needs both testaments.</p></div>
+      <div><span class="ref">Then</span><h3>Phone-first atlas</h3><p>Teachers prepare on laptops, but groups follow along on phones. Treat the bottom-sheet detail view as a primary layout, not a fallback.</p></div>
+    </div>
+  </div>
+
+  <div style="display:grid;gap:12px">
+    <h3>Applying it</h3>
+    <ol class="steps">
+      <li>Decide on the name. If you'd rather keep "Bible Study," the mark and palette still work, with "An atlas of Scripture" as the descriptor.</li>
+      <li>Consolidate colors into the tokens above in both <code>style.css</code> and <code>atlas.css</code>, then rebuild <code>Bible-Study.html</code> from <code>source/</code> so the two stop drifting apart.</li>
+      <li>Replace the "B" seal in the header with the mark, and add it as an SVG favicon.</li>
+      <li>Restyle map routes and the selected marker in thread scarlet, and move the evidence badges to their new colors.</li>
+      <li>Give Present mode the dark palette so slides read well on a projector.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>The three directions are concepts for comparison. The colors in the mockups are the proposed palettes, not your current app. The CSB quotation is from John 1:14, as used in the app.</footer>
+</div>
+
+<script>
+const MARKS={
+  thread:(c)=>`<rect x="29" y="6" width="6" height="52" rx="1.5" fill="${c.ink}"/>
+    <path d="M6 27 C 14 19, 22 33, 32 25 S 48 18, 55 26 C 58 30, 56 36, 52 38" fill="none" stroke="${c.bg}" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M6 27 C 14 19, 22 33, 32 25 S 48 18, 55 26 C 58 30, 56 36, 52 38" fill="none" stroke="${c.thread}" stroke-width="4" stroke-linecap="round"/>`,
+  weave:(c)=>{const g=1.6;return `
+    <rect x="6" y="16" width="52" height="11" fill="${c.h1}"/><rect x="6" y="37" width="52" height="11" fill="${c.h2}"/>
+    <rect x="16" y="6" width="11" height="52" fill="${c.v1}" stroke="${c.bg}" stroke-width="${g}"/>
+    <rect x="37" y="6" width="11" height="52" fill="${c.v2}" stroke="${c.bg}" stroke-width="${g}"/>
+    <rect x="35.4" y="16" width="14.2" height="11" fill="${c.h1}"/><rect x="35.4" y="16" width="14.2" height="11" fill="none" stroke="${c.bg}" stroke-width="${g}" stroke-dasharray="14.2 11"/>
+    <rect x="14.4" y="37" width="14.2" height="11" fill="${c.h2}"/><rect x="14.4" y="37" width="14.2" height="11" fill="none" stroke="${c.bg}" stroke-width="${g}" stroke-dasharray="14.2 11"/>`},
+  milestone:(c)=>`<path d="M17 58 V25 A15 15 0 0 1 47 25 V58 Z" fill="none" stroke="${c.ink}" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="12" y1="58" x2="52" y2="58" stroke="${c.ink}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M24 51 C 26 42, 38 44, 38 35 S 32 27, 34 22" fill="none" stroke="${c.road}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5.5"/>
+    <circle cx="34" cy="21" r="3.6" fill="${c.road}"/><circle cx="24" cy="51" r="2.6" fill="${c.ink}"/>`
+};
+
+const DIRS=[
+ {id:'thread',name:'Scarlet Thread',tag:'An atlas of Scripture',pick:true,
+  thesis:'One thread runs from Genesis to Revelation. This app draws it across a map.',
+  why:'A rename built on the app\'s real function, which is connecting people, places, events, and evidence. Cool limestone and indigo ink replace cream. Cochineal scarlet is used sparingly, only for the thread: routes, selection, and the primary action. Calm enough for study and distinctive enough to remember.',
+  display:'"Newsreader", Georgia, serif', typeName:'Newsreader + Atkinson Hyperlegible + Plex Mono',
+  p:{bg:'#E8E8E3',fg:'#1D2230',muted:'#5E6270',rule:'#CFCDC4',accent:'#B3203A',onAccent:'#FFFFFF',stage:'#D9D9D2'},
+  a:{bg:'#F4F4F0',fg:'#1D2230',muted:'#6A6E7B',rule:'#DCDBD4',accent:'#B3203A',onAccent:'#fff',sea:'#BFD0DD',land:'#DCDCCF',landLine:'#9A9C86',chip:'#DCE6F0',chipFg:'#1F4468',route:'#B3203A',dot:'#1D2230',label:'#1D2230'},
+  mark:'thread', mc:{ink:'#1D2230',thread:'#B3203A',bg:'#F4F4F0'}, mcPlate:{ink:'#1D2230',thread:'#B3203A',bg:'#E8E8E3'},
+  sw:[['Limestone','#E8E8E3','paper'],['Indigo ink','#1D2230','text'],['Cochineal','#B3203A','the thread'],['Tekhelet','#2E5E8E','Scripture'],['Ochre','#A07A2C','history'],['Olive','#6E7350','land']]},
+ {id:'weave',name:'Woven',tag:'Blue, purple, and scarlet',
+  thesis:'Use the colors God specified for the tabernacle as the palette.',
+  why:'Exodus 26:1 names the curtains\' fine linen with blue, purple, and scarlet yarn. A dark, jewel-toned look that is very strong in Present mode on a projector. The risk is that it feels ceremonial and heavy for everyday study, and the dark interface makes map reading harder.',
+  display:'"Libre Caslon Display", Georgia, serif', typeName:'Libre Caslon Display + Atkinson Hyperlegible',
+  p:{bg:'#17142A',fg:'#EEE7D6',muted:'#ADA6BE',rule:'#3A3352',accent:'#C89B3C',onAccent:'#17142A',stage:'#0F0D1C'},
+  a:{bg:'#1F1B33',fg:'#EEE7D6',muted:'#ADA6BE',rule:'#3A3352',accent:'#C89B3C',onAccent:'#17142A',sea:'#1B2C52',land:'#2A2540',landLine:'#5B5278',chip:'#2F4F86',chipFg:'#E6EEFA',route:'#D64458',dot:'#EEE7D6',label:'#EEE7D6'},
+  mark:'weave', mc:{h1:'#B5283A',h2:'#EEE7D6',v1:'#2F5FA8',v2:'#7A3A7E',bg:'#1F1B33'}, mcPlate:{h1:'#B5283A',h2:'#EEE7D6',v1:'#2F5FA8',v2:'#7A3A7E',bg:'#17142A'},
+  sw:[['Night','#17142A','ground'],['Fine linen','#EEE7D6','text'],['Blue','#2F5FA8','Scripture'],['Purple','#7A3A7E','tradition'],['Scarlet','#B5283A','routes'],['Acacia gold','#C89B3C','action']]},
+ {id:'way',name:'Waymark',tag:'Field guide to Scripture',
+  thesis:'Treat it like a survey map or a field guide, with Roman milestones and dashed routes.',
+  why:'The most practical direction: map-first, condensed caps for labels, and a lapis sea against chalk. It suits the geography and the journeys well. The weakness is that it says "travel" more than "Scripture," and it could be any history atlas.',
+  display:'"Barlow Condensed", "Arial Narrow", sans-serif', typeName:'Barlow Condensed + Atkinson Hyperlegible',
+  p:{bg:'#F2F1EC',fg:'#2A2B27',muted:'#686A60',rule:'#D3D1C6',accent:'#1F4E79',onAccent:'#FFFFFF',stage:'#E2E0D6'},
+  a:{bg:'#FAFAF7',fg:'#2A2B27',muted:'#686A60',rule:'#E0DED4',accent:'#1F4E79',onAccent:'#fff',sea:'#2D5F8C',land:'#E7E6D8',landLine:'#8A9A5B',chip:'#E6EBD6',chipFg:'#4A5628',route:'#C8892E',dot:'#2A2B27',label:'#2A2B27'},
+  mark:'milestone', mc:{ink:'#2A2B27',road:'#C8892E'}, mcPlate:{ink:'#2A2B27',road:'#C8892E'},
+  sw:[['Chalk','#F2F1EC','paper'],['Basalt','#2A2B27','text'],['Lapis','#1F4E79','sea, action'],['Ochre road','#C8892E','routes'],['Olive','#8A9A5B','land'],['Milestone','#B9B2A3','borders']]}
+];
+
+const svg=(k,c)=>MARKS[k](c);
+function mapSVG(a){return `<svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="200" height="220" fill="${a.sea}"/>
+  <path d="M78 0 H200 V220 H38 C46 190 54 160 60 128 C66 96 70 60 74 30 C76 18 77 8 78 0 Z" fill="${a.land}" stroke="${a.landLine}" stroke-width="1"/>
+  <ellipse cx="132" cy="58" rx="7" ry="11" fill="${a.sea}" stroke="${a.landLine}" stroke-width=".8"/>
+  <path d="M128 50 C 118 60, 112 70, 112 80 C 112 110, 120 135, 116 162 L 113 170" fill="none" stroke="${a.route}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <circle cx="128" cy="49" r="4" fill="${a.route}"/><circle cx="112" cy="80" r="3.2" fill="${a.dot}"/><circle cx="116" cy="162" r="4" fill="${a.route}"/><circle cx="113" cy="172" r="3" fill="${a.dot}"/>
+  <g font-family="Atkinson Hyperlegible, sans-serif" font-size="9" fill="${a.label}">
+   <text x="136" y="44">Capernaum</text><text x="118" y="83">Nazareth</text><text x="122" y="160">Jerusalem</text><text x="119" y="180">Bethlehem</text></g>
+  <text x="14" y="200" font-family="Atkinson Hyperlegible, sans-serif" font-size="8" letter-spacing="1.5" fill="${a.label}" opacity=".7">MEDITERRANEAN</text></svg>`}
+
+document.getElementById('dirs').innerHTML=DIRS.map((d,i)=>{
+ const v=`--p-bg:${d.p.bg};--p-fg:${d.p.fg};--p-muted:${d.p.muted};--p-rule:${d.p.rule};--p-accent:${d.p.accent};--p-on-accent:${d.p.onAccent};--p-stage:${d.p.stage};--p-display:${d.display};--a-bg:${d.a.bg};--a-fg:${d.a.fg};--a-muted:${d.a.muted};--a-rule:${d.a.rule};--a-accent:${d.a.accent};--a-on-accent:${d.a.onAccent};--a-sea:${d.a.sea};--a-chip:${d.a.chip};--a-chip-fg:${d.a.chipFg}`;
+ const disp=d.id==='way'?' style="text-transform:uppercase;letter-spacing:.02em"':'';
+ return `<article class="plate" style='${v}' aria-label="Direction ${i+1}: ${d.name}">
+  <div class="info">
+   <div class="eyebrow">Direction ${i+1} of 3 ${d.pick?'<span class="pick">Recommended</span>':''}</div>
+   <div class="lockup"><svg viewBox="0 0 64 64" aria-hidden="true">${svg(d.mark,d.mcPlate)}</svg><div class="wm"${disp}>${d.name}<small>${d.tag}</small></div></div>
+   <p class="thesis">${d.thesis}</p>
+   <p class="why">${d.why}</p>
+   <div class="swatches">${d.sw.map(s=>`<div class="sw"><i style="background:${s[1]}"></i><span><b>${s[0]}</b>${s[2]}<br><code>${s[1]}</code></span></div>`).join('')}</div>
+   <div class="typespec"><div class="big"${disp}>The Word became flesh</div><div class="small">${d.typeName}</div></div>
+  </div>
+  <div class="stage"><div class="app" role="img" aria-label="${d.name} applied to the atlas view">
+   <header><svg viewBox="0 0 64 64">${svg(d.mark,d.mc)}</svg><span class="nm"${disp}>${d.name}</span><nav><span class="on">Atlas</span><span>Timeline</span><span>People</span><span>Sources</span></nav></header>
+   <div class="body"><div class="map">${mapSVG(d.a)}</div>
+    <div class="panel"><div class="kick">Jesus &amp; Gospels · Profile</div><div class="who"${disp}>Jesus Christ</div><span class="chip">Biblical account</span>
+     <blockquote>“The Word became flesh and dwelt among us.”</blockquote><span class="r">John 1:14 · CSB</span>
+     <span class="btn">Teach from this event</span></div></div>
+  </div></div></article>`}).join('');
+
+document.querySelectorAll('[data-mark]').forEach(s=>{
+ const k=s.dataset.mark;
+ const c=k==='thread-dark'?{ink:'#E8E8E3',thread:'#E8586E',bg:'#1D2230'}:k==='thread-icon'?{ink:'#E8E8E3',thread:'#E8586E',bg:'#1D2230'}:{ink:'#1D2230',thread:'#B3203A',bg:'#E8E8E3'};
+ s.innerHTML=(k==='thread-icon'?'<rect width="64" height="64" rx="14" fill="#1D2230"/>':'')+MARKS.thread(c);
+ s.setAttribute('aria-hidden','true');
+});
+
+document.getElementById('copy').addEventListener('click',e=>{
+ const t=document.getElementById('tokens').textContent,b=e.currentTarget;
+ const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy tokens',1600)};
+ try{navigator.clipboard.writeText(t).then(done,()=>sel())}catch{sel()}
+ function sel(){const r=document.createRange();r.selectNodeContents(document.getElementById('tokens'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press ⌘C'}
+});
+</script>

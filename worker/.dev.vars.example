@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npm run dev`. Never commit .dev.vars.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Lets http://localhost:8787/api/auth/dev?name=Test sign in without Google. Never set this in production.
+DEV_LOGIN=1
